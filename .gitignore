@@ -1,0 +1,35 @@
+# Python environment and caches
+research/.venv/
+research/.venv-install.log
+research/.pytest_cache/
+__pycache__/
+*.pyc
+
+# Datasets (BCI IV-2a, BNCI 013-2015): download with research/download_data.sh
+research/data/
+
+# Derived caches (rebuilt by the pipeline)
+research/cache/
+research/.cache/
+
+# Large binary run artefacts; configs, logs, metrics and summaries stay tracked
+research/runs/**/*.pt
+research/runs/**/*.npy
+research/runs/**/*.npz
+
+# Portable TeX installation (about 800 MB with its installer); see docs/report/latex/build.ps1
+tools/
+
+# LaTeX auxiliary files (the built PDF is kept next to main.tex)
+docs/report/latex/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# AI agent instruction files (kept local)
+PROMPT.md
+CLAUDE.md
