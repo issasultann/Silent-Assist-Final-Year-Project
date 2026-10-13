@@ -1,0 +1,160 @@
+/*
+ * SA.eeg.decoder (EEG) — the only module that reads decoder.mode (docs/architecture.md §2.2;
+ * ADR 0004 D4/D7/D8 + Addendum A3; ADR 0005 D25).
+ *   init()  idempotent; subscribes input:token, input:decodeRequest, harness:set (decoder.* except
+ *           errpPin), demo:reset; writes decoder.catalog + decoder.dataStatus.
+ *   input:token -> eeg:decoded {decoded:false, conf: sliders.neural, probs:null, trial:null} (every mode)
+ *   input:decodeRequest {cuedCls}|{trialId} -> decodeTrial (Replay / Synthetic only)
+ *   decodeTrial(ref) -> payload (sync forward pass; eeg:decodeStart now, eeg:decoded after
+ *           decodeAnimMs when prefs.decodeAnimation, via SA.clock.after)
+ *   decode(trial)    -> {decoder, decoderLabel, logits, probs, probsCal, pred, conf, calibrated, trace:{evo0..evo3},
+ *           edgeCounts, timings, result}   pure; trial = {X, C, T} (P0) | {X, C, T, edges} (SFE-GAT+)
+ *   decoderInfo()    -> {id: 'p0'|'sfegat_plus', requested, fallback, label, preprocessing, deployment}
+ *           SA.config.eeg.decoder picks the model; 'sfegat_plus' needs SA.data.sfegatPlusWeights AND
+ *           SA.data.miReplayPlus, else P0 (fallback: true). Written to store decoder.model at init/reset.
+ *   exemplar()       -> eeg:exemplar payload for the Scripted-mode brain view (D8), cached
+ *   synthEval(n, done) -> chunked accuracy of the model on n seeded synthetic trials (no claim)
+ * Emits eeg:decodeStart, eeg:decoded, decoder:modeChanged, eeg:exemplar.
+ */
+(function (root) {
+  'use strict';
+  var SA = root.SA = root.SA || {};
+  SA.eeg = SA.eeg || {};
+  var D = SA.eeg.decoder = SA.eeg.decoder || {};
+  var BY = 'decoder', MODES = ['scripted', 'replay', 'synthetic'];
+  var st = { subs: [], timer: null, xCache: {}, exemplar: null, synthStats: null };
+
+  function cfg() { return (SA.config && SA.config.eeg) || {}; }
+  function classes() { return cfg().classes || ['left', 'right', 'feet', 'tongue']; }
+  function tokenOf(c) { return (cfg().tokenOf || {})[c] || null; }
+  function sget(p, dflt) { try { var v = SA.store.get(p); return v === undefined ? dflt : v; } catch (e) { return dflt; } }
+  function sset(p, v) { SA.store.set(p, v, BY); }
+  function now() { return (SA.clock && SA.clock.now) ? SA.clock.now() : Date.now(); }
+  function emit(evt, p) { if (SA.bus) SA.bus.emit(evt, p); }
+  function isStub(d) { return !!(d && d.manifest && ((d.manifest.run && d.manifest.run.stub) || d.manifest.stub)); }
+  // Decoder selection (SA.config.eeg.decoder): 'p0' = paper-literal SFE-GAT (default);
+  // 'sfegat_plus' = SFE-GAT+ (ours) — used only when BOTH its data files are loaded, else P0.
+  // Synthetic trials are raw 250 Hz EEG, so they are always decoded by P0.
+  function p0Weights() { return SA.data && SA.data.sfegatWeights; }
+  function plusData() { return SA.data && SA.data.sfegatPlusWeights && SA.data.miReplayPlus ? SA.data : null; }
+  function active() { return cfg().decoder === 'sfegat_plus' && plusData() ? 'sfegat_plus' : 'p0'; }
+  function weights() { return active() === 'sfegat_plus' ? SA.data.sfegatPlusWeights : p0Weights(); }
+  function replay() { return active() === 'sfegat_plus' ? SA.data.miReplayPlus : SA.data && SA.data.miReplay; }
+  function arr(a) { return a ? Array.prototype.slice.call(a) : null; }
+  var LABEL = { p0: 'SFE-GAT (paper-literal P0)', sfegat_plus: 'SFE-GAT+ (ours, not the paper)' };
+
+  function status(d, stubFn) { return !d ? 'missing' : ((stubFn || isStub)(d) ? 'stub' : 'ok'); }
+  D.dataStatus = function () {
+    var em = SA.data && SA.data.errpModel;
+    return { weights: status(weights()), replay: status(replay()),
+             errp: status(em, function (m) { return !!(m.stub || (m.run && m.run.stub)); }) };
+  };
+  /* -> {id, requested, fallback, label, preprocessing, deployment} (written to decoder.model) */
+  D.decoderInfo = function () {
+    var id = active(), r = replay(), man = (r && r.manifest) || {}, req = cfg().decoder || 'p0';
+    return { id: id, requested: req, fallback: req !== id, label: LABEL[id],
+             preprocessing: id === 'sfegat_plus' ? 'band-pass 4–40 Hz, ×2 decimation, Euclidean Alignment — done offline in Python' : null,
+             deployment: id === 'sfegat_plus' ? (man.deployment || null) : null };
+  };
+  D.catalog = function () {
+    var r = replay();
+    if (!r || !r.records) return [];
+    return r.records.map(function (x) { return { id: x.id, index: x.index, trueCls: x.trueCls, source: 'replay' }; });
+  };
+  D.available = function (mode) {
+    var ds = D.dataStatus();
+    if (mode === 'scripted') return true;
+    if (mode === 'replay') return cfg().replayEnabled !== false && ds.weights !== 'missing' && ds.replay !== 'missing';
+    if (mode === 'synthetic') return !!cfg().synthEnabled && status(p0Weights()) !== 'missing';
+    return false;
+  };
+
+  function model() { return SA.eeg.sfegat.load(p0Weights()); }
+
+  // trial = {X, C, T} (raw 2-6 s, P0) or {X, C, T, edges} (preprocessed SFE-GAT+ replay trial)
+  D.decode = function (trial) {
+    var plus = !!trial.edges;
+    var r = plus ? SA.eeg.sfegatPlus.forward(SA.eeg.sfegatPlus.load(SA.data.sfegatPlusWeights), trial)
+      : SA.eeg.sfegat.forward(model(), trial.X, trial.C || 22, trial.T || 1000);
+    var g = SA.eeg.graph;
+    return { decoder: plus ? 'sfegat_plus' : 'p0', decoderLabel: LABEL[plus ? 'sfegat_plus' : 'p0'],
+             logits: arr(r.logits), probs: arr(r.probs), probsCal: arr(r.probsCal), pred: r.pred, predIdx: r.predIdx,
+             conf: r.conf, calibrated: r.calibrated,
+             trace: { evo0: g.toPlain(r.graphs[0]), evo1: g.toPlain(r.graphs[1]), evo2: g.toPlain(r.graphs[2]), evo3: g.toPlain(r.graphs[3]) },
+             edgeCounts: r.edgeCounts.slice(), timings: r.timings, result: r };
+  };
+
+  function replayX(rec) {
+    var k = active() + ':' + rec.id;
+    if (!st.xCache[k]) st.xCache[k] = SA.core.b64.decodeF32(rec.b64);
+    return st.xCache[k];
+  }
+  // replay record -> decode() trial: P0 raw 22x1000, or SFE-GAT+ (preprocessed, + its PLV graph A0)
+  function trialOf(rec) {
+    if (active() !== 'sfegat_plus') return { X: replayX(rec), C: 22, T: 1000 };
+    var g = rec.graph;
+    if (!st.xCache['A0:' + rec.id]) {
+      st.xCache['A0:' + rec.id] = { src: Int32Array.from(g.src), dst: Int32Array.from(g.dst), w: Float64Array.from(g.w), n: g.n };
+    }
+    return { X: replayX(rec), C: 22, T: rec.nSamples, edges: st.xCache['A0:' + rec.id] };
+  }
+  function findRec(id) {
+    var r = replay(), recs = (r && r.records) || [];
+    for (var i = 0; i < recs.length; i++) if (recs[i].id === id) return recs[i];
+    return null;
+  }
+  function bumpCursor(cls) {
+    var cur = sget('decoder.cursor', {}) || {}, k = cur[cls] || 0;
+    cur[cls] = k + 1;
+    sset('decoder.cursor', cur);
+    return k;
+  }
+
+  // -> {X, C, T, trial:{id, subject, session, index, trueCls}, cuedCls, source, expected}
+  function pick(mode, ref) {
+    ref = ref || {};
+    var pin = sget('decoder.pin', null), id = ref.trialId || pin || null, cls = ref.cuedCls;
+    if (mode === 'replay') {
+      var rec = null;
+      if (id) { rec = findRec(id); if (!rec) throw new Error('decoder: unknown trial ' + id); }
+      else {
+        if (classes().indexOf(cls) < 0) throw new Error('decoder: bad cue ' + cls);
+        var pool = (replay().records || []).filter(function (x) { return x.trueCls === cls; });
+        if (!pool.length) throw new Error('decoder: no replay trial of class ' + cls);
+        rec = pool[bumpCursor(cls) % pool.length];
+      }
+      if (pin && !ref.trialId) sset('decoder.pin', null);
+      var man = replay().manifest || {}, tr = trialOf(rec);
+      return { X: tr.X, C: 22, T: tr.T, edges: tr.edges, source: 'replay', cuedCls: id ? rec.trueCls : cls, expected: rec.expected || null,
+               trial: { id: rec.id, subject: man.subject || 'A01', session: man.session || 'E', index: rec.index, trueCls: rec.trueCls } };
+    }
+    if (mode === 'synthetic') {
+      var k;
+      if (id && /^SYN-/.test(id)) { var parts = id.split('-'); cls = parts[1]; k = +parts[2]; }
+      else { if (classes().indexOf(cls) < 0) throw new Error('decoder: bad cue ' + cls); k = bumpCursor(cls); }
+      if (pin) sset('decoder.pin', null);
+      var s = SA.eeg.synth.trial(cls, k);
+      return { X: s.X, C: s.C, T: s.T, source: 'synthetic', cuedCls: cls, expected: null,
+               trial: { id: s.id, subject: null, session: null, index: k, trueCls: cls } };
+    }
+    throw new Error('decoder: mode ' + mode + ' does not decode EEG');
+  }
+
+  function meta(synthetic) {
+    var w = synthetic ? p0Weights() : weights(), run = (w && w.manifest && w.manifest.run) || {};
+    var r = synthetic ? null : replay(), rrun = (r && r.manifest && r.manifest.run) || {};
+    return { preliminary: run.preliminary !== false, stub: !!(run.stub || rrun.stub) };
+  }
+
+  D.decodeTrial = function (ref) {
+    var mode = sget('decoder.mode', 'scripted');
+    if (!D.available(mode) || mode === 'scripted') return null;
+    var p = pick(mode, ref), m = meta(mode === 'synthetic');
+    emit('eeg:decodeStart', { mode: mode, cuedCls: p.cuedCls, trialId: p.trial.id });
+    var r = D.decode(p);
+    var pred = r.pred, use = r.probsCal || r.probs;
+    var payload = { token: tokenOf(pred), cls: pred, conf: r.conf, probs: use, probsRaw: r.probs, calibrated: r.calibrated,
+                    decoder: r.decoder, decoderLabel: r.decoderLabel,
+                    decoded: true, mode: mode, source: p.source, cuedCls: p.cuedCls, trial: p.trial,
+                    correct: pred === p.trial.trueCls,
+                    graphs: [r.trace.evo0, r.trace.evo1, r.trace.evo2, r.trace.evo3], edgeCounts: r.edgeCounts,
