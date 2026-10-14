@@ -1,0 +1,58 @@
+{
+ "params": 149796,
+ "mean_edge_density_A01T": 0.3818692881192881,
+ "sd_4t": {
+  "label": "A01T 288 graphs",
+  "threads": 4,
+  "graphs": 288,
+  "epochs_timed": 10,
+  "ms_per_step_full64_median": 489.69619999843417,
+  "ms_per_step_full64_mean": 496.864147501401,
+  "ms_per_step_all_mean": 449.68472000182373,
+  "s_per_epoch_wall_mean": 2.3404529700012064,
+  "s_per_epoch_wall_median": 2.378979649998655,
+  "eval_s_full_set": 0.8070055999996839,
+  "train_acc_after_bench": 0.4166666666666667,
+  "params": 149796
+ },
+ "sd_1t": {
+  "label": "A01T 288 graphs, 1 thread",
+  "threads": 1,
+  "graphs": 288,
+  "epochs_timed": 3,
+  "ms_per_step_full64_median": 568.9867000037339,
+  "ms_per_step_full64_mean": 567.944500001128,
+  "ms_per_step_all_mean": 512.2591800017593,
+  "s_per_epoch_wall_mean": 2.65024956666457,
+  "s_per_epoch_wall_median": 2.5019551000004867,
+  "eval_s_full_set": 1.0515481000038562,
+  "train_acc_after_bench": 0.3472222222222222,
+  "params": 149796
+ },
+ "loso_4t": {
+  "label": "LOSO-T fold: S2-9 T, 2304 graphs",
+  "threads": 4,
+  "graphs": 2304,
+  "epochs_timed": 2,
+  "ms_per_step_full64_median": 484.082449998823,
+  "ms_per_step_full64_mean": 545.8304569444105,
+  "ms_per_step_all_mean": 545.8304569444105,
+  "s_per_epoch_wall_mean": 20.23612535000575,
+  "s_per_epoch_wall_median": 20.23612535000575,
+  "eval_s_full_set": 5.980733000003966,
+  "train_acc_after_bench": 0.3077256944444444,
+  "params": 149796
+ },
+ "projections": {
+  "SD_9subj_x500_train_only_h": 2.925566212501508,
+  "SD_9subj_x500_with_epoch_eval_h": 3.9343232125011127,
+  "LOSO_T_9folds_x500_train_only_h": 25.295156687507188,
+  "LOSO_T_9folds_x500_with_epoch_eval_h": 26.303913687506792,
+  "LOSO_TE_9folds_4608_x500_train_only_h_est": 50.590313375014375,
+  "ablation_sweep_SD_5var_h_upper": 14.62783106250754,
+  "ablation_sweep_LOSO_T_5var_h_upper": 126.47578343753594,
+  "SD_9subj_x500_4proc_1thread_h_ideal": 0.8282029895826781,
+  "LOSO_T_9folds_x500_4proc_1thread_h_ideal": 6.625623916661425
+ },
+ "bench_wall_s": 120.54110390000278
+}

@@ -1,0 +1,73 @@
+{
+ "params": 149796,
+ "mean_edge_density_A01T": 0.3818692881192881,
+ "sd_4t": {
+  "label": "A01T 288 graphs",
+  "threads": 4,
+  "graphs": 288,
+  "epochs_timed": 10,
+  "ms_per_step_full64_median": 655.2812999943853,
+  "ms_per_step_full64_mean": 683.9206849992479,
+  "ms_per_step_all_mean": 614.0820519992849,
+  "s_per_epoch_wall_mean": 3.1558900199990605,
+  "s_per_epoch_wall_median": 3.3181795999917085,
+  "eval_s_full_set": 1.0161320000042906,
+  "train_acc_after_bench": 0.4166666666666667,
+  "params": 149796
+ },
+ "sd_1t": {
+  "label": "A01T 288 graphs, 1 thread",
+  "threads": 1,
+  "graphs": 288,
+  "epochs_timed": 3,
+  "ms_per_step_full64_median": 639.7939999951632,
+  "ms_per_step_full64_mean": 647.560149999966,
+  "ms_per_step_all_mean": 576.9686599999357,
+  "s_per_epoch_wall_mean": 2.9787395333357076,
+  "s_per_epoch_wall_median": 2.9099533000116935,
+  "eval_s_full_set": 1.1222237000038149,
+  "train_acc_after_bench": 0.3472222222222222,
+  "params": 149796
+ },
+ "loso_4t": {
+  "label": "LOSO-T fold: S2-9 T, 2304 graphs",
+  "threads": 4,
+  "graphs": 2304,
+  "epochs_timed": 2,
+  "ms_per_step_full64_median": 458.2383000088157,
+  "ms_per_step_full64_mean": 493.7998499994541,
+  "ms_per_step_all_mean": 493.7998499994541,
+  "s_per_epoch_wall_mean": 18.387258850001672,
+  "s_per_epoch_wall_median": 18.387258850001672,
+  "eval_s_full_set": 9.744445799995447,
+  "train_acc_after_bench": 0.3077256944444444,
+  "params": 149796
+ },
+ "parallel": {
+  "n_proc": 4,
+  "threads_each": 1,
+  "s_per_epoch_each": [
+   4.330461199996837,
+   3.5707752666639863,
+   3.4331305999997617,
+   3.514919933329414
+  ],
+  "s_per_epoch_mean": 3.7123217499975,
+  "effective_s_per_epoch_throughput": 0.928080437499375
+ },
+ "projections": {
+  "SD_9subj_x500_train_only_h": 3.9448625249988254,
+  "SD_9subj_x500_with_epoch_eval_h": 5.215027525004189,
+  "LOSO_T_9folds_x500_train_only_h": 22.98407356250209,
+  "LOSO_T_9folds_x500_with_epoch_eval_h": 24.254238562507453,
+  "LOSO_TE_9folds_4608_x500_train_only_h_est": 45.96814712500418,
+  "ablation_sweep_SD_5var_h_upper": 19.724312624994127,
+  "ablation_sweep_LOSO_T_5var_h_upper": 114.92036781251045,
+  "SD_9subj_x500_4proc_1thread_h_ideal": 0.9308561041674087,
+  "LOSO_T_9folds_x500_4proc_1thread_h_ideal": 7.44684883333927,
+  "SD_9subj_x500_parallel_measured_h": 1.1601005468742187,
+  "LOSO_T_9folds_x500_parallel_measured_h": 9.28080437499375,
+  "ablation_sweep_SD_5var_parallel_measured_h_upper": 5.8005027343710935
+ },
+ "bench_wall_s": 156.57452539999213
+}

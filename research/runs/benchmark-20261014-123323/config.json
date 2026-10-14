@@ -1,0 +1,14 @@
+{
+ "parallel": 4,
+ "epochs": 10,
+ "threads": 4,
+ "variant": "paper",
+ "tau": 0.3,
+ "weighted": false,
+ "residual": false,
+ "eta": 0.5,
+ "dropout": 0.5,
+ "seed": 0,
+ "skip_loso": false,
+ "skip_1thread": false
+}

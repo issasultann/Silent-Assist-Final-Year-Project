@@ -1,0 +1,106 @@
+{
+ "params": 149796,
+ "mean_edge_density_A01T": 0.3818692881192881,
+ "sd_4t": {
+  "label": "A01T 288 graphs",
+  "threads": 4,
+  "graphs": 288,
+  "epochs_timed": 10,
+  "ms_per_step_full64_median": 203.19904999632854,
+  "ms_per_step_full64_mean": 204.7797274983168,
+  "ms_per_step_all_mean": 191.43250999884913,
+  "s_per_epoch_wall_mean": 1.004080589998921,
+  "s_per_epoch_wall_median": 0.9817975499972817,
+  "eval_s_full_set": 0.4721696000051452,
+  "train_acc_after_bench": 0.4166666666666667,
+  "params": 149796
+ },
+ "sd_1t": {
+  "label": "A01T 288 graphs, 1 thread",
+  "threads": 1,
+  "graphs": 288,
+  "epochs_timed": 3,
+  "ms_per_step_full64_median": 337.2875999993994,
+  "ms_per_step_full64_mean": 344.1841416643001,
+  "ms_per_step_all_mean": 317.30582666447543,
+  "s_per_epoch_wall_mean": 1.6447961333324201,
+  "s_per_epoch_wall_median": 1.578740500001004,
+  "eval_s_full_set": 0.7029105999972671,
+  "train_acc_after_bench": 0.3472222222222222,
+  "params": 149796
+ },
+ "loso_4t": {
+  "label": "LOSO-T fold: S2-9 T, 2304 graphs",
+  "threads": 4,
+  "graphs": 2304,
+  "epochs_timed": 2,
+  "ms_per_step_full64_median": 204.84085000498453,
+  "ms_per_step_full64_mean": 213.0664263887512,
+  "ms_per_step_all_mean": 213.0664263887512,
+  "s_per_epoch_wall_mean": 8.139568549995602,
+  "s_per_epoch_wall_median": 8.139568549995602,
+  "eval_s_full_set": 3.509800100000575,
+  "train_acc_after_bench": 0.3077256944444444,
+  "params": 149796
+ },
+ "dense_parity": {
+  "max_abs_logit_diff": 1.1920928955078125e-07,
+  "argmax_agree": 1.0,
+  "dense_params": 149796
+ },
+ "dense_sd_4t": {
+  "label": "DENSE A01T 288 graphs",
+  "threads": 4,
+  "graphs": 288,
+  "epochs_timed": 10,
+  "ms_per_step_full64_median": 241.16024999966612,
+  "ms_per_step_full64_mean": 251.04804250004236,
+  "s_per_epoch_wall_mean": 1.2122594599990406,
+  "eval_s_full_set": 0.45918540000275243,
+  "train_acc_after_bench": 0.4548611044883728,
+  "params": 149796
+ },
+ "dense_loso_4t": {
+  "label": "DENSE LOSO-T fold: 2304 graphs",
+  "threads": 4,
+  "graphs": 2304,
+  "epochs_timed": 2,
+  "ms_per_step_full64_median": 232.83734999859007,
+  "ms_per_step_full64_mean": 238.44992777877553,
+  "s_per_epoch_wall_mean": 8.586422849999508,
+  "eval_s_full_set": 3.146710200002417,
+  "train_acc_after_bench": 0.3263888955116272,
+  "params": 149796
+ },
+ "parallel": {
+  "n_proc": 4,
+  "threads_each": 1,
+  "s_per_epoch_each": [
+   2.8250132333341753,
+   2.8772017333443123,
+   2.764987966666619,
+   2.8636986000007405
+  ],
+  "s_per_epoch_mean": 2.8327253833364616,
+  "effective_s_per_epoch_throughput": 0.7081813458341154
+ },
+ "projections": {
+  "SD_9subj_x500_train_only_h": 1.2551007374986511,
+  "SD_9subj_x500_with_epoch_eval_h": 1.8453127375050826,
+  "LOSO_T_9folds_x500_train_only_h": 10.174460687494502,
+  "LOSO_T_9folds_x500_with_epoch_eval_h": 10.764672687500934,
+  "LOSO_TE_9folds_4608_x500_train_only_h_est": 20.348921374989004,
+  "ablation_sweep_SD_5var_h_upper": 6.275503687493256,
+  "ablation_sweep_LOSO_T_5var_h_upper": 50.87230343747251,
+  "SD_9subj_x500_4proc_1thread_h_ideal": 0.5139987916663813,
+  "LOSO_T_9folds_x500_4proc_1thread_h_ideal": 4.11199033333105,
+  "SD_9subj_x500_parallel_measured_h": 0.8852266822926443,
+  "LOSO_T_9folds_x500_parallel_measured_h": 7.081813458341155,
+  "ablation_sweep_SD_5var_parallel_measured_h_upper": 4.426133411463222,
+  "DENSE_SD_9subj_x500_train_only_h": 1.5153243249988009,
+  "DENSE_SD_9subj_x500_with_epoch_eval_h": 2.0893060750022414,
+  "DENSE_LOSO_T_9folds_x500_train_only_h": 10.733028562499385,
+  "DENSE_ablation_sweep_SD_5var_h_upper": 7.5766216249940035
+ },
+ "bench_wall_s": 123.22456089999469
+}
