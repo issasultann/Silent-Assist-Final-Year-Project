@@ -1,0 +1,101 @@
+{
+  "sizes": {
+    "errp-model.js": 5825,
+    "errp-replay.js": 2537270
+  },
+  "picks": {
+    "TP": [
+      18,
+      30
+    ],
+    "TN": [
+      0,
+      1
+    ],
+    "FN": [
+      11
+    ],
+    "FP": [
+      16
+    ]
+  },
+  "synth": {
+    "alpha": 1.0,
+    "alpha_search": [
+      {
+        "alpha": 1.0,
+        "frac_q_gt_t_plus_margin_at_pi_low": 0.195,
+        "realised_fcz_ne_uv": 3.8624489067857923,
+        "realised_fcz_pe_uv": 6.628118188003629
+      }
+    ],
+    "alpha_shortfall": true,
+    "alpha_grid": [
+      1.0
+    ],
+    "caps": "per-component gain caps (Ne <= 4.1/|GA Ne|, Pe <= 8/GA Pe) and realised composite FCz |Ne| <= 4.1, Pe <= 8 uV; alpha grid restricted to values meeting the caps",
+    "tpr": {
+      "0.181": 0.505,
+      "0.1": 0.28
+    },
+    "fpr": {
+      "0.181": 0.005,
+      "0.1": 0.0
+    },
+    "nSeeds": 200,
+    "errSeed": 509,
+    "corSeed": 0,
+    "tStarLight": 0.5506607929515418,
+    "components": [
+      {
+        "name": "P2/early+",
+        "peak_idx": 639,
+        "latency_ms": 248.046875,
+        "fcz_uv": 1.5974409924118818,
+        "gain": 4.1196337071689095,
+        "bump_lag_ms": 33.203125
+      },
+      {
+        "name": "Ne",
+        "peak_idx": 670,
+        "latency_ms": 308.59375,
+        "fcz_uv": -5.319290083152351,
+        "gain": -6.842502924534285,
+        "bump_lag_ms": 33.203125
+      },
+      {
+        "name": "Pe",
+        "peak_idx": 702,
+        "latency_ms": 371.09375,
+        "fcz_uv": 7.021475542757921,
+        "gain": 10.674942329963008,
+        "bump_lag_ms": 33.203125
+      },
+      {
+        "name": "lateN",
+        "peak_idx": 782,
+        "latency_ms": 527.34375,
+        "fcz_uv": -3.1778447199059103,
+        "gain": -3.146067182519633,
+        "bump_lag_ms": 33.203125
+      }
+    ],
+    "comp_fcz_ne_uv_at_alpha1": 3.8624489067857923,
+    "comp_fcz_pe_uv_at_alpha1": 6.628118188003629,
+    "bump_lag_ms": 33.203125,
+    "scale": 1.5210495566586375,
+    "target_fcz_sd_uv": 4.930033065736998,
+    "group_delay_ms": 75.94153013301911,
+    "note": "detection depends on the prior pi; above c ~ 0.90 the detector may keep"
+  },
+  "replay_ids": [
+    "BNCI013-S01s2-t018",
+    "BNCI013-S01s2-t030",
+    "BNCI013-S01s2-t000",
+    "BNCI013-S01s2-t001",
+    "BNCI013-S01s2-t011",
+    "BNCI013-S01s2-t016",
+    "SYN-error-seed509",
+    "SYN-correct-seed0"
+  ]
+}
