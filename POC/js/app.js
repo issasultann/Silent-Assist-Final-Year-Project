@@ -68,3 +68,61 @@
 
     // 1. freeze config
     SA.util.deepFreeze(SA.config);
+
+    // 2. store from initial state
+    SA.store.reset();
+    SA.clock.reset();
+    if (!app.headless && prefersReducedMotion()) SA.store.set('prefs.reducedMotion', true, 'core');
+
+    // Reset Demo wiring (core/reset has no init of its own)
+    SA.bus.on('demo:resetRequested', function () { SA.core.resetRequested(); });
+
+    // 3. module inits
+    var list = app.headless ? HEADLESS_INIT : BROWSER_INIT;
+    for (var i = 0; i < list.length; i++) {
+      var mod = lookup(list[i]);
+      if (!mod || typeof mod.init !== 'function') { app.missing.push(list[i]); continue; }
+      try {
+        mod.init();
+        app.initialized.push(list[i]);
+      } catch (err) {
+        app.initErrors.push({ module: list[i], error: String(err && err.stack || err) });
+        if (root.console && root.console.error) root.console.error('[SA.app] init failed: SA.' + list[i], err);
+      }
+    }
+
+    // 4. BOOT audit entry
+    try {
+      if (SA.safety && SA.safety.audit && typeof SA.safety.audit.append === 'function') {
+        var p = SA.safety.audit.append('BOOT', { version: SA.version, decoderMode: 'scripted' }, 'system');
+        if (p && typeof p.then === 'function') {
+          p.then(null, function (err) {
+            if (root.console && root.console.error) root.console.error('[SA.app] BOOT audit failed', err);
+          });
+        }
+      }
+    } catch (err) {
+      if (root.console && root.console.error) root.console.error('[SA.app] BOOT audit failed', err);
+    }
+
+    // 5. ready
+    SA.bus.emit('app:ready', {});
+
+    // 6. selftest
+    if (!app.headless) {
+      var search = '';
+      try { search = (root.location && root.location.search) || ''; } catch (e) { search = ''; }
+      if (/[?&]selftest=1\b/.test(search) && SA.selftest && typeof SA.selftest.run === 'function') {
+        SA.selftest.run({});
+      }
+    }
+    return app;
+  };
+
+  // Browser auto-start (registers a listener only; no DOM access at load).
+  if (typeof root.addEventListener === 'function' && root.document) {
+    var boot = function () { app.start({}); };
+    if (root.document.readyState === 'loading') root.addEventListener('DOMContentLoaded', boot);
+    else root.addEventListener('load', boot);
+  }
+})(typeof window !== 'undefined' ? window : globalThis);

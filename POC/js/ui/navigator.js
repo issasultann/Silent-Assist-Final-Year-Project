@@ -235,3 +235,197 @@
       st.waitCaptioned = false;
       var steps2 = epField('steps') || st.steps;
       var obsText = S().observing;
+      if (usesS5()) {
+        if (ui().screen !== 'S5') go('S5', 0);
+        setUi({ lockout: true, subState: 'observing', result: { kind: 'observing', transition: stepsText(steps2), status: obsText, cards: null } });
+      } else {
+        setUi({ lockout: true, subState: 'observing', band: { kind: 'observing', lines: [stepsText(steps2), obsText].filter(Boolean) } });
+      }
+      say(obsText, 'nav', 'Observing post-action EEG');
+    } else if (ph === 'outcome') {
+      buildOutcome();
+    } else if (ph === 'idle') {
+      var u = ui();
+      if (u.subState === 'confirm' || u.subState === 'pending' || u.subState === 'observing') setUi({ subState: 'list', dialog: null });
+      if (u.lockout && !u.result) setUi({ lockout: false });
+      if (u.result && !u.result.cards) buildOutcome();
+      st.actionInFlight = false;
+    }
+  }
+
+  function restorePrev() {   // a Retry that ends without actuation returns to the previous S5 outcome cards
+    if (ui().screen === 'S5' && st.prevResult && !(ui().result && ui().result.cards)) {
+      setUi({ result: st.prevResult, subState: 'outcome', lockout: false });
+    }
+  }
+
+  function onDecided(p) {
+    if (!p) return;
+    st.decision = p;
+    if (p.episodeId) st.episodeId = p.episodeId;
+    if (p.decision === 'REJECT') {
+      setUi({ lockout: false, subState: 'list', dialog: null, alert: p.reason || S().notSure });
+      st.actionInFlight = false;
+      restorePrev();
+    } else if (p.decision === 'EXECUTE') {
+      setUi({ caption: F().decisionChip('EXECUTE') });
+    }
+  }
+
+  function onExecuted(p) {
+    if (!p || !p.steps) return;
+    st.steps = p.steps;
+    var u = ui(), text = stepsText(p.steps);
+    if (u.result && u.result.kind === 'observing') setUi({ result: Object.assign({}, u.result, { transition: text }) });
+    if (u.band && u.band.kind === 'observing') setUi({ band: { kind: 'observing', lines: [text, S().observing] } });
+  }
+
+  function onObserved(p) {
+    st.obs = p;
+    if (!p || !st.inject) return;
+    var disagree = (st.inject === 'error' && p.decision === 'keep') || (st.inject === 'correct' && p.decision === 'rollback');
+    st.obs = Object.assign({}, p, { disagreed: disagree });
+  }
+
+  var lastOutcomeKey = null;
+  function outcomeKind() {
+    var o = epField('outcome');
+    if (o === 'rolledBack' || o === 'rolledBackHome' || o === 'confirmed' || o === 'flagged') return o;
+    if (o === 'logged') return 'flagged';
+    return st.pendingOutcome || null;
+  }
+
+  // RT2-06 (ADR 0002 D20/D21): say where the ErrP epoch came from and that the µV value is descriptive only.
+  function epochNote(obs) {
+    if (!obs || !obs.epochId) return '';
+    var src = obs.epochSource || obs.source, id = obs.epochId;
+    var head = src === 'replay' ? 'ErrP epoch: Replay (BNCI 013-2015, ' + id + ')'
+      : 'ErrP epoch: Synthetic (generated, ' + id + (/seed509\b/.test(id) ? '; seed selected to show the README value; α = 1.0; synthetic TPR 0.51 / FPR 0.005 at π = 0.18' : '') + ')';
+    return head + ' · FCz value is a descriptive single-trial minimum; detection uses 72 features; q = ' + F().score(obs.q);
+  }
+
+  function buildOutcome() {
+    var kind = outcomeKind();
+    if (!kind) return;
+    var f = F(), obs = st.obs || epField('observation') || {};
+    var steps = st.steps || epField('steps') || st.rbSteps;
+    var disagree = obs.disagreed ? 'detector disagreed (q = ' + f.score(obs.q) + ')' : '';
+    var model, lines;
+    if (kind === 'confirmed') {
+      model = { kind: 'success', transition: stepsText(st.steps || steps), status: S().noErrp, statusKind: 'ok', note: disagree,
+        cards: [{ id: 'continue', title: S().btnContinue }, { id: 'home', title: S().btnHome, bracketed: true }] };
+      lines = [stepsText(st.steps || steps), S().noErrp].filter(Boolean);
+    } else if (kind === 'rolledBack' || kind === 'rolledBackHome') {
+      var alt = epField('alternative') || st.alt || null;
+      var home = kind === 'rolledBackHome';
+      var errp = f.errpStatus(obs.fczMinUv);
+      var cards = [];
+      var retrySub = '';
+      if (!home) {
+        var act = alt ? { target: { kind: alt.kind === 'preset' ? 'preset' : 'device', id: alt.id }, command: (epField('action') || {}).command || 'TurnOn' } : epField('action');
+        retrySub = act ? f.actionLabel(act, SA.store.get('devices')) : '';
+        cards.push({ id: 'retry', title: S().btnRetry, subtitle: retrySub, bracketed: true });
+      }
+      cards.push({ id: 'home', title: S().btnHome, bracketed: true });
+      model = { kind: home ? 'rollbackHome' : 'rollback', errp: errp, transition: stepsText(steps, true), status: S().rolledBack,
+        statusKind: 'danger', alt: alt && !home ? { id: alt.id, label: alt.label, score: alt.score } : null,
+        note: [disagree, epochNote(obs)].filter(Boolean).join(' · '), cards: cards };
+      lines = [errp, stepsText(steps, true), S().rolledBack];
+    } else {
+      var reason = st.flagReason || 'flag';
+      var txt = reason === 'log' ? 'ErrP logged for caregiver review (approved action)'
+        : reason === 'setting' ? 'Possible Error Detected • not rolled back (setting: flag only)'
+          : 'Possible Error Detected • not rolled back (flag only)';
+      model = { kind: 'flag', transition: stepsText(st.steps || steps), status: txt, statusKind: reason === 'log' ? 'ok' : 'warn', note: disagree,
+        cards: [{ id: 'continue', title: S().btnContinue }, { id: 'home', title: S().btnHome, bracketed: true }] };
+      lines = [stepsText(st.steps || steps), txt].filter(Boolean);
+    }
+    var key = st.episodeId + ':' + kind;
+    var fresh2 = key !== lastOutcomeKey;
+    lastOutcomeKey = key;
+    st.actionInFlight = false;
+    if (ui().screen === 'S5') {
+      setUi({ lockout: false, subState: 'outcome', result: model, focus: Object.assign({}, ui().focus, { S5: 0 }) });
+    } else {
+      setUi({ lockout: false, subState: 'list', band: { kind: model.statusKind, lines: lines.concat(disagree ? [disagree] : []) } });
+    }
+    if (fresh2) {
+      var pr = 'nav';   // episode already voices the safety status (#sa-alert); this is the caption + alternative
+      var spoken = lines.concat(model.alt ? [S().altPrefix + model.alt.label] : []).join('. ');
+      say(spoken, pr);
+      if (ui().screen === 'S5' && model.cards) announceFocus('S5', 0, items('S5'));
+    }
+  }
+
+  function onApprovalRequested(p) { if (p && p.episodeId) st.approvalByEp[p.episodeId] = p.approvalId; }
+  function onApprovalResolved(p) {
+    if (!p) return;
+    var mine = p.episodeId && p.episodeId === st.episodeId;
+    if (!mine) return;
+    if (p.outcome === 'approved') {
+      setUi({ subState: 'list', dialog: null, lockout: true });
+      alertMsg('Caregiver approved the request');
+    } else if (p.outcome === 'rejected' || p.outcome === 'expired') {
+      setUi({ subState: 'list', dialog: null, lockout: false });
+      st.actionInFlight = false;
+      alertMsg(p.outcome === 'rejected' ? 'Caregiver rejected the request' : 'Request expired');
+      if (ui().screen === 'devices/ac') setFocus('devices/ac', 1);
+    } else if (p.outcome === 'cancelled' || p.outcome === 'withdrawn') {
+      if (ui().subState === 'pending') setUi({ subState: 'list', dialog: null, lockout: false });
+    }
+  }
+
+  function toggleDashboard() {
+    var open = !ui().dashboardOpen;
+    setUi({ dashboardOpen: open });
+    SA.bus.emit('ui:dashboardToggled', { open: open });
+  }
+
+  function init() {
+    if (subs.length) return;
+    var on = function (e, fn) { subs.push(SA.bus.on(e, fn)); };
+    on('eeg:decoded', function (p) { st.pendingTok = null; onDecoded(p); });
+    on('eeg:decodeStart', function () { st.pendingTok = null; setUi({ subState: 'decoding', lockout: true, caption: S().decoding }); });
+    // Safety net: if no decoder answers an input:token (decoder file missing), act on it as a scripted token.
+    on('input:token', function (p) {
+      if (!p || !SA.clock || !SA.clock.after) return;
+      st.pendingTok = p;
+      SA.clock.after(120, function () {
+        if (st.pendingTok !== p) return;
+        st.pendingTok = null;
+        onDecoded({ token: p.token, cls: p.cls, conf: SA.store.get('decoder.sliders.neural'), decoded: false, source: p.source, fallback: true });
+      });
+    });
+    on('input:dropped', function (p) { if (p && p.reason !== 'dashboard') setUi({ caption: 'Token dropped (' + (p.reason || '') + ')' }); });
+    // RT1-01: every safety string shown in #sa-alert (incl. the episode's ErrP status) is mirrored into
+    // store.ui.alert, so the existing clear-on-next-token / reset logic removes it (no stale banner).
+    on('voice:say', function (p) {
+      if (p && p.priority === 'safety' && p.display && ui().alert !== p.display) setUi({ alert: p.display });
+    });
+    on('episode:phase', onPhase);
+    on('policy:decided', onDecided);
+    on('action:executed', onExecuted);
+    on('errp:inject', function (p) { st.inject = p && p.kind; });
+    on('errp:observed', onObserved);
+    on('action:confirmed', function () { st.pendingOutcome = 'confirmed'; buildOutcome(); });
+    on('action:rolledBack', function (p) {
+      st.pendingOutcome = 'rolledBack';
+      if (p && p.steps && !st.steps) st.rbSteps = p.steps.map(function (s) { return { deviceId: s.deviceId, before: s.after, after: s.before }; });
+      if (p && p.alternative) st.alt = p.alternative;
+      buildOutcome();
+    });
+    on('action:flagged', function (p) { st.pendingOutcome = 'flagged'; st.flagReason = p && p.reason; buildOutcome(); });
+    on('approval:requested', onApprovalRequested);
+    on('approval:resolved', onApprovalResolved);
+    on('ui:dashboardToggleRequested', toggleDashboard);
+    on('demo:resetting', function () { st = fresh(); lastOutcomeKey = null; });
+    on('demo:reset', function () { st = fresh(); lastOutcomeKey = null; });
+    on('ui:actionRequested', function () { st.pendingOutcome = null; st.rbSteps = null; st.alt = null; st.flagReason = null; });
+  }
+
+  SA.ui.navigator = {
+    init: init,
+    refocus: function () { if (SA.ui.render && SA.ui.render.refocus) SA.ui.render.refocus(); },
+    _state: function () { return st; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
