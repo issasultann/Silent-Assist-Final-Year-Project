@@ -1,0 +1,103 @@
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261118-125938-plana-cv-stage1 jobs 81
+C:\Users\AK\Documents\FYP\research\sfegat\fasttrain.py:150: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  tot += float(loss) * len(i)
+C:\Users\AK\Documents\FYP\research\sfegat\fasttrain.py:150: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  tot += float(loss) * len(i)
+C:\Users\AK\Documents\FYP\research\sfegat\fasttrain.py:150: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  tot += float(loss) * len(i)
+C:\Users\AK\Documents\FYP\research\sfegat\fasttrain.py:150: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  tot += float(loss) * len(i)
+{"variant": "p0", "subject": 4, "seed": 0, "acc": 0.2917, "s": 209.2}
+{"variant": "p0", "subject": 3, "seed": 0, "acc": 0.3056, "s": 211.1}
+{"variant": "p0", "subject": 1, "seed": 0, "acc": 0.3472, "s": 213.0}
+{"variant": "p0", "subject": 2, "seed": 0, "acc": 0.2083, "s": 213.3}
+{"variant": "p0", "subject": 5, "seed": 0, "acc": 0.1944, "s": 236.8}
+{"variant": "p0", "subject": 6, "seed": 0, "acc": 0.2917, "s": 236.8}
+{"variant": "p0", "subject": 7, "seed": 0, "acc": 0.4167, "s": 235.4}
+{"variant": "p0", "subject": 8, "seed": 0, "acc": 0.3333, "s": 236.4}
+{"variant": "v10", "subject": 1, "seed": 0, "acc": 0.3194, "s": 228.8}
+{"variant": "p0", "subject": 9, "seed": 0, "acc": 0.4167, "s": 231.6}
+{"variant": "v10", "subject": 2, "seed": 0, "acc": 0.2361, "s": 230.9}
+{"variant": "v10", "subject": 3, "seed": 0, "acc": 0.4861, "s": 233.7}
+{"variant": "v10", "subject": 4, "seed": 0, "acc": 0.1944, "s": 227.2}
+{"variant": "v10", "subject": 6, "seed": 0, "acc": 0.2361, "s": 225.0}
+{"variant": "v10", "subject": 5, "seed": 0, "acc": 0.2222, "s": 229.7}
+{"variant": "v10", "subject": 7, "seed": 0, "acc": 0.3194, "s": 227.4}
+{"variant": "v10", "subject": 9, "seed": 0, "acc": 0.3333, "s": 228.1}
+{"variant": "v10", "subject": 8, "seed": 0, "acc": 0.3056, "s": 229.2}
+{"variant": "v10s", "subject": 1, "seed": 0, "acc": 0.3056, "s": 226.8}
+{"variant": "v10s", "subject": 2, "seed": 0, "acc": 0.2778, "s": 230.4}
+{"variant": "v10s", "subject": 3, "seed": 0, "acc": 0.5556, "s": 178.5}
+{"variant": "v10s", "subject": 5, "seed": 0, "acc": 0.2778, "s": 179.0}
+{"variant": "v10s", "subject": 4, "seed": 0, "acc": 0.1389, "s": 180.9}
+{"variant": "v10s", "subject": 6, "seed": 0, "acc": 0.2917, "s": 179.4}
+{"variant": "v10s", "subject": 7, "seed": 0, "acc": 0.3889, "s": 215.7}
+{"variant": "v10s", "subject": 8, "seed": 0, "acc": 0.2917, "s": 220.0}
+{"variant": "v10s", "subject": 9, "seed": 0, "acc": 0.375, "s": 221.5}
+{"variant": "v10s_v5", "subject": 1, "seed": 0, "acc": 0.3889, "s": 224.1}
+{"variant": "v10s_v5", "subject": 2, "seed": 0, "acc": 0.1806, "s": 224.4}
+{"variant": "v10s_v5", "subject": 3, "seed": 0, "acc": 0.375, "s": 222.2}
+{"variant": "v10s_v5", "subject": 4, "seed": 0, "acc": 0.2222, "s": 221.7}
+{"variant": "v10s_v5", "subject": 5, "seed": 0, "acc": 0.2639, "s": 222.8}
+{"variant": "v10s_v5", "subject": 6, "seed": 0, "acc": 0.2778, "s": 216.6}
+{"variant": "v10s_v5", "subject": 7, "seed": 0, "acc": 0.4444, "s": 213.6}
+{"variant": "v10s_v5", "subject": 8, "seed": 0, "acc": 0.2917, "s": 214.2}
+{"variant": "v10s_v5", "subject": 9, "seed": 0, "acc": 0.3611, "s": 218.2}
+{"variant": "v10s_mom", "subject": 2, "seed": 0, "acc": 0.2222, "s": 205.5}
+{"variant": "v10s_mom", "subject": 1, "seed": 0, "acc": 0.3333, "s": 207.5}
+{"variant": "v10s_mom", "subject": 3, "seed": 0, "acc": 0.3611, "s": 205.7}
+{"variant": "v10s_mom", "subject": 4, "seed": 0, "acc": 0.1944, "s": 206.3}
+{"variant": "v10s_mom", "subject": 7, "seed": 0, "acc": 0.2778, "s": 168.5}
+{"variant": "v10s_mom", "subject": 6, "seed": 0, "acc": 0.2639, "s": 171.0}
+{"variant": "v10s_mom", "subject": 5, "seed": 0, "acc": 0.1944, "s": 172.7}
+{"variant": "v10s_mom", "subject": 8, "seed": 0, "acc": 0.3056, "s": 178.8}
+{"variant": "v10s_mom", "subject": 9, "seed": 0, "acc": 0.3472, "s": 207.8}
+{"variant": "v10s_v6", "subject": 1, "seed": 0, "acc": 0.3611, "s": 220.2}
+{"variant": "v10s_v6", "subject": 2, "seed": 0, "acc": 0.2639, "s": 221.9}
+{"variant": "v10s_v6", "subject": 3, "seed": 0, "acc": 0.4861, "s": 224.8}
+{"variant": "v10s_v6", "subject": 4, "seed": 0, "acc": 0.2639, "s": 224.4}
+{"variant": "v10s_v6", "subject": 6, "seed": 0, "acc": 0.3472, "s": 223.2}
+{"variant": "v10s_v6", "subject": 5, "seed": 0, "acc": 0.2361, "s": 226.5}
+{"variant": "v10s_v6", "subject": 7, "seed": 0, "acc": 0.3333, "s": 223.3}
+{"variant": "v10s_v6", "subject": 8, "seed": 0, "acc": 0.2917, "s": 215.8}
+{"variant": "v10s_xyz", "subject": 1, "seed": 0, "acc": 0.3472, "s": 204.6}
+{"variant": "v10s_v6", "subject": 9, "seed": 0, "acc": 0.4028, "s": 216.4}
+{"variant": "v10s_xyz", "subject": 2, "seed": 0, "acc": 0.2361, "s": 202.0}
+{"variant": "v10s_xyz", "subject": 3, "seed": 0, "acc": 0.5, "s": 205.2}
+{"variant": "v10s_xyz", "subject": 4, "seed": 0, "acc": 0.1528, "s": 204.7}
+{"variant": "v10s_xyz", "subject": 5, "seed": 0, "acc": 0.2361, "s": 207.2}
+{"variant": "v10s_xyz", "subject": 6, "seed": 0, "acc": 0.3472, "s": 204.7}
+{"variant": "v10s_xyz", "subject": 8, "seed": 0, "acc": 0.3194, "s": 328.9}
+{"variant": "v10s_xyz", "subject": 7, "seed": 0, "acc": 0.4028, "s": 334.4}
+{"variant": "v10s_xyz", "subject": 9, "seed": 0, "acc": 0.3889, "s": 329.4}
+{"variant": "v10s_wd", "subject": 1, "seed": 0, "acc": 0.3056, "s": 324.5}
+{"variant": "v10s_wd", "subject": 2, "seed": 0, "acc": 0.2917, "s": 191.7}
+{"variant": "v10s_wd", "subject": 3, "seed": 0, "acc": 0.5417, "s": 197.2}
+{"variant": "v10s_wd", "subject": 5, "seed": 0, "acc": 0.2639, "s": 196.7}
+{"variant": "v10s_wd", "subject": 4, "seed": 0, "acc": 0.1111, "s": 204.9}
+{"variant": "v10s_wd", "subject": 7, "seed": 0, "acc": 0.375, "s": 238.7}
+{"variant": "v10s_wd", "subject": 6, "seed": 0, "acc": 0.3056, "s": 248.0}
+{"variant": "v10s_wd", "subject": 8, "seed": 0, "acc": 0.2917, "s": 239.5}
+{"variant": "v10s_wd", "subject": 9, "seed": 0, "acc": 0.3472, "s": 246.1}
+{"variant": "v10s_xyz_wd", "subject": 1, "seed": 0, "acc": 0.3611, "s": 241.5}
+{"variant": "v10s_xyz_wd", "subject": 2, "seed": 0, "acc": 0.2222, "s": 249.2}
+{"variant": "v10s_xyz_wd", "subject": 3, "seed": 0, "acc": 0.4444, "s": 248.4}
+{"variant": "v10s_xyz_wd", "subject": 4, "seed": 0, "acc": 0.1528, "s": 239.1}
+{"variant": "v10s_xyz_wd", "subject": 5, "seed": 0, "acc": 0.2639, "s": 210.2}
+{"variant": "v10s_xyz_wd", "subject": 6, "seed": 0, "acc": 0.3333, "s": 206.1}
+{"variant": "v10s_xyz_wd", "subject": 8, "seed": 0, "acc": 0.3194, "s": 206.2}
+{"variant": "v10s_xyz_wd", "subject": 7, "seed": 0, "acc": 0.3889, "s": 207.6}
+{"variant": "v10s_xyz_wd", "subject": 9, "seed": 0, "acc": 0.375, "s": 113.1}
+            p0 val_T mean acc 31.17% (202/648)  kappa 0.0823
+           v10 val_T mean acc 29.48% (191/648)  kappa 0.0597
+          v10s val_T mean acc 32.25% (209/648)  kappa 0.0967
+      v10s_mom val_T mean acc 27.78% (180/648)  kappa 0.0370
+       v10s_v5 val_T mean acc 31.17% (202/648)  kappa 0.0823
+       v10s_v6 val_T mean acc 33.18% (215/648)  kappa 0.1091
+       v10s_wd val_T mean acc 31.48% (204/648)  kappa 0.0864
+      v10s_xyz val_T mean acc 32.56% (211/648)  kappa 0.1008
+   v10s_xyz_wd val_T mean acc 31.79% (206/648)  kappa 0.0905

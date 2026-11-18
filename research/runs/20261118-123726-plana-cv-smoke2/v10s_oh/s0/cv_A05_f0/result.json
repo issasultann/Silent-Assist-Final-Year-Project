@@ -1,0 +1,21 @@
+{
+  "variant": "v10s_oh",
+  "kind": "cv",
+  "subject": 5,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.20833333333333334,
+    "correct": 15,
+    "precision_macro": 0.21428571428571425,
+    "f1_macro": 0.21037296037296038,
+    "kappa": -0.05555555555555558,
+    "n": 72
+  },
+  "keep_frac_val": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seconds": 180.6
+}

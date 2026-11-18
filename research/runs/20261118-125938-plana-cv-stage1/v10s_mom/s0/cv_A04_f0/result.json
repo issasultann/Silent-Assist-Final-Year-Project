@@ -1,0 +1,21 @@
+{
+  "variant": "v10s_mom",
+  "kind": "cv",
+  "subject": 4,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.19444444444444445,
+    "correct": 14,
+    "precision_macro": 0.18995098039215685,
+    "f1_macro": 0.19117866782340465,
+    "kappa": -0.07407407407407418,
+    "n": 72
+  },
+  "keep_frac_val": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seconds": 206.3
+}

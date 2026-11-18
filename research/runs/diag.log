@@ -1,0 +1,31 @@
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261118-141540-plana-cv-diag jobs 27
+{"variant": "diag_full", "subject": 2, "seed": 0, "acc": 0.2083, "s": 212.4}
+{"variant": "diag_full", "subject": 3, "seed": 0, "acc": 0.5139, "s": 214.5}
+{"variant": "diag_full", "subject": 4, "seed": 0, "acc": 0.1528, "s": 214.7}
+{"variant": "diag_full", "subject": 1, "seed": 0, "acc": 0.2917, "s": 215.7}
+{"variant": "diag_full", "subject": 5, "seed": 0, "acc": 0.2639, "s": 198.8}
+{"variant": "diag_full", "subject": 7, "seed": 0, "acc": 0.4444, "s": 198.6}
+{"variant": "diag_full", "subject": 8, "seed": 0, "acc": 0.3194, "s": 198.7}
+{"variant": "diag_full", "subject": 6, "seed": 0, "acc": 0.3194, "s": 201.6}
+{"variant": "diag_full", "subject": 9, "seed": 0, "acc": 0.375, "s": 172.5}
+{"variant": "diag_full_flat", "subject": 1, "seed": 0, "acc": 0.3056, "s": 176.5}
+{"variant": "diag_full_flat", "subject": 2, "seed": 0, "acc": 0.2778, "s": 176.0}
+{"variant": "diag_full_flat", "subject": 3, "seed": 0, "acc": 0.375, "s": 174.5}
+{"variant": "diag_full_flat", "subject": 4, "seed": 0, "acc": 0.1389, "s": 185.2}
+{"variant": "diag_full_flat", "subject": 5, "seed": 0, "acc": 0.25, "s": 186.1}
+{"variant": "diag_full_flat", "subject": 7, "seed": 0, "acc": 0.3472, "s": 185.7}
+{"variant": "diag_full_flat", "subject": 6, "seed": 0, "acc": 0.3889, "s": 187.6}
+{"variant": "diag_full_flat", "subject": 8, "seed": 0, "acc": 0.2917, "s": 159.4}
+{"variant": "plus_flat", "subject": 1, "seed": 0, "acc": 0.3056, "s": 157.4}
+{"variant": "diag_full_flat", "subject": 9, "seed": 0, "acc": 0.4167, "s": 158.2}
+{"variant": "plus_flat", "subject": 2, "seed": 0, "acc": 0.2778, "s": 158.9}
+{"variant": "plus_flat", "subject": 3, "seed": 0, "acc": 0.3889, "s": 310.2}
+{"variant": "plus_flat", "subject": 4, "seed": 0, "acc": 0.2361, "s": 318.3}
+{"variant": "plus_flat", "subject": 5, "seed": 0, "acc": 0.25, "s": 331.5}
+{"variant": "plus_flat", "subject": 6, "seed": 0, "acc": 0.375, "s": 348.4}
+{"variant": "plus_flat", "subject": 7, "seed": 0, "acc": 0.3333, "s": 583.5}
+{"variant": "plus_flat", "subject": 8, "seed": 0, "acc": 0.25, "s": 579.6}
+{"variant": "plus_flat", "subject": 9, "seed": 0, "acc": 0.2917, "s": 581.9}
+     diag_full val_T mean acc 32.10% (208/648)  kappa 0.0947
+diag_full_flat val_T mean acc 31.02% (201/648)  kappa 0.0802
+     plus_flat val_T mean acc 30.09% (195/648)  kappa 0.0679

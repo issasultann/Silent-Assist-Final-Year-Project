@@ -1,0 +1,21 @@
+{
+  "variant": "diag_full",
+  "kind": "cv",
+  "subject": 7,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.4444444444444444,
+    "correct": 32,
+    "precision_macro": 0.4559422059422059,
+    "f1_macro": 0.440714605734767,
+    "kappa": 0.2592592592592593,
+    "n": 72
+  },
+  "keep_frac_val": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seconds": 198.6
+}

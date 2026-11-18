@@ -1,0 +1,232 @@
+{
+  "raw_config": {
+    "name": "plana",
+    "label": "Plan A",
+    "base": {
+      "features": {
+        "variant": "paper",
+        "log10": false,
+        "standardize": "none"
+      },
+      "graph": {
+        "tau": 0.3,
+        "eta": 0.5
+      },
+      "model": {
+        "dropout": 0.5,
+        "residual": false,
+        "gcn_edge_weight": true,
+        "evolve": true,
+        "straight_through": false
+      },
+      "train": {
+        "lr": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.001,
+        "batch_size": 64,
+        "epochs": 500,
+        "recon_weight": 0.0
+      },
+      "loso": {
+        "train_sessions": [
+          "T",
+          "E"
+        ]
+      }
+    },
+    "variants": {
+      "p0": {},
+      "v10": {
+        "features": {
+          "log10": true
+        }
+      },
+      "v10s": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        }
+      },
+      "v5": {
+        "features": {
+          "variant": "code"
+        },
+        "model": {
+          "residual": true,
+          "dropout": 0.2,
+          "gcn_edge_weight": false
+        }
+      },
+      "v10s_v5": {
+        "features": {
+          "variant": "code",
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "residual": true,
+          "dropout": 0.2,
+          "gcn_edge_weight": false
+        }
+      },
+      "v10s_res": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "residual": true
+        }
+      },
+      "v10s_mom": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "train": {
+          "momentum": 0.9
+        }
+      },
+      "v10s_v6": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "train": {
+          "recon_weight": 1.0
+        }
+      },
+      "v10s_v7": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "straight_through": true
+        }
+      },
+      "v10s_fe": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "evolve": false
+        }
+      },
+      "v10s_xyz": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "coords"
+        }
+      },
+      "v10s_oh": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "onehot"
+        }
+      },
+      "p0_oh": {
+        "features": {
+          "node_id": "onehot"
+        }
+      }
+    }
+  },
+  "resolved": {
+    "v10s_xyz": {
+      "features": {
+        "variant": "paper",
+        "log10": true,
+        "standardize": "channel_band",
+        "node_id": "coords"
+      },
+      "graph": {
+        "tau": 0.3,
+        "eta": 0.5
+      },
+      "model": {
+        "dropout": 0.5,
+        "residual": false,
+        "gcn_edge_weight": true,
+        "evolve": true,
+        "straight_through": false
+      },
+      "train": {
+        "lr": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.001,
+        "batch_size": 64,
+        "epochs": 500,
+        "recon_weight": 0.0
+      },
+      "loso": {
+        "train_sessions": [
+          "T",
+          "E"
+        ]
+      }
+    },
+    "v10s_oh": {
+      "features": {
+        "variant": "paper",
+        "log10": true,
+        "standardize": "channel_band",
+        "node_id": "onehot"
+      },
+      "graph": {
+        "tau": 0.3,
+        "eta": 0.5
+      },
+      "model": {
+        "dropout": 0.5,
+        "residual": false,
+        "gcn_edge_weight": true,
+        "evolve": true,
+        "straight_through": false
+      },
+      "train": {
+        "lr": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.001,
+        "batch_size": 64,
+        "epochs": 500,
+        "recon_weight": 0.0
+      },
+      "loso": {
+        "train_sessions": [
+          "T",
+          "E"
+        ]
+      }
+    }
+  },
+  "args": {
+    "config": "configs/plan_a_select.yaml",
+    "kind": "cv",
+    "variants": [
+      "v10s_xyz",
+      "v10s_oh"
+    ],
+    "subjects": [
+      1,
+      3,
+      5
+    ],
+    "folds": [
+      0
+    ],
+    "seeds": [
+      0
+    ],
+    "epochs": 100,
+    "workers": 4,
+    "tag": "-smoke2"
+  },
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "engine": "dense"
+}

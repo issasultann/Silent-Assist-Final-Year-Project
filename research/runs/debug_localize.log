@@ -1,0 +1,14 @@
+A08 sLDA val 0.764
+A08 base    train 0.917  val 0.236
+A08 noedge  train 1.000  val 0.444
+A08 fullg   train 0.898  val 0.250
+A08 noevo   train 0.921  val 0.250
+A08 reg     train 0.958  val 0.319
+A08 adamw   train 1.000  val 0.333
+A03 sLDA val 0.667
+A03 base    train 0.958  val 0.472
+A03 noedge  train 1.000  val 0.458
+A03 fullg   train 0.912  val 0.375
+A03 noevo   train 0.963  val 0.417
+A03 reg     train 0.912  val 0.389
+A03 adamw   train 0.977  val 0.444

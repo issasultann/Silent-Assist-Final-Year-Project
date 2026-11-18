@@ -1,0 +1,21 @@
+{
+  "variant": "plus_root",
+  "kind": "cv",
+  "subject": 3,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.3611111111111111,
+    "correct": 26,
+    "precision_macro": 0.35465686274509806,
+    "f1_macro": 0.35658464342674867,
+    "kappa": 0.14814814814814814,
+    "n": 72
+  },
+  "keep_frac_val": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seconds": 808.9
+}
