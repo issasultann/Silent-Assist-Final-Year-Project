@@ -1,0 +1,17 @@
+{
+  "variant": "abl_noedge_crop",
+  "kind": "cv",
+  "subject": 7,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.4722222222222222,
+    "correct": 34,
+    "precision_macro": 0.47012379227053136,
+    "f1_macro": 0.46728584264452266,
+    "kappa": 0.2962962962962963,
+    "n": 72
+  },
+  "keep_frac_val": null,
+  "seconds": 590.5
+}

@@ -1,0 +1,21 @@
+{
+  "variant": "plus_flat_crop",
+  "kind": "cv",
+  "subject": 3,
+  "seed": 0,
+  "fold": 0,
+  "val_T": {
+    "accuracy": 0.3055555555555556,
+    "correct": 22,
+    "precision_macro": 0.2975649350649351,
+    "f1_macro": 0.29895510835913314,
+    "kappa": 0.07407407407407407,
+    "n": 72
+  },
+  "keep_frac_val": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "seconds": 527.6
+}

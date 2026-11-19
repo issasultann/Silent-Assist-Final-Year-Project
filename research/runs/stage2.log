@@ -1,0 +1,54 @@
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261119-205231-plana-cvstage2 jobs 36
+{"variant": "plus_crop", "subject": 2, "seed": 0, "acc": 0.2639, "s": 562.7}
+{"variant": "plus_crop", "subject": 1, "seed": 0, "acc": 0.2917, "s": 564.3}
+{"variant": "plus_crop", "subject": 3, "seed": 0, "acc": 0.3194, "s": 564.5}
+{"variant": "plus_crop", "subject": 4, "seed": 0, "acc": 0.2083, "s": 564.5}
+{"variant": "plus_crop", "subject": 8, "seed": 0, "acc": 0.3472, "s": 522.6}
+{"variant": "plus_crop", "subject": 5, "seed": 0, "acc": 0.2083, "s": 524.9}
+{"variant": "plus_crop", "subject": 6, "seed": 0, "acc": 0.2083, "s": 524.5}
+{"variant": "plus_crop", "subject": 7, "seed": 0, "acc": 0.3472, "s": 525.1}
+{"variant": "plus_flat_crop", "subject": 1, "seed": 0, "acc": 0.2917, "s": 527.9}
+{"variant": "plus_flat_crop", "subject": 2, "seed": 0, "acc": 0.3056, "s": 527.4}
+{"variant": "plus_flat_crop", "subject": 3, "seed": 0, "acc": 0.3056, "s": 527.6}
+{"variant": "plus_crop", "subject": 9, "seed": 0, "acc": 0.3889, "s": 534.0}
+{"variant": "plus_flat_crop", "subject": 4, "seed": 0, "acc": 0.1944, "s": 545.8}
+{"variant": "plus_flat_crop", "subject": 6, "seed": 0, "acc": 0.2639, "s": 544.3}
+{"variant": "plus_flat_crop", "subject": 7, "seed": 0, "acc": 0.3889, "s": 540.5}
+{"variant": "plus_flat_crop", "subject": 5, "seed": 0, "acc": 0.2361, "s": 545.9}
+{"variant": "plus_flat_crop", "subject": 8, "seed": 0, "acc": 0.3611, "s": 529.2}
+{"variant": "plus_flat_crop", "subject": 9, "seed": 0, "acc": 0.4722, "s": 530.0}
+{"variant": "plus_root_flat_crop", "subject": 1, "seed": 0, "acc": 0.3472, "s": 590.2}
+{"variant": "plus_root_flat_crop", "subject": 2, "seed": 0, "acc": 0.3611, "s": 590.2}
+{"variant": "plus_root_flat_crop", "subject": 3, "seed": 0, "acc": 0.4167, "s": 595.3}
+{"variant": "plus_root_flat_crop", "subject": 4, "seed": 0, "acc": 0.25, "s": 596.1}
+{"variant": "plus_root_flat_crop", "subject": 5, "seed": 0, "acc": 0.2083, "s": 593.5}
+{"variant": "plus_root_flat_crop", "subject": 6, "seed": 0, "acc": 0.2778, "s": 595.9}
+{"variant": "plus_root_flat_crop", "subject": 7, "seed": 0, "acc": 0.375, "s": 614.7}
+{"variant": "plus_root_flat_crop", "subject": 8, "seed": 0, "acc": 0.4306, "s": 615.7}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\AK\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\AK\Documents\FYP\research\sfegat\experiment.py", line 66, in job
+    res["keep_frac_val"] = ft.keep_fractions(model, val)
+                           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\AK\Documents\FYP\research\sfegat\fasttrain.py", line 213, in keep_fractions
+    return [float(k.sum()) / base for k in aux["keeps"][1:]]
+            ~~~~~~~~~~~~~~~^~~~~~
+ZeroDivisionError: division by zero
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\AK\Documents\FYP\research\sfegat\experiment.py", line 169, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\AK\Documents\FYP\research\sfegat\experiment.py", line 155, in main
+    for r in pool.imap_unordered(job, specs):
+             ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\AK\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+ZeroDivisionError: division by zero

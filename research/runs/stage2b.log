@@ -1,0 +1,11 @@
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261119-215829-plana-cvstage2b jobs 9
+{"variant": "abl_noedge_crop", "subject": 1, "seed": 0, "acc": 0.4861, "s": 599.8}
+{"variant": "abl_noedge_crop", "subject": 2, "seed": 0, "acc": 0.375, "s": 601.2}
+{"variant": "abl_noedge_crop", "subject": 4, "seed": 0, "acc": 0.2778, "s": 601.3}
+{"variant": "abl_noedge_crop", "subject": 3, "seed": 0, "acc": 0.5, "s": 601.6}
+{"variant": "abl_noedge_crop", "subject": 5, "seed": 0, "acc": 0.2639, "s": 589.4}
+{"variant": "abl_noedge_crop", "subject": 7, "seed": 0, "acc": 0.4722, "s": 590.5}
+{"variant": "abl_noedge_crop", "subject": 8, "seed": 0, "acc": 0.4861, "s": 590.4}
+{"variant": "abl_noedge_crop", "subject": 6, "seed": 0, "acc": 0.2917, "s": 591.6}
+{"variant": "abl_noedge_crop", "subject": 9, "seed": 0, "acc": 0.5556, "s": 260.3}
+abl_noedge_crop val_T mean acc 41.20% (267/648)  kappa 0.2160

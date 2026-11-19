@@ -1,0 +1,401 @@
+{
+  "raw_config": {
+    "name": "plana",
+    "label": "Plan A",
+    "base": {
+      "features": {
+        "variant": "paper",
+        "log10": false,
+        "standardize": "none"
+      },
+      "graph": {
+        "tau": 0.3,
+        "eta": 0.5
+      },
+      "model": {
+        "dropout": 0.5,
+        "residual": false,
+        "gcn_edge_weight": true,
+        "evolve": true,
+        "straight_through": false
+      },
+      "train": {
+        "lr": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.001,
+        "batch_size": 64,
+        "epochs": 500,
+        "recon_weight": 0.0
+      },
+      "loso": {
+        "train_sessions": [
+          "T",
+          "E"
+        ]
+      }
+    },
+    "variants": {
+      "p0": {},
+      "v10": {
+        "features": {
+          "log10": true
+        }
+      },
+      "v10s": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        }
+      },
+      "v5": {
+        "features": {
+          "variant": "code"
+        },
+        "model": {
+          "residual": true,
+          "dropout": 0.2,
+          "gcn_edge_weight": false
+        }
+      },
+      "v10s_v5": {
+        "features": {
+          "variant": "code",
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "residual": true,
+          "dropout": 0.2,
+          "gcn_edge_weight": false
+        }
+      },
+      "v10s_res": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "residual": true
+        }
+      },
+      "v10s_mom": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "train": {
+          "momentum": 0.9
+        }
+      },
+      "v10s_v6": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "train": {
+          "recon_weight": 1.0
+        }
+      },
+      "v10s_v7": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "straight_through": true
+        }
+      },
+      "v10s_fe": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "evolve": false
+        }
+      },
+      "v10s_xyz": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "coords"
+        }
+      },
+      "v10s_oh": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "onehot"
+        }
+      },
+      "p0_oh": {
+        "features": {
+          "node_id": "onehot"
+        }
+      },
+      "v10s_wd": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "train": {
+          "weight_decay": 0.01
+        }
+      },
+      "v10s_xyz_wd": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "coords"
+        },
+        "train": {
+          "weight_decay": 0.01
+        }
+      },
+      "plus_crop": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "crops": {
+            "win": 3.0,
+            "stride": 0.25
+          }
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "plus_crop2": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "crops": {
+            "win": 2.0,
+            "stride": 0.5
+          }
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "plus_flat": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "readout": "flatten"
+        }
+      },
+      "plus_flat_crop": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "crops": {
+            "win": 3.0,
+            "stride": 0.25
+          }
+        },
+        "model": {
+          "readout": "flatten"
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "plus_xyz_crop": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "coords",
+          "crops": {
+            "win": 3.0,
+            "stride": 0.25
+          }
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "diag_full": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "graph": {
+          "mode": "full"
+        },
+        "model": {
+          "evolve": false
+        }
+      },
+      "diag_full_flat": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "graph": {
+          "mode": "full"
+        },
+        "model": {
+          "evolve": false,
+          "readout": "flatten"
+        }
+      },
+      "plus_root": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "root": true
+        }
+      },
+      "plus_root_flat": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "root": true,
+          "readout": "flatten"
+        }
+      },
+      "plus_root_xyz": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "node_id": "coords"
+        },
+        "model": {
+          "root": true
+        }
+      },
+      "plus_root_flat_crop": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "crops": {
+            "win": 3.0,
+            "stride": 0.25
+          }
+        },
+        "model": {
+          "root": true,
+          "readout": "flatten"
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "abl_noedge_crop": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band",
+          "crops": {
+            "win": 3.0,
+            "stride": 0.25
+          }
+        },
+        "graph": {
+          "mode": "none"
+        },
+        "model": {
+          "root": true,
+          "readout": "flatten",
+          "evolve": false
+        },
+        "train": {
+          "epochs": 100
+        }
+      },
+      "plus_root_flat_adam": {
+        "features": {
+          "log10": true,
+          "standardize": "channel_band"
+        },
+        "model": {
+          "root": true,
+          "readout": "flatten"
+        },
+        "train": {
+          "optimizer": "adamw",
+          "lr": 0.001,
+          "weight_decay": 0.01
+        }
+      }
+    }
+  },
+  "resolved": {
+    "abl_noedge_crop": {
+      "features": {
+        "variant": "paper",
+        "log10": true,
+        "standardize": "channel_band",
+        "crops": {
+          "win": 3.0,
+          "stride": 0.25
+        }
+      },
+      "graph": {
+        "tau": 0.3,
+        "eta": 0.5,
+        "mode": "none"
+      },
+      "model": {
+        "dropout": 0.5,
+        "residual": false,
+        "gcn_edge_weight": true,
+        "evolve": false,
+        "straight_through": false,
+        "root": true,
+        "readout": "flatten"
+      },
+      "train": {
+        "lr": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.001,
+        "batch_size": 64,
+        "epochs": 100,
+        "recon_weight": 0.0
+      },
+      "loso": {
+        "train_sessions": [
+          "T",
+          "E"
+        ]
+      }
+    }
+  },
+  "args": {
+    "config": "research/configs/plan_a_select.yaml",
+    "kind": "cv",
+    "variants": [
+      "abl_noedge_crop"
+    ],
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "folds": [
+      0
+    ],
+    "seeds": [
+      0
+    ],
+    "epochs": 100,
+    "workers": 4,
+    "tag": "stage2b"
+  },
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "torch": "2.14.1+cpu",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "engine": "dense"
+}

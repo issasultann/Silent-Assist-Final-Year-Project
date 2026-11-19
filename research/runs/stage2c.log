@@ -1,0 +1,3 @@
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261119-222245-plana-cvstage2c jobs 1
+{"variant": "plus_root_flat_crop", "subject": 9, "seed": 0, "acc": 0.4444, "s": 264.4}
+plus_root_flat_crop val_T mean acc 44.44% (32/72)  kappa 0.2593
