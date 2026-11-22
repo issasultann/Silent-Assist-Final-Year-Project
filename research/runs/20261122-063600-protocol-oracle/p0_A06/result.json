@@ -1,0 +1,9 @@
+{
+  "subject": 6,
+  "last_epoch": 500,
+  "last_acc": 0.3402777777777778,
+  "best_epoch": 210,
+  "best_acc": 0.3715277777777778,
+  "train_acc_last": 0.9756944444444444,
+  "seconds": 1202.4
+}

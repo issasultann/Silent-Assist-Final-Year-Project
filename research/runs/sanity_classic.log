@@ -1,0 +1,1894 @@
+Computing rank from data with rank=None
+    Using tolerance 34 (2.2e-16 eps * 22 dim * 6.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 23 (2.2e-16 eps * 22 dim * 4.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.3 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 22 (2.2e-16 eps * 22 dim * 4.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 10 (2.2e-16 eps * 22 dim * 2.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.3 (2.2e-16 eps * 22 dim * 1.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.1 (2.2e-16 eps * 22 dim * 1.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.4 (2.2e-16 eps * 22 dim * 1.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A01 (23s) fbcsp_lda@w2-6=0.747  ts_lr@w2-6=0.812  mdm@w2-6=0.705  logvar_lda@w2-6=0.611  fbcsp_lda@w2.5-4.5=0.774  ts_lr@w2.5-4.5=0.847  mdm@w2.5-4.5=0.760  logvar_lda@w2.5-4.5=0.597  psd_slda@w2-6=0.531  logpsd_slda@w2-6=0.556
+Computing rank from data with rank=None
+    Using tolerance 43 (2.2e-16 eps * 22 dim * 8.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 25 (2.2e-16 eps * 22 dim * 5.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 17 (2.2e-16 eps * 22 dim * 3.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 14 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.4 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 30 (2.2e-16 eps * 22 dim * 6.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 10 (2.2e-16 eps * 22 dim * 2.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.4 (2.2e-16 eps * 22 dim * 1.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.5 (2.2e-16 eps * 22 dim * 1.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.5 (2.2e-16 eps * 22 dim * 1.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A02 (22s) fbcsp_lda@w2-6=0.549  ts_lr@w2-6=0.569  mdm@w2-6=0.507  logvar_lda@w2-6=0.333  fbcsp_lda@w2.5-4.5=0.476  ts_lr@w2.5-4.5=0.462  mdm@w2.5-4.5=0.378  logvar_lda@w2.5-4.5=0.302  psd_slda@w2-6=0.337  logpsd_slda@w2-6=0.333
+Computing rank from data with rank=None
+    Using tolerance 50 (2.2e-16 eps * 22 dim * 1e+16  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 24 (2.2e-16 eps * 22 dim * 4.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 23 (2.2e-16 eps * 22 dim * 4.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 27 (2.2e-16 eps * 22 dim * 5.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 30 (2.2e-16 eps * 22 dim * 6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 27 (2.2e-16 eps * 22 dim * 5.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 22 (2.2e-16 eps * 22 dim * 4.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 20 (2.2e-16 eps * 22 dim * 4.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 33 (2.2e-16 eps * 22 dim * 6.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 3.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 20 (2.2e-16 eps * 22 dim * 4.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 3.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A03 (29s) fbcsp_lda@w2-6=0.743  ts_lr@w2-6=0.833  mdm@w2-6=0.642  logvar_lda@w2-6=0.656  fbcsp_lda@w2.5-4.5=0.778  ts_lr@w2.5-4.5=0.851  mdm@w2.5-4.5=0.681  logvar_lda@w2.5-4.5=0.646  psd_slda@w2-6=0.684  logpsd_slda@w2-6=0.698
+Computing rank from data with rank=None
+    Using tolerance 29 (2.2e-16 eps * 22 dim * 5.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 24 (2.2e-16 eps * 22 dim * 4.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 21 (2.2e-16 eps * 22 dim * 4.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.9 (2.2e-16 eps * 22 dim * 2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.1 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.2 (2.2e-16 eps * 22 dim * 1.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 17 (2.2e-16 eps * 22 dim * 3.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.8 (2.2e-16 eps * 22 dim * 1.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.8 (2.2e-16 eps * 22 dim * 1.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.3 (2.2e-16 eps * 22 dim * 1.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 5.7 (2.2e-16 eps * 22 dim * 1.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A04 (36s) fbcsp_lda@w2-6=0.583  ts_lr@w2-6=0.653  mdm@w2-6=0.622  logvar_lda@w2-6=0.503  fbcsp_lda@w2.5-4.5=0.628  ts_lr@w2.5-4.5=0.594  mdm@w2.5-4.5=0.562  logvar_lda@w2.5-4.5=0.465  psd_slda@w2-6=0.451  logpsd_slda@w2-6=0.472
+Computing rank from data with rank=None
+    Using tolerance 24 (2.2e-16 eps * 22 dim * 4.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 3.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.7 (2.2e-16 eps * 22 dim * 2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.7 (2.2e-16 eps * 22 dim * 1.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.9 (2.2e-16 eps * 22 dim * 1.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.8 (2.2e-16 eps * 22 dim * 2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.9 (2.2e-16 eps * 22 dim * 1.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.8 (2.2e-16 eps * 22 dim * 1.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 5.9 (2.2e-16 eps * 22 dim * 1.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 5.4 (2.2e-16 eps * 22 dim * 1.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A05 (31s) fbcsp_lda@w2-6=0.455  ts_lr@w2-6=0.424  mdm@w2-6=0.438  logvar_lda@w2-6=0.285  fbcsp_lda@w2.5-4.5=0.587  ts_lr@w2.5-4.5=0.424  mdm@w2.5-4.5=0.431  logvar_lda@w2.5-4.5=0.295  psd_slda@w2-6=0.337  logpsd_slda@w2-6=0.344
+Computing rank from data with rank=None
+    Using tolerance 50 (2.2e-16 eps * 22 dim * 1e+16  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 28 (2.2e-16 eps * 22 dim * 5.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 22 (2.2e-16 eps * 22 dim * 4.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 17 (2.2e-16 eps * 22 dim * 3.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 14 (2.2e-16 eps * 22 dim * 2.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 31 (2.2e-16 eps * 22 dim * 6.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 3.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.8 (2.2e-16 eps * 22 dim * 2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.2 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A06 (30s) fbcsp_lda@w2-6=0.493  ts_lr@w2-6=0.559  mdm@w2-6=0.465  logvar_lda@w2-6=0.396  fbcsp_lda@w2.5-4.5=0.427  ts_lr@w2.5-4.5=0.476  mdm@w2.5-4.5=0.438  logvar_lda@w2.5-4.5=0.413  psd_slda@w2-6=0.413  logpsd_slda@w2-6=0.403
+Computing rank from data with rank=None
+    Using tolerance 31 (2.2e-16 eps * 22 dim * 6.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 21 (2.2e-16 eps * 22 dim * 4.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 17 (2.2e-16 eps * 22 dim * 3.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 14 (2.2e-16 eps * 22 dim * 2.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 8.8 (2.2e-16 eps * 22 dim * 1.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.1 (2.2e-16 eps * 22 dim * 1.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 5.8 (2.2e-16 eps * 22 dim * 1.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 21 (2.2e-16 eps * 22 dim * 4.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.3 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.5 (2.2e-16 eps * 22 dim * 1.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.2 (2.2e-16 eps * 22 dim * 1.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 4.9 (2.2e-16 eps * 22 dim * 9.9e+14  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 4 (2.2e-16 eps * 22 dim * 8.1e+14  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A07 (29s) fbcsp_lda@w2-6=0.757  ts_lr@w2-6=0.694  mdm@w2-6=0.455  logvar_lda@w2-6=0.538  fbcsp_lda@w2.5-4.5=0.757  ts_lr@w2.5-4.5=0.778  mdm@w2.5-4.5=0.503  logvar_lda@w2.5-4.5=0.528  psd_slda@w2-6=0.653  logpsd_slda@w2-6=0.632
+Computing rank from data with rank=None
+    Using tolerance 68 (2.2e-16 eps * 22 dim * 1.4e+16  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 40 (2.2e-16 eps * 22 dim * 8.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 28 (2.2e-16 eps * 22 dim * 5.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 28 (2.2e-16 eps * 22 dim * 5.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 26 (2.2e-16 eps * 22 dim * 5.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 22 (2.2e-16 eps * 22 dim * 4.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 16 (2.2e-16 eps * 22 dim * 3.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 45 (2.2e-16 eps * 22 dim * 9.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 28 (2.2e-16 eps * 22 dim * 5.8e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 20 (2.2e-16 eps * 22 dim * 4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 19 (2.2e-16 eps * 22 dim * 3.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 15 (2.2e-16 eps * 22 dim * 3.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 11 (2.2e-16 eps * 22 dim * 2.2e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A08 (30s) fbcsp_lda@w2-6=0.663  ts_lr@w2-6=0.705  mdm@w2-6=0.705  logvar_lda@w2-6=0.552  fbcsp_lda@w2.5-4.5=0.757  ts_lr@w2.5-4.5=0.764  mdm@w2.5-4.5=0.740  logvar_lda@w2.5-4.5=0.576  psd_slda@w2-6=0.556  logpsd_slda@w2-6=0.611
+Computing rank from data with rank=None
+    Using tolerance 82 (2.2e-16 eps * 22 dim * 1.7e+16  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 26 (2.2e-16 eps * 22 dim * 5.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 21 (2.2e-16 eps * 22 dim * 4.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 20 (2.2e-16 eps * 22 dim * 4.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 12 (2.2e-16 eps * 22 dim * 2.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 10 (2.2e-16 eps * 22 dim * 2.1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 9.2 (2.2e-16 eps * 22 dim * 1.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.2 (2.2e-16 eps * 22 dim * 1.5e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 55 (2.2e-16 eps * 22 dim * 1.1e+16  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 18 (2.2e-16 eps * 22 dim * 3.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 14 (2.2e-16 eps * 22 dim * 2.9e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 13 (2.2e-16 eps * 22 dim * 2.7e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 7.9 (2.2e-16 eps * 22 dim * 1.6e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.9 (2.2e-16 eps * 22 dim * 1.4e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 6.2 (2.2e-16 eps * 22 dim * 1.3e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+Computing rank from data with rank=None
+    Using tolerance 4.9 (2.2e-16 eps * 22 dim * 1e+15  max singular value)
+    Estimated rank (data): 22
+    data: rank 22 computed from 22 data channels with 0 projectors
+Reducing data rank from 22 -> 22
+Estimating class=0 covariance using LEDOIT_WOLF
+Done.
+Estimating class=1 covariance using LEDOIT_WOLF
+Done.
+Estimating class=2 covariance using LEDOIT_WOLF
+Done.
+Estimating class=3 covariance using LEDOIT_WOLF
+Done.
+A09 (29s) fbcsp_lda@w2-6=0.601  ts_lr@w2-6=0.778  mdm@w2-6=0.705  logvar_lda@w2-6=0.705  fbcsp_lda@w2.5-4.5=0.688  ts_lr@w2.5-4.5=0.816  mdm@w2.5-4.5=0.674  logvar_lda@w2.5-4.5=0.670  psd_slda@w2-6=0.649  logpsd_slda@w2-6=0.632
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261122-040005-sanity-classic
+pipeline                    A01  A02  A03  A04  A05  A06  A07  A08  A09    mean  kappa
+fbcsp_lda@w2-6               75   55   74   58   45   49   76   66   60   62.11  0.495
+ts_lr@w2-6                   81   57   83   65   42   56   69   70   78   66.98  0.560
+mdm@w2-6                     70   51   64   62   44   47   45   70   70   58.26  0.443
+logvar_lda@w2-6              61   33   66   50   28   40   54   55   70   50.89  0.345
+fbcsp_lda@w2.5-4.5           77   48   78   63   59   43   76   76   69   65.24  0.537
+ts_lr@w2.5-4.5               85   46   85   59   42   48   78   76   82   66.78  0.557
+mdm@w2.5-4.5                 76   38   68   56   43   44   50   74   67   57.41  0.432
+logvar_lda@w2.5-4.5          60   30   65   47   30   41   53   58   67   49.92  0.332
+psd_slda@w2-6                53   34   68   45   34   41   65   56   65   51.23  0.350
+logpsd_slda@w2-6             56   33   70   47   34   40   63   61   63   52.01  0.360
