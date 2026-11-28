@@ -1,0 +1,8 @@
+A08 sLDA val 0.556
+A08 base    train 1.000  val 0.403
+A08 noedge  train 1.000  val 0.500
+A08 reg     train 1.000  val 0.444
+A03 sLDA val 0.556
+A03 base    train 1.000  val 0.375
+A03 noedge  train 1.000  val 0.556
+A03 reg     train 1.000  val 0.375
