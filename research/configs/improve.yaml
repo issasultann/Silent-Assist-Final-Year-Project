@@ -1,0 +1,53 @@
+# Improving-results experiments (2026-12-05). Runner: scripts/improve_results.py
+# Everything here is SFE-GAT+ (ours) or a baseline. Not paper-literal.
+# Selection on session-T CV only; session E is touched once per chosen variant (--kind sd).
+base:
+  data: {tmin: 1.5, tmax: 6.0, band: [4.0, 40.0], order: 4, ea: session, crop: 500, test_crops: 3, tau: 0.3, decim: 2}
+  train: {epochs: 100, loso_epochs: 30, ft_epochs: 50, ft_lr: 0.0003, batch_size: 32, lr: 0.001, weight_decay: 0.01, label_smoothing: 0.1,
+          recon_weight: 0.0, schedule: cosine}
+  model: {arch: sfegat_plus, f1: 8, kernel: 31, spatial_maps: 2, n_seg: 4, feat_dropout: 0.25,
+          body: {hidden: 32, heads: 4, n_blocks: 3, dropout: 0.5, eta: 0.5, root: true, readout: flatten}}
+variants:
+  # SFE-GAT+ : learned graph-filtered band power -> full SFE-GAT body (3 evo blocks)
+  plus: {}
+  plus_noea: {data: {ea: none}}                        # ablation: no Euclidean Alignment
+  plus_mean: {model: {body: {readout: mean}}}          # paper readout (mean pool)
+  plus_recon: {train: {recon_weight: 0.1}}             # V6-style GAE loss: makes evolution trainable
+  plus_noroot: {model: {body: {root: false}}}          # paper GATv2 (no self weight)
+  # baseline (not a graph model)
+  eegnet: {train: {epochs: 300, loso_epochs: 60}, model: {arch: eegnet, f1: 8, d: 2, f2: 16, kernel: 32, dropout: 0.5, body: null}}
+  eegnet_noea: {data: {ea: none}, train: {epochs: 300, loso_epochs: 60}, model: {arch: eegnet, f1: 8, d: 2, f2: 16, kernel: 32, dropout: 0.5, body: null}}
+  # ---- 2026-12-05 evening: anti-overfitting candidates (selection on T-CV, 4 folds) ----
+  # small body: hidden 16 x 2 heads (D = 32) instead of 32 x 4 (D = 128); L = 3 kept
+  small_recon: {train: {recon_weight: 0.1}, model: {body: {hidden: 16, heads: 2}}}
+  small_recon_mix: {train: {recon_weight: 0.1, mixup: 0.2}, model: {body: {hidden: 16, heads: 2}}}
+  # dual branch: small SFE-GAT+ graph branch + EEGNet-8,2 branch, one fused linear head
+  dual_recon: {train: {recon_weight: 0.1},
+               model: {arch: sfegat_dual, body: {hidden: 16, heads: 2},
+                       eegnet: {f1: 8, d: 2, f2: 16, kernel: 32, dropout: 0.5}}}
+  # ---- 2026-12-06: ATCNet (Altaheri et al., IEEE TII 2023, doi:10.1109/TII.2022.3197419) ----
+  # PyTorch port: sfegat/atcnet.py. Its docstring lists every adaptation to 125 Hz / 500-sample
+  # crops (kernel 64 -> 32, pools 8,7 -> 4,7: 17 steps, 5 windows of 13). ATCNet settings sit
+  # under model.atcnet; the top-level f1/kernel/... keys belong to the graph front end.
+  # Optimiser NOT changed (AdamW 1e-3, wd 1e-2, cosine, label smoothing 0.1, batch 32). The
+  # authors used Adam 1e-3 with per-layer L2 (conv 0.009, dense 0.5) and max-norm 0.6 on the
+  # conv kernels. The max-norm is kept inside the model; the L2 is replaced by AdamW's weight decay.
+  # baseline (not a graph model; can never be BEST)
+  atcnet: {train: {epochs: 300, loso_epochs: 60, recon_weight: 0.0},
+           model: {arch: atcnet, body: null,
+                   atcnet: &atc {f1: 16, d: 2, kernel: 32, kernel2: 16, pool1: 4, pool2: 7,
+                                 dropout: 0.3, n_windows: 5, heads: 2, key_dim: 8,
+                                 att_dropout: 0.5, att_out_dropout: 0.3, tcn_depth: 2,
+                                 tcn_kernel: 4, tcn_filters: 32, tcn_dropout: 0.3, max_norm: 0.6}}}
+  # dual branch: small SFE-GAT+ graph branch (as dual_recon) + ATCNet branch (window-averaged
+  # 32-d TCN features, no per-window dense), one fused linear head. loso_epochs 60 is set like
+  # the other 300-epoch models (eegnet, atcnet).
+  atc_dual_recon: {train: {recon_weight: 0.1, epochs: 300, loso_epochs: 60},
+                   model: {arch: sfegat_atcdual, body: {hidden: 16, heads: 2}, atcnet: *atc}}
+  # ---- 2026-12-06 v2 (calibration-free / few-shot; scripts/cloud_pipeline_v2.sh) ----
+  # Same models with LONGER LOSO training. EEGNet was under-fitted in LOSO (train 69 %), so 200 epochs
+  # instead of 60. The GNN memorised (train 97 % at 30 epochs), so its v2 partner is the regularised
+  # small body + mixup with 60 epochs. Fine-tuning (kind fs) uses ft_epochs 50 and ft_lr 3e-4 from base.
+  eegnet_long: {train: {epochs: 300, loso_epochs: 200}, model: {arch: eegnet, f1: 8, d: 2, f2: 16, kernel: 32, dropout: 0.5, body: null}}
+  atcnet_long: {train: {epochs: 300, loso_epochs: 200, recon_weight: 0.0}, model: {arch: atcnet, body: null, atcnet: *atc}}
+  small_recon_mix_long: {train: {recon_weight: 0.1, mixup: 0.2, loso_epochs: 60}, model: {body: {hidden: 16, heads: 2}}}
