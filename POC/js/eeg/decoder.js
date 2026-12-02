@@ -158,3 +158,111 @@
                     decoded: true, mode: mode, source: p.source, cuedCls: p.cuedCls, trial: p.trial,
                     correct: pred === p.trial.trueCls,
                     graphs: [r.trace.evo0, r.trace.evo1, r.trace.evo2, r.trace.evo3], edgeCounts: r.edgeCounts,
+                    preliminary: m.preliminary, stub: m.stub, elapsedMs: r.timings && r.timings.totalMs, ts: now() };
+    if (p.expected && p.expected.probs) {
+      var d = 0;
+      for (var i = 0; i < r.probs.length; i++) d = Math.max(d, Math.abs(r.probs[i] - p.expected.probs[i]));
+      payload.expectedMaxAbs = d;
+    }
+    sset('decoder.last', { trialId: p.trial.id, cls: pred, conf: r.conf, correct: payload.correct, probs: use,
+                           edgeCounts: r.edgeCounts, mode: mode, elapsedMs: payload.elapsedMs, decoder: r.decoder });
+    var delay = sget('prefs.decodeAnimation', true) ? (cfg().decodeAnimMs || 0) : 0;
+    if (st.timer != null && SA.clock) SA.clock.cancel(st.timer);
+    if (delay > 0 && SA.clock && SA.clock.after) {
+      st.timer = SA.clock.after(delay, function () { st.timer = null; emit('eeg:decoded', payload); });
+    } else emit('eeg:decoded', payload);
+    return payload;
+  };
+
+  D.exemplar = function () {
+    if (st.exemplar) return st.exemplar;
+    var r = replay(), w = weights();
+    if (!r || !w || !r.records || !r.records.length) return null;
+    var id = r.manifest && r.manifest.exemplarId, rec = (id && findRec(id)) || r.records.filter(function (x) { return x.trueCls === 'feet'; })[0] || r.records[0];
+    var out = D.decode(trialOf(rec)), m = meta();
+    st.exemplar = { trialId: rec.id, graphs: [out.trace.evo0, out.trace.evo1, out.trace.evo2, out.trace.evo3], edgeCounts: out.edgeCounts,
+                    decoder: out.decoder,
+                    caption: 'Illustrative: BCI IV-2a A01 session E trial #' + rec.index + ' — Scripted mode does not decode EEG' +
+                      (out.decoder === 'sfegat_plus' ? ' · ' + LABEL.sfegat_plus + ', preprocessed offline' : '') +
+                      (id && rec.id === id ? ' · picked because it decodes correctly (viva script); not representative' : ''),   // RT2-07 / ADR 0001 D22
+                    stub: m.stub, preliminary: m.preliminary };
+    return st.exemplar;
+  };
+  function emitExemplar() {
+    if (cfg().scriptedExemplar === false || cfg().scriptedExemplar === 'off') return;
+    try { var e = D.exemplar(); if (e) emit('eeg:exemplar', e); } catch (err) { if (root.console) root.console.error('[eeg] exemplar', err); }
+  }
+
+  D.synthEval = function (n, done) {
+    n = n || cfg().synth && cfg().synth.nEval || 40;
+    var cl = classes(), i = 0, ok = 0, rows = [];
+    function step() {
+      if (i >= n) { st.synthStats = { n: n, correct: ok, accuracy: ok / n, rows: rows }; if (done) done(st.synthStats); return; }
+      var cls = cl[i % cl.length], k = Math.floor(i / cl.length), t = SA.eeg.synth.trial(cls, k);
+      var r = D.decode(t); rows.push({ id: t.id, pred: r.pred }); if (r.pred === cls) ok++;
+      i++;
+      if (SA.clock && SA.clock.after && done) SA.clock.after(0, step); else step();
+    }
+    step();
+    return st.synthStats;
+  };
+  D.synthStats = function () { return st.synthStats; };
+
+  function onToken(p) {
+    if (!p || !p.cls) return;
+    emit('eeg:decoded', { token: p.token || tokenOf(p.cls), cls: p.cls, conf: sget('decoder.sliders.neural', 0.92), probs: null,
+                          calibrated: false, decoded: false, mode: sget('decoder.mode', 'scripted'), source: p.source || 'keyboard',
+                          cuedCls: p.cls, trial: null, correct: null, graphs: null, edgeCounts: null,
+                          preliminary: false, stub: false, ts: p.ts || now() });
+  }
+
+  function onDecodeRequest(p) {
+    try { D.decodeTrial(p || {}); } catch (err) { if (root.console) root.console.error('[eeg] decode failed', err); }
+  }
+
+  function onHarnessSet(p) {
+    if (!p || typeof p.key !== 'string' || p.key.indexOf('decoder.') !== 0 || p.key === 'decoder.errpPin') return;
+    var k = p.key, v = p.value;
+    if (k === 'decoder.mode') {
+      if (MODES.indexOf(v) < 0 || !D.available(v)) return;
+      var prev = sget('decoder.mode', 'scripted');
+      if (prev === v) return;
+      sset('decoder.mode', v);
+      emit('decoder:modeChanged', { mode: v, prev: prev });
+      if (v === 'scripted') emitExemplar();
+    } else if (k === 'decoder.sliders.neural' || k === 'decoder.sliders.semantic') {
+      var x = Math.max(0, Math.min(1, +v));
+      if (!isFinite(x)) return;
+      sset(k, x);
+      if (k === 'decoder.sliders.semantic') sset('decoder.sliders.semanticOverride', true);
+    } else if (k === 'decoder.pin') {
+      sset('decoder.pin', v || null);
+    } else if (k === 'decoder.sliders.semanticOverride') {
+      sset(k, !!v);
+    }
+  }
+
+  function writeData() {
+    try { sset('decoder.catalog', D.catalog()); sset('decoder.dataStatus', D.dataStatus()); sset('decoder.model', D.decoderInfo()); }
+    catch (err) { if (root.console) root.console.error('[eeg] store write', err); }
+  }
+
+  function onReset() {
+    if (st.timer != null && SA.clock) SA.clock.cancel(st.timer);
+    st.timer = null;
+    // Deferred so Reset Demo first restores the exact initial state (reset-equality), then
+    // the data catalogue / status and the Scripted exemplar come back.
+    if (SA.clock && SA.clock.after) SA.clock.after(0, function () { writeData(); emitExemplar(); });
+  }
+
+  D.init = function () {
+    if (st.subs.length) return;
+    var on = function (e, fn) { st.subs.push(SA.bus.on(e, fn)); };
+    on('input:token', onToken);
+    on('input:decodeRequest', onDecodeRequest);
+    on('harness:set', onHarnessSet);
+    on('demo:reset', onReset);
+    writeData();
+    if (SA.clock && SA.clock.after) SA.clock.after(0, emitExemplar);
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
