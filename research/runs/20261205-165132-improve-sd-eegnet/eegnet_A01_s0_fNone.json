@@ -1,0 +1,17 @@
+{
+  "variant": "eegnet",
+  "kind": "sd",
+  "subject": 1,
+  "seed": 0,
+  "fold": null,
+  "params": 2164,
+  "seconds": 705.6,
+  "device": "cpu",
+  "accuracy": 0.84375,
+  "correct": 243,
+  "precision_macro": 0.843658884228097,
+  "f1_macro": 0.8424729124263614,
+  "kappa": 0.7916666666666666,
+  "n": 288,
+  "train_acc_eval": 0.9965277777777778
+}

@@ -1,0 +1,21 @@
+{
+  "variant": "plus_recon",
+  "kind": "sd",
+  "subject": 7,
+  "seed": 0,
+  "fold": null,
+  "params": 256780,
+  "seconds": 712.5,
+  "accuracy": 0.6805555555555556,
+  "correct": 196,
+  "precision_macro": 0.7741833645738171,
+  "f1_macro": 0.678993843414681,
+  "kappa": 0.5740740740740741,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9734216617447522,
+    0.951592305850427,
+    0.9334344321174874
+  ]
+}

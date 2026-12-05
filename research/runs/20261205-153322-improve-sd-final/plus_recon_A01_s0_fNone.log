@@ -1,0 +1,11 @@
+{"epoch": 1, "train_loss": 2.489703973134359, "train_acc": 0.4131944444444444}
+{"epoch": 10, "train_loss": 0.8461766176753573, "train_acc": 0.8229166666666666}
+{"epoch": 20, "train_loss": 0.6454968319998847, "train_acc": 0.9479166666666666}
+{"epoch": 30, "train_loss": 0.555530309677124, "train_acc": 0.9722222222222222}
+{"epoch": 40, "train_loss": 0.5214914447731442, "train_acc": 0.9756944444444444}
+{"epoch": 50, "train_loss": 0.47410187787479824, "train_acc": 0.9895833333333334}
+{"epoch": 60, "train_loss": 0.45873066782951355, "train_acc": 1.0}
+{"epoch": 70, "train_loss": 0.45851262079344857, "train_acc": 0.9965277777777778}
+{"epoch": 80, "train_loss": 0.45352765255504185, "train_acc": 1.0}
+{"epoch": 90, "train_loss": 0.4526384837097592, "train_acc": 1.0}
+{"epoch": 100, "train_loss": 0.4443657265769111, "train_acc": 1.0}
