@@ -1,0 +1,14 @@
+{
+  "plus": {
+    "n_jobs": 1,
+    "mean_acc": 0.6666666666666666,
+    "std_acc": 0.0,
+    "correct": 48,
+    "total": 72,
+    "mean_kappa": 0.5555555555555556,
+    "mean_train_acc": 1.0,
+    "per_subject": {
+      "A01_s0": 0.6666666666666666
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "plus": {
+    "n_jobs": 1,
+    "mean_acc": 0.5104166666666666,
+    "std_acc": 0.0,
+    "correct": 147,
+    "total": 288,
+    "mean_kappa": 0.3472222222222222,
+    "mean_train_acc": 0.4878472222222222,
+    "per_subject": {
+      "A01_s0": 0.5104166666666666
+    }
+  },
+  "eegnet": {
+    "n_jobs": 1,
+    "mean_acc": 0.4513888888888889,
+    "std_acc": 0.0,
+    "correct": 130,
+    "total": 288,
+    "mean_kappa": 0.2685185185185185,
+    "mean_train_acc": 0.3645833333333333,
+    "per_subject": {
+      "A01_s0": 0.4513888888888889
+    }
+  }
+}

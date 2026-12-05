@@ -1,0 +1,21 @@
+{
+  "variant": "plus",
+  "kind": "loso",
+  "subject": 1,
+  "seed": 0,
+  "fold": null,
+  "params": 256780,
+  "seconds": 71.9,
+  "accuracy": 0.5104166666666666,
+  "correct": 147,
+  "precision_macro": 0.5119874273389621,
+  "f1_macro": 0.5023449046321115,
+  "kappa": 0.3472222222222222,
+  "n": 288,
+  "train_acc_eval": 0.4878472222222222,
+  "keep_fractions": [
+    0.9997243768949089,
+    0.9996850021656101,
+    0.9994881285191164
+  ]
+}

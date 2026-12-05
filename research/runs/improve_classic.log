@@ -1,0 +1,28 @@
+cv A01 (22s) ts_lr=0.764 ts_lr_ea=0.792 fbts_lr=0.708 fbts_lr_ea=0.694
+cv A02 (15s) ts_lr=0.542 ts_lr_ea=0.556 fbts_lr=0.583 fbts_lr_ea=0.500
+cv A03 (17s) ts_lr=0.847 ts_lr_ea=0.861 fbts_lr=0.778 fbts_lr_ea=0.833
+cv A04 (27s) ts_lr=0.528 ts_lr_ea=0.514 fbts_lr=0.486 fbts_lr_ea=0.458
+cv A05 (27s) ts_lr=0.403 ts_lr_ea=0.347 fbts_lr=0.611 fbts_lr_ea=0.597
+cv A06 (31s) ts_lr=0.583 ts_lr_ea=0.583 fbts_lr=0.444 fbts_lr_ea=0.458
+cv A07 (31s) ts_lr=0.639 ts_lr_ea=0.667 fbts_lr=0.778 fbts_lr_ea=0.764
+cv A08 (29s) ts_lr=0.861 ts_lr_ea=0.875 fbts_lr=0.819 fbts_lr_ea=0.847
+cv A09 (32s) ts_lr=0.806 ts_lr_ea=0.819 fbts_lr=0.819 fbts_lr_ea=0.764
+sd A01 (41s) ts_lr=0.847 ts_lr_ea=0.837 fbts_lr=0.795 fbts_lr_ea=0.767
+sd A02 (22s) ts_lr=0.462 ts_lr_ea=0.462 fbts_lr=0.431 fbts_lr_ea=0.483
+sd A03 (25s) ts_lr=0.851 ts_lr_ea=0.858 fbts_lr=0.767 fbts_lr_ea=0.847
+sd A04 (32s) ts_lr=0.594 ts_lr_ea=0.608 fbts_lr=0.635 fbts_lr_ea=0.597
+sd A05 (38s) ts_lr=0.424 ts_lr_ea=0.420 fbts_lr=0.535 fbts_lr_ea=0.576
+sd A06 (35s) ts_lr=0.476 ts_lr_ea=0.469 fbts_lr=0.483 fbts_lr_ea=0.486
+sd A07 (32s) ts_lr=0.778 ts_lr_ea=0.802 fbts_lr=0.799 fbts_lr_ea=0.792
+sd A08 (28s) ts_lr=0.764 ts_lr_ea=0.833 fbts_lr=0.799 fbts_lr_ea=0.837
+sd A09 (64s) ts_lr=0.816 ts_lr_ea=0.844 fbts_lr=0.795 fbts_lr_ea=0.795
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261205-143254-improve-classic
+ts_lr@cv                 mean_acc=66.36%  (430/648)
+ts_lr_ea@cv              mean_acc=66.82%  (433/648)
+fbts_lr@cv               mean_acc=66.98%  (434/648)
+fbts_lr_ea@cv            mean_acc=65.74%  (426/648)
+ts_lr@sd                 mean_acc=66.78%  (1731/2592)
+ts_lr_ea@sd              mean_acc=68.13%  (1766/2592)
+fbts_lr@sd               mean_acc=67.09%  (1739/2592)
+fbts_lr_ea@sd            mean_acc=68.67%  (1780/2592)

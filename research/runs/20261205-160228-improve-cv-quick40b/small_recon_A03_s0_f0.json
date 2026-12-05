@@ -1,0 +1,22 @@
+{
+  "variant": "small_recon",
+  "kind": "cv",
+  "subject": 3,
+  "seed": 0,
+  "fold": 0,
+  "params": 33676,
+  "seconds": 267.7,
+  "device": "cpu",
+  "accuracy": 0.8055555555555556,
+  "correct": 58,
+  "precision_macro": 0.8232346491228071,
+  "f1_macro": 0.8011455367816517,
+  "kappa": 0.7407407407407407,
+  "n": 72,
+  "train_acc_eval": 0.9861111111111112,
+  "keep_fractions": [
+    0.9128313546918199,
+    0.8648560741583997,
+    0.8498942917547568
+  ]
+}

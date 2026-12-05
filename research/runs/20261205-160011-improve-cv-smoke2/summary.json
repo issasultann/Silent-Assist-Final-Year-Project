@@ -1,0 +1,38 @@
+{
+  "small_recon": {
+    "n_jobs": 1,
+    "mean_acc": 0.25,
+    "std_acc": 0.0,
+    "correct": 18,
+    "total": 72,
+    "mean_kappa": 0.0,
+    "mean_train_acc": 0.25,
+    "per_subject": {
+      "A01_s0": 0.25
+    }
+  },
+  "small_recon_mix": {
+    "n_jobs": 1,
+    "mean_acc": 0.25,
+    "std_acc": 0.0,
+    "correct": 18,
+    "total": 72,
+    "mean_kappa": 0.0,
+    "mean_train_acc": 0.25,
+    "per_subject": {
+      "A01_s0": 0.25
+    }
+  },
+  "dual_recon": {
+    "n_jobs": 1,
+    "mean_acc": 0.25,
+    "std_acc": 0.0,
+    "correct": 18,
+    "total": 72,
+    "mean_kappa": 0.0,
+    "mean_train_acc": 0.25,
+    "per_subject": {
+      "A01_s0": 0.25
+    }
+  }
+}

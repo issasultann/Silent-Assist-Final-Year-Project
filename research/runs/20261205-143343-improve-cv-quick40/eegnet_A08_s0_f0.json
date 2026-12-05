@@ -1,0 +1,16 @@
+{
+  "variant": "eegnet",
+  "kind": "cv",
+  "subject": 8,
+  "seed": 0,
+  "fold": 0,
+  "params": 2164,
+  "seconds": 91.8,
+  "accuracy": 0.625,
+  "correct": 45,
+  "precision_macro": 0.6531385281385281,
+  "f1_macro": 0.5701067927170869,
+  "kappa": 0.5,
+  "n": 72,
+  "train_acc_eval": 0.5740740740740741
+}

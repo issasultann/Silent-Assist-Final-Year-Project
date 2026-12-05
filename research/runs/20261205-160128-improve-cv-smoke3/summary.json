@@ -1,0 +1,14 @@
+{
+  "small_recon_abl": {
+    "n_jobs": 1,
+    "mean_acc": 0.2222222222222222,
+    "std_acc": 0.0,
+    "correct": 16,
+    "total": 72,
+    "mean_kappa": -0.03703703703703698,
+    "mean_train_acc": 0.23148148148148148,
+    "per_subject": {
+      "A02_s0": 0.2222222222222222
+    }
+  }
+}
