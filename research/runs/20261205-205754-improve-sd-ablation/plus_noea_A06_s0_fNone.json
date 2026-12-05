@@ -1,0 +1,22 @@
+{
+  "variant": "plus_noea",
+  "kind": "sd",
+  "subject": 6,
+  "seed": 0,
+  "fold": null,
+  "params": 256780,
+  "seconds": 712.4,
+  "device": "cpu",
+  "accuracy": 0.3402777777777778,
+  "correct": 98,
+  "precision_macro": 0.3315188911364255,
+  "f1_macro": 0.3246145392821693,
+  "kappa": 0.12037037037037035,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.999917985729517,
+    0.9997949643237923,
+    0.9997949643237923
+  ]
+}

@@ -1,0 +1,33 @@
+[2026-12-06 03:01:20] stage 5: fine-tune plus_recon from runs/20261205-172857-improve-loso-final
+plus_recon_A02_s0_f0: acc=0.6528 (47/72) train=1.000 292.5s
+plus_recon_A03_s0_f0: acc=0.9167 (66/72) train=1.000 292.6s
+plus_recon_A04_s0_f0: acc=0.5000 (36/72) train=0.995 295.1s
+plus_recon_A01_s0_f0: acc=0.7639 (55/72) train=1.000 295.2s
+plus_recon_A05_s0_f0: acc=0.5833 (42/72) train=1.000 286.8s
+plus_recon_A06_s0_f0: acc=0.4444 (32/72) train=1.000 286.7s
+plus_recon_A08_s0_f0: acc=0.7917 (57/72) train=1.000 286.6s
+plus_recon_A07_s0_f0: acc=0.8750 (63/72) train=1.000 288.6s
+plus_recon_A09_s0_f0: acc=0.8611 (62/72) train=1.000 210.5s
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261206-030132-improve-ftcv-ft
+plus_recon               mean_acc=70.99%  (460/648)  train=99.9%
+plus_recon_A01_s2_fNone: acc=0.8576 (247/288) train=1.000 370.8s
+plus_recon_A02_s0_fNone: acc=0.5243 (151/288) train=1.000 370.1s
+plus_recon_A01_s0_fNone: acc=0.8438 (243/288) train=1.000 371.5s
+plus_recon_A01_s1_fNone: acc=0.8438 (243/288) train=1.000 372.6s
+plus_recon_A02_s1_fNone: acc=0.5278 (152/288) train=1.000 365.1s
+plus_recon_A02_s2_fNone: acc=0.5174 (149/288) train=1.000 368.4s
+plus_recon_A03_s0_fNone: acc=0.8958 (258/288) train=1.000 368.0s
+plus_recon_A03_s1_fNone: acc=0.8924 (257/288) train=1.000 368.4s
+plus_recon_A03_s2_fNone: acc=0.8993 (259/288) train=1.000 367.1s
+plus_recon_A04_s0_fNone: acc=0.5278 (152/288) train=1.000 366.1s
+plus_recon_A04_s2_fNone: acc=0.5382 (155/288) train=1.000 366.9s
+plus_recon_A04_s1_fNone: acc=0.5243 (151/288) train=1.000 367.8s
+plus_recon_A05_s0_fNone: acc=0.2951 (85/288) train=1.000 363.3s
+plus_recon_A05_s1_fNone: acc=0.2951 (85/288) train=1.000 364.3s
+plus_recon_A05_s2_fNone: acc=0.3021 (87/288) train=1.000 363.4s
+plus_recon_A06_s0_fNone: acc=0.4931 (142/288) train=1.000 363.9s
+plus_recon_A07_s1_fNone: acc=0.7882 (227/288) train=1.000 27585.4s
+plus_recon_A06_s1_fNone: acc=0.5278 (152/288) train=1.000 27592.1s
+plus_recon_A06_s2_fNone: acc=0.5347 (154/288) train=1.000 27589.6s
+plus_recon_A07_s0_fNone: acc=0.8021 (231/288) train=1.000 27593.2s

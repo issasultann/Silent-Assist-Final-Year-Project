@@ -1,0 +1,22 @@
+{
+  "variant": "plus_mean",
+  "kind": "sd",
+  "subject": 6,
+  "seed": 0,
+  "fold": null,
+  "params": 246028,
+  "seconds": 18970.7,
+  "device": "cpu",
+  "accuracy": 0.4618055555555556,
+  "correct": 133,
+  "precision_macro": 0.46093430560107373,
+  "f1_macro": 0.4528822634951667,
+  "kappa": 0.28240740740740744,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.99946690724186,
+    0.999302878700894,
+    0.9992618715656524
+  ]
+}
