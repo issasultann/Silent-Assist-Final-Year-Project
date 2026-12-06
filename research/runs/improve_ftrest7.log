@@ -1,0 +1,4 @@
+plus_recon_A07_s2_fNone: acc=0.7882 (227/288) train=1.000 239.9s
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261206-115649-improve-ft-ftrest7
+plus_recon               mean_acc=78.82%  (227/288)  train=100.0%

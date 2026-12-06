@@ -1,0 +1,9 @@
+plus_recon_A08_s2_fNone: acc=0.7778 (224/288) train=1.000 241.4s
+plus_recon_A08_s1_fNone: acc=0.7917 (228/288) train=1.000 242.3s
+plus_recon_A08_s0_fNone: acc=0.8056 (232/288) train=1.000 242.6s
+plus_recon_A09_s1_fNone: acc=0.7569 (218/288) train=1.000 194.1s
+plus_recon_A09_s0_fNone: acc=0.7882 (227/288) train=1.000 194.3s
+plus_recon_A09_s2_fNone: acc=0.7951 (229/288) train=1.000 194.1s
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261206-115649-improve-ft-ftrest89
+plus_recon               mean_acc=78.59%  (1358/1728)  train=100.0%

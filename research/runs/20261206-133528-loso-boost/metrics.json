@@ -1,0 +1,2523 @@
+{
+ "accuracy": {
+  "SFE-GAT+ (LOSO)": {
+   "per_subject": {
+    "1": 0.65625,
+    "2": 0.3229166666666667,
+    "3": 0.7256944444444444,
+    "4": 0.3645833333333333,
+    "5": 0.2534722222222222,
+    "6": 0.3715277777777778,
+    "7": 0.3680555555555556,
+    "8": 0.6180555555555556,
+    "9": 0.6458333333333334
+   },
+   "mean": 0.4807098765432099,
+   "correct": 1246
+  },
+  "EEGNet+EA (LOSO)": {
+   "per_subject": {
+    "1": 0.7222222222222222,
+    "2": 0.3368055555555556,
+    "3": 0.7222222222222222,
+    "4": 0.4201388888888889,
+    "5": 0.3229166666666667,
+    "6": 0.40625,
+    "7": 0.4583333333333333,
+    "8": 0.7048611111111112,
+    "9": 0.6736111111111112
+   },
+   "mean": 0.5297067901234568,
+   "correct": 1373
+  },
+  "TS+LR+EA (LOSO)": {
+   "per_subject": {
+    "1": 0.6388888888888888,
+    "2": 0.3263888888888889,
+    "3": 0.7569444444444444,
+    "4": 0.4305555555555556,
+    "5": 0.3229166666666667,
+    "6": 0.3958333333333333,
+    "7": 0.5173611111111112,
+    "8": 0.6840277777777778,
+    "9": 0.59375
+   },
+   "mean": 0.5185185185185185,
+   "correct": 1344
+  },
+  "FB-TS+LR+EA (LOSO)": {
+   "per_subject": {
+    "1": 0.5694444444444444,
+    "2": 0.3055555555555556,
+    "3": 0.5381944444444444,
+    "4": 0.3611111111111111,
+    "5": 0.34375,
+    "6": 0.4444444444444444,
+    "7": 0.375,
+    "8": 0.5069444444444444,
+    "9": 0.5243055555555556
+   },
+   "mean": 0.4409722222222222,
+   "correct": 1143
+  },
+  "Hybrid SFE-GAT+ + FB-TS (LOSO)": {
+   "per_subject": {
+    "1": 0.6354166666666666,
+    "2": 0.3020833333333333,
+    "3": 0.6354166666666666,
+    "4": 0.3680555555555556,
+    "5": 0.2743055555555556,
+    "6": 0.4409722222222222,
+    "7": 0.3784722222222222,
+    "8": 0.59375,
+    "9": 0.5694444444444444
+   },
+   "mean": 0.46643518518518523,
+   "correct": 1209
+  }
+ },
+ "adapt": {
+  "SFE-GAT+ (LOSO)": {
+   "errp": {
+    "per_subject": {
+     "1": 0.6736111111111112,
+     "2": 0.31597222222222227,
+     "3": 0.7245370370370371,
+     "4": 0.3900462962962963,
+     "5": 0.30671296296296297,
+     "6": 0.384837962962963,
+     "7": 0.38078703703703703,
+     "8": 0.6290509259259259,
+     "9": 0.6631944444444443
+    },
+    "mean": 0.4965277777777779
+   },
+   "oracle": {
+    "per_subject": {
+     "1": 0.6875,
+     "2": 0.3194444444444444,
+     "3": 0.7361111111111112,
+     "4": 0.3854166666666667,
+     "5": 0.3263888888888889,
+     "6": 0.3993055555555556,
+     "7": 0.3645833333333333,
+     "8": 0.6527777777777778,
+     "9": 0.6527777777777778
+    },
+    "mean": 0.5027006172839505
+   }
+  },
+  "EEGNet+EA (LOSO)": {
+   "errp": {
+    "per_subject": {
+     "1": 0.7349537037037037,
+     "2": 0.32233796296296297,
+     "3": 0.7401620370370371,
+     "4": 0.4137731481481482,
+     "5": 0.33275462962962965,
+     "6": 0.3790509259259259,
+     "7": 0.48321759259259256,
+     "8": 0.6909722222222222,
+     "9": 0.6961805555555555
+    },
+    "mean": 0.5326003086419753
+   },
+   "oracle": {
+    "per_subject": {
+     "1": 0.7708333333333334,
+     "2": 0.3333333333333333,
+     "3": 0.7708333333333334,
+     "4": 0.4131944444444444,
+     "5": 0.3888888888888889,
+     "6": 0.3645833333333333,
+     "7": 0.4965277777777778,
+     "8": 0.7013888888888888,
+     "9": 0.6979166666666666
+    },
+    "mean": 0.5486111111111112
+   }
+  },
+  "TS+LR+EA (LOSO)": {
+   "errp": {
+    "per_subject": {
+     "1": 0.6429398148148148,
+     "2": 0.3211805555555555,
+     "3": 0.7609953703703703,
+     "4": 0.449074074074074,
+     "5": 0.34664351851851843,
+     "6": 0.3819444444444444,
+     "7": 0.5162037037037036,
+     "8": 0.6776620370370371,
+     "9": 0.6047453703703703
+    },
+    "mean": 0.5223765432098765
+   },
+   "oracle": {
+    "per_subject": {
+     "1": 0.6458333333333334,
+     "2": 0.3263888888888889,
+     "3": 0.7638888888888888,
+     "4": 0.4340277777777778,
+     "5": 0.3368055555555556,
+     "6": 0.3854166666666667,
+     "7": 0.5034722222222222,
+     "8": 0.6805555555555556,
+     "9": 0.6076388888888888
+    },
+    "mean": 0.5204475308641976
+   }
+  },
+  "FB-TS+LR+EA (LOSO)": {
+   "errp": {
+    "per_subject": {
+     "1": 0.5700231481481481,
+     "2": 0.3020833333333333,
+     "3": 0.5260416666666666,
+     "4": 0.3686342592592593,
+     "5": 0.33564814814814814,
+     "6": 0.4415509259259259,
+     "7": 0.369212962962963,
+     "8": 0.5109953703703702,
+     "9": 0.5225694444444444
+    },
+    "mean": 0.43852880658436216
+   },
+   "oracle": {
+    "per_subject": {
+     "1": 0.5729166666666666,
+     "2": 0.2986111111111111,
+     "3": 0.5243055555555556,
+     "4": 0.3784722222222222,
+     "5": 0.3368055555555556,
+     "6": 0.4444444444444444,
+     "7": 0.3715277777777778,
+     "8": 0.5104166666666666,
+     "9": 0.5277777777777778
+    },
+    "mean": 0.44058641975308643
+   }
+  },
+  "Hybrid SFE-GAT+ + FB-TS (LOSO)": {
+   "errp": {
+    "per_subject": {
+     "1": 0.6290509259259259,
+     "2": 0.300925925925926,
+     "3": 0.6412037037037037,
+     "4": 0.3958333333333333,
+     "5": 0.35590277777777773,
+     "6": 0.45891203703703703,
+     "7": 0.4045138888888889,
+     "8": 0.5787037037037037,
+     "9": 0.5653935185185185
+    },
+    "mean": 0.48115997942386834
+   },
+   "oracle": {
+    "per_subject": {
+     "1": 0.6354166666666666,
+     "2": 0.2847222222222222,
+     "3": 0.6388888888888888,
+     "4": 0.3784722222222222,
+     "5": 0.3506944444444444,
+     "6": 0.4513888888888889,
+     "7": 0.3888888888888889,
+     "8": 0.5694444444444444,
+     "9": 0.5694444444444444
+    },
+    "mean": 0.4741512345679012
+   }
+  }
+ },
+ "sim": {
+  "SFE-GAT+ (LOSO)": {
+   "C0": {
+    "mean": {
+     "token_acc": 0.4035435295737457,
+     "token_err_committed": 0.5964564704262543,
+     "success_rate": 0.3377777777777778,
+     "trials_per_goal": 24.15712962962963,
+     "time_per_goal_s": 108.70708333333334,
+     "goals_per_min": 0.2949201707272459,
+     "wrong_exec_per_100": 40.46296296296296,
+     "action_precision": 0.518924463370685,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.46032421587598754,
+      "token_err_committed": 0.5396757841240124,
+      "success_rate": 0.305,
+      "trials_per_goal": 25.679166666666664,
+      "time_per_goal_s": 115.55624999999999,
+      "goals_per_min": 0.15868509358195773,
+      "wrong_exec_per_100": 0.0,
+      "action_precision": 1.0,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.1764395920348746,
+      "token_err_committed": 0.8235604079651253,
+      "success_rate": 0.011666666666666667,
+      "trials_per_goal": 29.831666666666667,
+      "time_per_goal_s": 134.2425,
+      "goals_per_min": 0.005215740741011804,
+      "wrong_exec_per_100": 3.0,
+      "action_precision": 0.2755952380952381,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.785447588808172,
+      "token_err_committed": 0.2145524111918279,
+      "success_rate": 0.9866666666666667,
+      "trials_per_goal": 9.245,
+      "time_per_goal_s": 41.6025,
+      "goals_per_min": 1.4245709198310987,
+      "wrong_exec_per_100": 6.25,
+      "action_precision": 0.9405509688319288,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.3796964969309829,
+      "token_err_committed": 0.620303503069017,
+      "success_rate": 0.12916666666666668,
+      "trials_per_goal": 28.08083333333333,
+      "time_per_goal_s": 126.36375,
+      "goals_per_min": 0.06149877969768194,
+      "wrong_exec_per_100": 64.16666666666667,
+      "action_precision": 0.16570964878752414,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.026920288867128935,
+      "token_err_committed": 0.9730797111328711,
+      "success_rate": 0.08583333333333333,
+      "trials_per_goal": 28.731666666666666,
+      "time_per_goal_s": 129.29250000000002,
+      "goals_per_min": 0.039841115812458264,
+      "wrong_exec_per_100": 74.83333333333333,
+      "action_precision": 0.10356267641658917,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.3929549513039079,
+      "token_err_committed": 0.607045048696092,
+      "success_rate": 0.2125,
+      "trials_per_goal": 26.748333333333335,
+      "time_per_goal_s": 120.3675,
+      "goals_per_min": 0.106051647852494,
+      "wrong_exec_per_100": 23.916666666666668,
+      "action_precision": 0.46980487498300755,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.29839200744711075,
+      "token_err_committed": 0.7016079925528892,
+      "success_rate": 0.09416666666666668,
+      "trials_per_goal": 27.926666666666666,
+      "time_per_goal_s": 125.67,
+      "goals_per_min": 0.04503796731908111,
+      "wrong_exec_per_100": 168.75,
+      "action_precision": 0.053080460281049624,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.5172496518023131,
+      "token_err_committed": 0.4827503481976869,
+      "success_rate": 0.47,
+      "trials_per_goal": 22.60666666666667,
+      "time_per_goal_s": 101.73000000000002,
+      "goals_per_min": 0.27765595987564573,
+      "wrong_exec_per_100": 20.75,
+      "action_precision": 0.6943821553402283,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5944669730932336,
+      "token_err_committed": 0.40553302690676635,
+      "success_rate": 0.7450000000000001,
+      "trials_per_goal": 18.564166666666665,
+      "time_per_goal_s": 83.53875000000001,
+      "goals_per_min": 0.5357243118337837,
+      "wrong_exec_per_100": 2.5,
+      "action_precision": 0.9676341476005995,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C1": {
+    "mean": {
+     "token_acc": 0.5004082341437689,
+     "token_err_committed": 0.49959176585623116,
+     "success_rate": 0.578888888888889,
+     "trials_per_goal": 18.666296296296295,
+     "time_per_goal_s": 83.99833333333333,
+     "goals_per_min": 0.7062584975710658,
+     "wrong_exec_per_100": 74.00925925925927,
+     "action_precision": 0.5214335730693306,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7453806917110405,
+      "token_err_committed": 0.2546193082889595,
+      "success_rate": 0.9941666666666666,
+      "trials_per_goal": 10.612500000000002,
+      "time_per_goal_s": 47.75625,
+      "goals_per_min": 1.2496467559166584,
+      "wrong_exec_per_100": 0.4166666666666667,
+      "action_precision": 0.9958332916656251,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.44023221175752464,
+      "token_err_committed": 0.5597677882424753,
+      "success_rate": 0.1075,
+      "trials_per_goal": 28.355833333333333,
+      "time_per_goal_s": 127.60125,
+      "goals_per_min": 0.050552528019865074,
+      "wrong_exec_per_100": 31.083333333333332,
+      "action_precision": 0.25871128129638193,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.856161827184773,
+      "token_err_committed": 0.143838172815227,
+      "success_rate": 0.9900000000000001,
+      "trials_per_goal": 6.956666666666667,
+      "time_per_goal_s": 31.304999999999996,
+      "goals_per_min": 1.8991758784175026,
+      "wrong_exec_per_100": 7.333333333333333,
+      "action_precision": 0.9316997918553401,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.4064911587608613,
+      "token_err_committed": 0.5935088412391387,
+      "success_rate": 0.36999999999999994,
+      "trials_per_goal": 24.4025,
+      "time_per_goal_s": 109.81124999999999,
+      "goals_per_min": 0.20211879142527012,
+      "wrong_exec_per_100": 129.25,
+      "action_precision": 0.2247843126199023,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.025136432724207583,
+      "token_err_committed": 0.9748635672757925,
+      "success_rate": 0.025000000000000005,
+      "trials_per_goal": 29.35166666666667,
+      "time_per_goal_s": 132.0825,
+      "goals_per_min": 0.011407462336071426,
+      "wrong_exec_per_100": 14.25,
+      "action_precision": 0.14832251082251083,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.4322114359455991,
+      "token_err_committed": 0.5677885640544009,
+      "success_rate": 0.5433333333333333,
+      "trials_per_goal": 21.020833333333332,
+      "time_per_goal_s": 94.59375,
+      "goals_per_min": 0.34494239006313165,
+      "wrong_exec_per_100": 100.5,
+      "action_precision": 0.35266804008698655,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.18276481021289062,
+      "token_err_committed": 0.8172351897871093,
+      "success_rate": 0.22333333333333336,
+      "trials_per_goal": 26.126666666666665,
+      "time_per_goal_s": 117.57,
+      "goals_per_min": 0.11415582342566476,
+      "wrong_exec_per_100": 350.0833333333333,
+      "action_precision": 0.06051227785656668,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.6760043725050657,
+      "token_err_committed": 0.3239956274949342,
+      "success_rate": 0.96,
+      "trials_per_goal": 11.420000000000002,
+      "time_per_goal_s": 51.38999999999999,
+      "goals_per_min": 1.1212356465774997,
+      "wrong_exec_per_100": 26.083333333333332,
+      "action_precision": 0.7866846062668603,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7392911664919576,
+      "token_err_committed": 0.26070883350804247,
+      "success_rate": 0.9966666666666667,
+      "trials_per_goal": 9.75,
+      "time_per_goal_s": 43.875,
+      "goals_per_min": 1.3630912019579295,
+      "wrong_exec_per_100": 7.083333333333333,
+      "action_precision": 0.9336860451538013,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C2": {
+    "mean": {
+     "token_acc": 0.5133473981886035,
+     "token_err_committed": 0.4866526018113966,
+     "success_rate": 0.6163888888888889,
+     "trials_per_goal": 17.027685185185184,
+     "time_per_goal_s": 76.62458333333332,
+     "goals_per_min": 0.7833512809131367,
+     "wrong_exec_per_100": 211.68518518518516,
+     "action_precision": 0.479552762002302,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7640693770749993,
+      "token_err_committed": 0.23593062292500067,
+      "success_rate": 0.9966666666666667,
+      "trials_per_goal": 9.846666666666666,
+      "time_per_goal_s": 44.31,
+      "goals_per_min": 1.3509414649153986,
+      "wrong_exec_per_100": 0.8333333333333334,
+      "action_precision": 0.9917570599424476,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.44361953065698706,
+      "token_err_committed": 0.5563804693430129,
+      "success_rate": 0.16583333333333333,
+      "trials_per_goal": 26.81833333333333,
+      "time_per_goal_s": 120.6825,
+      "goals_per_min": 0.08279898697147399,
+      "wrong_exec_per_100": 86.0,
+      "action_precision": 0.162405978226529,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8874867053176002,
+      "token_err_committed": 0.11251329468239983,
+      "success_rate": 0.9916666666666666,
+      "trials_per_goal": 6.506666666666667,
+      "time_per_goal_s": 29.28,
+      "goals_per_min": 2.0331807368594386,
+      "wrong_exec_per_100": 5.0,
+      "action_precision": 0.9520351563520237,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.43514796804201145,
+      "token_err_committed": 0.5648520319579885,
+      "success_rate": 0.4975,
+      "trials_per_goal": 20.935833333333335,
+      "time_per_goal_s": 94.21124999999999,
+      "goals_per_min": 0.31722203151506806,
+      "wrong_exec_per_100": 204.66666666666666,
+      "action_precision": 0.19825668713705227,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.02450129906682255,
+      "token_err_committed": 0.9754987009331776,
+      "success_rate": 0.12249999999999998,
+      "trials_per_goal": 26.93166666666666,
+      "time_per_goal_s": 121.1925,
+      "goals_per_min": 0.06127963036089998,
+      "wrong_exec_per_100": 95.41666666666667,
+      "action_precision": 0.11319715899514733,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.43460055153994975,
+      "token_err_committed": 0.5653994484600502,
+      "success_rate": 0.5716666666666667,
+      "trials_per_goal": 18.855833333333333,
+      "time_per_goal_s": 84.85125,
+      "goals_per_min": 0.4046841003689856,
+      "wrong_exec_per_100": 218.41666666666666,
+      "action_precision": 0.20894208641526693,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.1601736368889118,
+      "token_err_committed": 0.8398263631110882,
+      "success_rate": 0.24166666666666667,
+      "trials_per_goal": 23.6575,
+      "time_per_goal_s": 106.45875,
+      "goals_per_min": 0.136323388808146,
+      "wrong_exec_per_100": 1254.0833333333333,
+      "action_precision": 0.019010893524864753,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.7165602566901836,
+      "token_err_committed": 0.28343974330981636,
+      "success_rate": 0.9658333333333333,
+      "trials_per_goal": 10.296666666666667,
+      "time_per_goal_s": 46.335,
+      "goals_per_min": 1.2521150258571538,
+      "wrong_exec_per_100": 31.0,
+      "action_precision": 0.7593071230694243,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7539672584199657,
+      "token_err_committed": 0.24603274158003421,
+      "success_rate": 0.9941666666666666,
+      "trials_per_goal": 9.399999999999999,
+      "time_per_goal_s": 42.300000000000004,
+      "goals_per_min": 1.411616162561665,
+      "wrong_exec_per_100": 9.75,
+      "action_precision": 0.9110627143579624,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C5": {
+    "mean": {
+     "token_acc": 0.5324449048361594,
+     "token_err_committed": 0.24173277030708057,
+     "success_rate": 0.7885185185185186,
+     "trials_per_goal": 14.308703703703705,
+     "time_per_goal_s": 85.40296296296296,
+     "goals_per_min": 0.7410515099209047,
+     "wrong_exec_per_100": 38.25925925925926,
+     "action_precision": 0.7193790802283044,
+     "false_rollback_per_100": 24.48148148148148
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.6738728863334452,
+      "token_err_committed": 0.1511741095514159,
+      "success_rate": 0.9824999999999999,
+      "trials_per_goal": 10.281666666666666,
+      "time_per_goal_s": 60.25583333333333,
+      "goals_per_min": 1.075067234094355,
+      "wrong_exec_per_100": 1.5833333333333333,
+      "action_precision": 0.9840864253416827,
+      "false_rollback_per_100": 34.083333333333336
+     },
+     "2": {
+      "token_acc": 0.42097344801961084,
+      "token_err_committed": 0.31156996970228074,
+      "success_rate": 0.5033333333333333,
+      "trials_per_goal": 21.665000000000003,
+      "time_per_goal_s": 130.12,
+      "goals_per_min": 0.2697785297844844,
+      "wrong_exec_per_100": 31.916666666666668,
+      "action_precision": 0.5802809258147805,
+      "false_rollback_per_100": 12.416666666666666
+     },
+     "3": {
+      "token_acc": 0.7315992234263559,
+      "token_err_committed": 0.10944138677757148,
+      "success_rate": 0.9891666666666667,
+      "trials_per_goal": 8.649166666666666,
+      "time_per_goal_s": 50.16208333333333,
+      "goals_per_min": 1.2573755528846577,
+      "wrong_exec_per_100": 4.5,
+      "action_precision": 0.9570726926378016,
+      "false_rollback_per_100": 35.5
+     },
+     "4": {
+      "token_acc": 0.5071124215823886,
+      "token_err_committed": 0.2661134534790195,
+      "success_rate": 0.7766666666666667,
+      "trials_per_goal": 15.232500000000002,
+      "time_per_goal_s": 91.16541666666667,
+      "goals_per_min": 0.6139780265192101,
+      "wrong_exec_per_100": 43.916666666666664,
+      "action_precision": 0.6519110224555101,
+      "false_rollback_per_100": 22.583333333333332
+     },
+     "5": {
+      "token_acc": 0.1504927764340073,
+      "token_err_committed": 0.47277948651280366,
+      "success_rate": 0.40583333333333327,
+      "trials_per_goal": 21.311666666666664,
+      "time_per_goal_s": 130.29666666666668,
+      "goals_per_min": 0.19476059750145225,
+      "wrong_exec_per_100": 134.25,
+      "action_precision": 0.25169022316218753,
+      "false_rollback_per_100": 10.0
+     },
+     "6": {
+      "token_acc": 0.5178636395516995,
+      "token_err_committed": 0.25357498614281926,
+      "success_rate": 0.8125,
+      "trials_per_goal": 14.042499999999999,
+      "time_per_goal_s": 83.69208333333333,
+      "goals_per_min": 0.6805700123256461,
+      "wrong_exec_per_100": 36.0,
+      "action_precision": 0.6951092599509296,
+      "false_rollback_per_100": 21.333333333333332
+     },
+     "7": {
+      "token_acc": 0.4439685026600861,
+      "token_err_committed": 0.307431136127679,
+      "success_rate": 0.6925,
+      "trials_per_goal": 17.375,
+      "time_per_goal_s": 104.39499999999998,
+      "goals_per_min": 0.47968701770581185,
+      "wrong_exec_per_100": 71.66666666666667,
+      "action_precision": 0.5404528648066096,
+      "false_rollback_per_100": 21.083333333333332
+     },
+     "8": {
+      "token_acc": 0.6611310777376177,
+      "token_err_committed": 0.15606660057797248,
+      "success_rate": 0.9541666666666666,
+      "trials_per_goal": 10.2925,
+      "time_per_goal_s": 60.39625,
+      "goals_per_min": 1.0167907377645105,
+      "wrong_exec_per_100": 15.333333333333334,
+      "action_precision": 0.8634321811824849,
+      "false_rollback_per_100": 28.416666666666668
+     },
+     "9": {
+      "token_acc": 0.6849901677802235,
+      "token_err_committed": 0.14744380389216352,
+      "success_rate": 0.98,
+      "trials_per_goal": 9.928333333333333,
+      "time_per_goal_s": 58.14333333333334,
+      "goals_per_min": 1.0814558807080161,
+      "wrong_exec_per_100": 5.166666666666667,
+      "action_precision": 0.9503761267027536,
+      "false_rollback_per_100": 34.916666666666664
+     }
+    }
+   }
+  },
+  "EEGNet+EA (LOSO)": {
+   "C0": {
+    "mean": {
+     "token_acc": 0.5015511104329056,
+     "token_err_committed": 0.49844888956709443,
+     "success_rate": 0.5837962962962964,
+     "trials_per_goal": 20.15851851851852,
+     "time_per_goal_s": 90.71333333333334,
+     "goals_per_min": 0.48926377196503423,
+     "wrong_exec_per_100": 43.27777777777777,
+     "action_precision": 0.5851231621633471,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.6585958373785661,
+      "token_err_committed": 0.34140416262143397,
+      "success_rate": 0.8708333333333332,
+      "trials_per_goal": 15.003333333333332,
+      "time_per_goal_s": 67.515,
+      "goals_per_min": 0.7740723912155554,
+      "wrong_exec_per_100": 1.6666666666666667,
+      "action_precision": 0.9811779354306137,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.31040853525509016,
+      "token_err_committed": 0.6895914647449098,
+      "success_rate": 0.15333333333333335,
+      "trials_per_goal": 27.584166666666665,
+      "time_per_goal_s": 124.12875000000001,
+      "goals_per_min": 0.07417594316190511,
+      "wrong_exec_per_100": 32.666666666666664,
+      "action_precision": 0.3205495064228108,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.7094542823942795,
+      "token_err_committed": 0.29054571760572045,
+      "success_rate": 0.9649999999999999,
+      "trials_per_goal": 12.176666666666668,
+      "time_per_goal_s": 54.794999999999995,
+      "goals_per_min": 1.0571167950968339,
+      "wrong_exec_per_100": 1.5833333333333333,
+      "action_precision": 0.9838777610938073,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.4147485183153934,
+      "token_err_committed": 0.5852514816846066,
+      "success_rate": 0.39666666666666667,
+      "trials_per_goal": 23.636666666666667,
+      "time_per_goal_s": 106.36500000000001,
+      "goals_per_min": 0.22402146205787532,
+      "wrong_exec_per_100": 100.25,
+      "action_precision": 0.28394739418898746,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.29598298977157833,
+      "token_err_committed": 0.7040170102284216,
+      "success_rate": 0.1725,
+      "trials_per_goal": 27.78916666666667,
+      "time_per_goal_s": 125.05125,
+      "goals_per_min": 0.08277630307868873,
+      "wrong_exec_per_100": 69.16666666666667,
+      "action_precision": 0.1997562872698989,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.3792861309803068,
+      "token_err_committed": 0.6207138690196932,
+      "success_rate": 0.47000000000000003,
+      "trials_per_goal": 22.46166666666667,
+      "time_per_goal_s": 101.07749999999999,
+      "goals_per_min": 0.27926181922765914,
+      "wrong_exec_per_100": 73.66666666666667,
+      "action_precision": 0.38963953825618414,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.4573069302056882,
+      "token_err_committed": 0.5426930697943119,
+      "success_rate": 0.4775,
+      "trials_per_goal": 23.263333333333335,
+      "time_per_goal_s": 104.68499999999999,
+      "goals_per_min": 0.2736775063618379,
+      "wrong_exec_per_100": 85.75,
+      "action_precision": 0.3582216513623065,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.6176910159922686,
+      "token_err_committed": 0.3823089840077312,
+      "success_rate": 0.7983333333333333,
+      "trials_per_goal": 16.985833333333332,
+      "time_per_goal_s": 76.43625000000002,
+      "goals_per_min": 0.6268778012946866,
+      "wrong_exec_per_100": 15.166666666666666,
+      "action_precision": 0.8405461869479881,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.6704857536029797,
+      "token_err_committed": 0.32951424639702026,
+      "success_rate": 0.9499999999999998,
+      "trials_per_goal": 12.525833333333333,
+      "time_per_goal_s": 56.36625,
+      "goals_per_min": 1.0113939261902665,
+      "wrong_exec_per_100": 9.583333333333334,
+      "action_precision": 0.908392198497527,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C1": {
+    "mean": {
+     "token_acc": 0.5303891083233516,
+     "token_err_committed": 0.4696108916766485,
+     "success_rate": 0.7012962962962963,
+     "trials_per_goal": 16.422962962962963,
+     "time_per_goal_s": 73.90333333333334,
+     "goals_per_min": 0.8830729333253688,
+     "wrong_exec_per_100": 60.28703703703703,
+     "action_precision": 0.5949986857052676,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.8782759929053464,
+      "token_err_committed": 0.1217240070946536,
+      "success_rate": 1.0,
+      "trials_per_goal": 6.390833333333333,
+      "time_per_goal_s": 28.758749999999996,
+      "goals_per_min": 2.0872485190096848,
+      "wrong_exec_per_100": 0.3333333333333333,
+      "action_precision": 0.9966832504145936,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.20085697255688625,
+      "token_err_committed": 0.7991430274431138,
+      "success_rate": 0.18583333333333332,
+      "trials_per_goal": 27.135833333333334,
+      "time_per_goal_s": 122.11124999999998,
+      "goals_per_min": 0.0913559047075378,
+      "wrong_exec_per_100": 115.75,
+      "action_precision": 0.13915677218742384,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8200997016963562,
+      "token_err_committed": 0.17990029830364376,
+      "success_rate": 1.0,
+      "trials_per_goal": 8.201666666666668,
+      "time_per_goal_s": 36.907500000000006,
+      "goals_per_min": 1.626000813829961,
+      "wrong_exec_per_100": 1.1666666666666667,
+      "action_precision": 0.9885294985623561,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.3897407394694832,
+      "token_err_committed": 0.6102592605305167,
+      "success_rate": 0.5916666666666667,
+      "trials_per_goal": 21.104166666666668,
+      "time_per_goal_s": 94.96875,
+      "goals_per_min": 0.37439660317160234,
+      "wrong_exec_per_100": 88.83333333333333,
+      "action_precision": 0.40480042691809465,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.29751707584921944,
+      "token_err_committed": 0.7024829241507806,
+      "success_rate": 0.38499999999999995,
+      "trials_per_goal": 25.2075,
+      "time_per_goal_s": 113.43374999999999,
+      "goals_per_min": 0.20400073920564918,
+      "wrong_exec_per_100": 95.16666666666667,
+      "action_precision": 0.29381234379468296,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.25443827174245254,
+      "token_err_committed": 0.7455617282575474,
+      "success_rate": 0.5108333333333334,
+      "trials_per_goal": 20.698333333333334,
+      "time_per_goal_s": 93.1425,
+      "goals_per_min": 0.3295768972793735,
+      "wrong_exec_per_100": 136.66666666666666,
+      "action_precision": 0.27513520729271024,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.4272006385244646,
+      "token_err_committed": 0.5727993614755355,
+      "success_rate": 0.6483333333333333,
+      "trials_per_goal": 20.133333333333336,
+      "time_per_goal_s": 90.59999999999998,
+      "goals_per_min": 0.4295438622710986,
+      "wrong_exec_per_100": 84.16666666666667,
+      "action_precision": 0.44172463023865816,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.7744720896217384,
+      "token_err_committed": 0.2255279103782616,
+      "success_rate": 0.9975,
+      "trials_per_goal": 9.248333333333335,
+      "time_per_goal_s": 41.6175,
+      "goals_per_min": 1.438307234941961,
+      "wrong_exec_per_100": 7.333333333333333,
+      "action_precision": 0.932015082337697,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7309004925442172,
+      "token_err_committed": 0.2690995074557826,
+      "success_rate": 0.9925,
+      "trials_per_goal": 9.686666666666666,
+      "time_per_goal_s": 43.59,
+      "goals_per_min": 1.3672258255114507,
+      "wrong_exec_per_100": 13.166666666666666,
+      "action_precision": 0.8831309596011919,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C2": {
+    "mean": {
+     "token_acc": 0.46782514552287985,
+     "token_err_committed": 0.5321748544771201,
+     "success_rate": 0.632962962962963,
+     "trials_per_goal": 15.72462962962963,
+     "time_per_goal_s": 70.76083333333332,
+     "goals_per_min": 0.8927967772086863,
+     "wrong_exec_per_100": 564.6018518518518,
+     "action_precision": 0.4312727715382704,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.8954780955356901,
+      "token_err_committed": 0.10452190446430992,
+      "success_rate": 0.9966666666666667,
+      "trials_per_goal": 6.095,
+      "time_per_goal_s": 27.4275,
+      "goals_per_min": 2.1832388146592248,
+      "wrong_exec_per_100": 1.25,
+      "action_precision": 0.9876273843363265,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.17037115873803144,
+      "token_err_committed": 0.8296288412619686,
+      "success_rate": 0.22999999999999998,
+      "trials_per_goal": 25.099166666666665,
+      "time_per_goal_s": 112.94625,
+      "goals_per_min": 0.12302686169094791,
+      "wrong_exec_per_100": 720.3333333333334,
+      "action_precision": 0.03519393365255327,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8371551853506073,
+      "token_err_committed": 0.16284481464939274,
+      "success_rate": 1.0,
+      "trials_per_goal": 7.706666666666666,
+      "time_per_goal_s": 34.68,
+      "goals_per_min": 1.731512178781431,
+      "wrong_exec_per_100": 2.3333333333333335,
+      "action_precision": 0.9773346789049463,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.29244716089613415,
+      "token_err_committed": 0.7075528391038658,
+      "success_rate": 0.5425,
+      "trials_per_goal": 19.049166666666668,
+      "time_per_goal_s": 85.72125,
+      "goals_per_min": 0.3885347421448815,
+      "wrong_exec_per_100": 813.0833333333334,
+      "action_precision": 0.0686962795174798,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.11388107250673933,
+      "token_err_committed": 0.8861189274932607,
+      "success_rate": 0.2383333333333333,
+      "trials_per_goal": 23.468333333333334,
+      "time_per_goal_s": 105.60749999999997,
+      "goals_per_min": 0.13638041603103193,
+      "wrong_exec_per_100": 1147.0,
+      "action_precision": 0.02218113176789048,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.14478407476028674,
+      "token_err_committed": 0.8552159252397132,
+      "success_rate": 0.31083333333333335,
+      "trials_per_goal": 22.3575,
+      "time_per_goal_s": 100.60875,
+      "goals_per_min": 0.1892468012636742,
+      "wrong_exec_per_100": 1178.9166666666667,
+      "action_precision": 0.028365982690100138,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.20520737518163634,
+      "token_err_committed": 0.7947926248183638,
+      "success_rate": 0.4116666666666667,
+      "trials_per_goal": 20.275000000000002,
+      "time_per_goal_s": 91.2375,
+      "goals_per_min": 0.2745205047334094,
+      "wrong_exec_per_100": 1186.8333333333333,
+      "action_precision": 0.03622007669837707,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.798253404081172,
+      "token_err_committed": 0.20174659591882801,
+      "success_rate": 0.9858333333333333,
+      "trials_per_goal": 8.411666666666667,
+      "time_per_goal_s": 37.8525,
+      "goals_per_min": 1.5634394741003612,
+      "wrong_exec_per_100": 11.916666666666666,
+      "action_precision": 0.8923834502733493,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7528487826556217,
+      "token_err_committed": 0.24715121734437825,
+      "success_rate": 0.9808333333333333,
+      "trials_per_goal": 9.059166666666666,
+      "time_per_goal_s": 40.76625,
+      "goals_per_min": 1.445271201473215,
+      "wrong_exec_per_100": 19.75,
+      "action_precision": 0.8334520260034108,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C5": {
+    "mean": {
+     "token_acc": 0.5983622320794163,
+     "token_err_committed": 0.20189216342569855,
+     "success_rate": 0.9041666666666666,
+     "trials_per_goal": 11.319722222222222,
+     "time_per_goal_s": 66.9323611111111,
+     "goals_per_min": 0.9564292749885421,
+     "wrong_exec_per_100": 29.27777777777778,
+     "action_precision": 0.7886598863686158,
+     "false_rollback_per_100": 30.416666666666668
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7435692272158154,
+      "token_err_committed": 0.10164492670791359,
+      "success_rate": 0.9891666666666667,
+      "trials_per_goal": 8.085833333333333,
+      "time_per_goal_s": 46.86708333333333,
+      "goals_per_min": 1.3577105646594718,
+      "wrong_exec_per_100": 3.5833333333333335,
+      "action_precision": 0.9656624425730103,
+      "false_rollback_per_100": 36.333333333333336
+     },
+     "2": {
+      "token_acc": 0.42756628331716456,
+      "token_err_committed": 0.31494969503849957,
+      "success_rate": 0.7274999999999999,
+      "trials_per_goal": 16.09,
+      "time_per_goal_s": 96.5075,
+      "goals_per_min": 0.5543656881889203,
+      "wrong_exec_per_100": 71.16666666666667,
+      "action_precision": 0.5554777535382605,
+      "false_rollback_per_100": 20.666666666666668
+     },
+     "3": {
+      "token_acc": 0.7140055833664132,
+      "token_err_committed": 0.1232605562065802,
+      "success_rate": 0.9916666666666667,
+      "trials_per_goal": 8.93,
+      "time_per_goal_s": 51.892500000000005,
+      "goals_per_min": 1.2058425669981114,
+      "wrong_exec_per_100": 5.916666666666667,
+      "action_precision": 0.9443271365617836,
+      "false_rollback_per_100": 33.25
+     },
+     "4": {
+      "token_acc": 0.5807852993047827,
+      "token_err_committed": 0.22018826092416907,
+      "success_rate": 0.9158333333333334,
+      "trials_per_goal": 11.0675,
+      "time_per_goal_s": 65.69625,
+      "goals_per_min": 0.9433240530734288,
+      "wrong_exec_per_100": 36.416666666666664,
+      "action_precision": 0.7341713252648154,
+      "false_rollback_per_100": 32.583333333333336
+     },
+     "5": {
+      "token_acc": 0.44741445321095125,
+      "token_err_committed": 0.3009638535413988,
+      "success_rate": 0.7816666666666667,
+      "trials_per_goal": 14.801666666666668,
+      "time_per_goal_s": 88.54666666666667,
+      "goals_per_min": 0.6162421902704641,
+      "wrong_exec_per_100": 53.916666666666664,
+      "action_precision": 0.6234395066774879,
+      "false_rollback_per_100": 28.5
+     },
+     "6": {
+      "token_acc": 0.5197163673649959,
+      "token_err_committed": 0.2574999026745813,
+      "success_rate": 0.8758333333333334,
+      "trials_per_goal": 12.060833333333333,
+      "time_per_goal_s": 71.74791666666665,
+      "goals_per_min": 0.8299997999583634,
+      "wrong_exec_per_100": 36.833333333333336,
+      "action_precision": 0.7286303341835277,
+      "false_rollback_per_100": 27.25
+     },
+     "7": {
+      "token_acc": 0.5675087977074905,
+      "token_err_committed": 0.2243487146160187,
+      "success_rate": 0.9024999999999999,
+      "trials_per_goal": 11.879166666666668,
+      "time_per_goal_s": 70.42625,
+      "goals_per_min": 0.8588190155004342,
+      "wrong_exec_per_100": 33.166666666666664,
+      "action_precision": 0.7492233923478268,
+      "false_rollback_per_100": 29.25
+     },
+     "8": {
+      "token_acc": 0.7025359666039335,
+      "token_err_committed": 0.12822619934059312,
+      "success_rate": 0.9824999999999999,
+      "trials_per_goal": 9.353333333333333,
+      "time_per_goal_s": 54.45666666666667,
+      "goals_per_min": 1.1435553036181763,
+      "wrong_exec_per_100": 11.75,
+      "action_precision": 0.895878860847901,
+      "false_rollback_per_100": 31.0
+     },
+     "9": {
+      "token_acc": 0.6821581106231984,
+      "token_err_committed": 0.14594736178153264,
+      "success_rate": 0.9708333333333332,
+      "trials_per_goal": 9.609166666666667,
+      "time_per_goal_s": 56.250416666666666,
+      "goals_per_min": 1.0980042926295097,
+      "wrong_exec_per_100": 10.75,
+      "action_precision": 0.9011282253229291,
+      "false_rollback_per_100": 34.916666666666664
+     }
+    }
+   }
+  },
+  "TS+LR+EA (LOSO)": {
+   "C0": {
+    "mean": {
+     "token_acc": 0.48196914705042004,
+     "token_err_committed": 0.51803085294958,
+     "success_rate": 0.4757407407407407,
+     "trials_per_goal": 21.429537037037036,
+     "time_per_goal_s": 96.43291666666667,
+     "goals_per_min": 0.4527746942469472,
+     "wrong_exec_per_100": 36.26851851851852,
+     "action_precision": 0.5584526680282352,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.38478201889050995,
+      "token_err_committed": 0.6152179811094901,
+      "success_rate": 0.1466666666666667,
+      "trials_per_goal": 27.738333333333333,
+      "time_per_goal_s": 124.82249999999999,
+      "goals_per_min": 0.07052659389371761,
+      "wrong_exec_per_100": 2.75,
+      "action_precision": 0.8417631917631918,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.3202884625601834,
+      "token_err_committed": 0.6797115374398167,
+      "success_rate": 0.09999999999999999,
+      "trials_per_goal": 28.493333333333336,
+      "time_per_goal_s": 128.22,
+      "goals_per_min": 0.04677549409806398,
+      "wrong_exec_per_100": 43.75,
+      "action_precision": 0.18665910459658694,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.7932882857287497,
+      "token_err_committed": 0.20671171427125035,
+      "success_rate": 0.9916666666666667,
+      "trials_per_goal": 8.639166666666666,
+      "time_per_goal_s": 38.87625,
+      "goals_per_min": 1.5308373250364482,
+      "wrong_exec_per_100": 7.25,
+      "action_precision": 0.9319891685132303,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.356599942435657,
+      "token_err_committed": 0.6434000575643429,
+      "success_rate": 0.11583333333333334,
+      "trials_per_goal": 28.132499999999997,
+      "time_per_goal_s": 126.59625,
+      "goals_per_min": 0.05494551961153654,
+      "wrong_exec_per_100": 34.916666666666664,
+      "action_precision": 0.2504242449248906,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.32887553960003085,
+      "token_err_committed": 0.6711244603999691,
+      "success_rate": 0.25666666666666665,
+      "trials_per_goal": 25.945000000000004,
+      "time_per_goal_s": 116.75250000000001,
+      "goals_per_min": 0.13221647427835595,
+      "wrong_exec_per_100": 109.08333333333333,
+      "action_precision": 0.19110993906986937,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.40990016260360856,
+      "token_err_committed": 0.5900998373963913,
+      "success_rate": 0.395,
+      "trials_per_goal": 23.848333333333333,
+      "time_per_goal_s": 107.3175,
+      "goals_per_min": 0.22117270511528409,
+      "wrong_exec_per_100": 37.833333333333336,
+      "action_precision": 0.5113444621668236,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.4890820091935142,
+      "token_err_committed": 0.5109179908064858,
+      "success_rate": 0.47666666666666674,
+      "trials_per_goal": 22.11583333333333,
+      "time_per_goal_s": 99.52125000000001,
+      "goals_per_min": 0.2878150817974336,
+      "wrong_exec_per_100": 44.916666666666664,
+      "action_precision": 0.5154070834177239,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.655633466184886,
+      "token_err_committed": 0.3443665338151139,
+      "success_rate": 0.9199999999999999,
+      "trials_per_goal": 12.9,
+      "time_per_goal_s": 58.050000000000004,
+      "goals_per_min": 0.9515440484795611,
+      "wrong_exec_per_100": 27.5,
+      "action_precision": 0.7704319067256381,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5992724362566404,
+      "token_err_committed": 0.40072756374335955,
+      "success_rate": 0.8791666666666668,
+      "trials_per_goal": 15.053333333333333,
+      "time_per_goal_s": 67.74,
+      "goals_per_min": 0.7791390059121238,
+      "wrong_exec_per_100": 18.416666666666668,
+      "action_precision": 0.8269449110761622,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C1": {
+    "mean": {
+     "token_acc": 0.5514535732382598,
+     "token_err_committed": 0.44854642676174017,
+     "success_rate": 0.741111111111111,
+     "trials_per_goal": 15.52425925925926,
+     "time_per_goal_s": 69.85916666666668,
+     "goals_per_min": 0.9142626093664573,
+     "wrong_exec_per_100": 66.87037037037038,
+     "action_precision": 0.5783603558007184,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7937417589183836,
+      "token_err_committed": 0.20625824108161642,
+      "success_rate": 0.995,
+      "trials_per_goal": 8.708333333333334,
+      "time_per_goal_s": 39.1875,
+      "goals_per_min": 1.524457820991169,
+      "wrong_exec_per_100": 4.583333333333333,
+      "action_precision": 0.9560469022157737,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.3030801777367542,
+      "token_err_committed": 0.6969198222632459,
+      "success_rate": 0.2675,
+      "trials_per_goal": 25.674166666666668,
+      "time_per_goal_s": 115.53375,
+      "goals_per_min": 0.13906292521261576,
+      "wrong_exec_per_100": 119.5,
+      "action_precision": 0.1853841200269987,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8868634386435578,
+      "token_err_committed": 0.11313656135644223,
+      "success_rate": 0.9966666666666667,
+      "trials_per_goal": 6.661666666666666,
+      "time_per_goal_s": 29.977500000000003,
+      "goals_per_min": 1.996835504345399,
+      "wrong_exec_per_100": 4.916666666666667,
+      "action_precision": 0.9535894761832518,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.5192395601919514,
+      "token_err_committed": 0.48076043980804856,
+      "success_rate": 0.7108333333333333,
+      "trials_per_goal": 20.221666666666668,
+      "time_per_goal_s": 90.9975,
+      "goals_per_min": 0.469421325574566,
+      "wrong_exec_per_100": 67.41666666666667,
+      "action_precision": 0.5156436366460547,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.18741620927899882,
+      "token_err_committed": 0.8125837907210012,
+      "success_rate": 0.3133333333333333,
+      "trials_per_goal": 24.390833333333333,
+      "time_per_goal_s": 109.75874999999998,
+      "goals_per_min": 0.1715992490365635,
+      "wrong_exec_per_100": 150.58333333333334,
+      "action_precision": 0.17616224128761793,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.28325253786249527,
+      "token_err_committed": 0.7167474621375046,
+      "success_rate": 0.5458333333333334,
+      "trials_per_goal": 19.9325,
+      "time_per_goal_s": 89.69625,
+      "goals_per_min": 0.36534327756892254,
+      "wrong_exec_per_100": 127.75,
+      "action_precision": 0.30050816881172415,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.5553713260914745,
+      "token_err_committed": 0.44462867390852545,
+      "success_rate": 0.8791666666666668,
+      "trials_per_goal": 14.915833333333332,
+      "time_per_goal_s": 67.12125000000002,
+      "goals_per_min": 0.7859184816586485,
+      "wrong_exec_per_100": 70.25,
+      "action_precision": 0.557018507536296,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.77347226190758,
+      "token_err_committed": 0.22652773809242008,
+      "success_rate": 0.9841666666666667,
+      "trials_per_goal": 8.300833333333335,
+      "time_per_goal_s": 37.35375,
+      "goals_per_min": 1.5810323232942884,
+      "wrong_exec_per_100": 18.833333333333332,
+      "action_precision": 0.8394960152794956,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.6606448885131432,
+      "token_err_committed": 0.33935511148685693,
+      "success_rate": 0.9775,
+      "trials_per_goal": 10.9125,
+      "time_per_goal_s": 49.10625000000001,
+      "goals_per_min": 1.1946925766159435,
+      "wrong_exec_per_100": 38.0,
+      "action_precision": 0.7213941342192537,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C2": {
+    "mean": {
+     "token_acc": 0.5682424864346128,
+     "token_err_committed": 0.43175751356538705,
+     "success_rate": 0.7589814814814814,
+     "trials_per_goal": 13.80037037037037,
+     "time_per_goal_s": 62.101666666666674,
+     "goals_per_min": 1.0090061616084594,
+     "wrong_exec_per_100": 199.74074074074073,
+     "action_precision": 0.5113327516936796,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.8143953283108317,
+      "token_err_committed": 0.18560467168916825,
+      "success_rate": 0.9916666666666667,
+      "trials_per_goal": 8.0175,
+      "time_per_goal_s": 36.07875,
+      "goals_per_min": 1.6495840444754963,
+      "wrong_exec_per_100": 6.0,
+      "action_precision": 0.9435013528521973,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.3248081556236694,
+      "token_err_committed": 0.6751918443763306,
+      "success_rate": 0.36999999999999994,
+      "trials_per_goal": 22.8225,
+      "time_per_goal_s": 102.70125,
+      "goals_per_min": 0.2164550715057422,
+      "wrong_exec_per_100": 268.8333333333333,
+      "action_precision": 0.12302603976346665,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.9009275084968503,
+      "token_err_committed": 0.09907249150314966,
+      "success_rate": 0.995,
+      "trials_per_goal": 6.376666666666668,
+      "time_per_goal_s": 28.695000000000004,
+      "goals_per_min": 2.082209590006139,
+      "wrong_exec_per_100": 4.083333333333333,
+      "action_precision": 0.9607514966063876,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.550082297111827,
+      "token_err_committed": 0.44991770288817307,
+      "success_rate": 0.7791666666666668,
+      "trials_per_goal": 16.5425,
+      "time_per_goal_s": 74.44124999999998,
+      "goals_per_min": 0.6283187676433429,
+      "wrong_exec_per_100": 101.0,
+      "action_precision": 0.43620628790203625,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.1737030348581801,
+      "token_err_committed": 0.8262969651418198,
+      "success_rate": 0.315,
+      "trials_per_goal": 22.286666666666665,
+      "time_per_goal_s": 100.29,
+      "goals_per_min": 0.1887115921451347,
+      "wrong_exec_per_100": 889.5,
+      "action_precision": 0.03497032871918484,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.313610513847993,
+      "token_err_committed": 0.6863894861520071,
+      "success_rate": 0.5899999999999999,
+      "trials_per_goal": 17.6225,
+      "time_per_goal_s": 79.30125,
+      "goals_per_min": 0.4472768976009394,
+      "wrong_exec_per_100": 356.6666666666667,
+      "action_precision": 0.14607379747859814,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.5667818285370578,
+      "token_err_committed": 0.43321817146294217,
+      "success_rate": 0.855,
+      "trials_per_goal": 12.777499999999998,
+      "time_per_goal_s": 57.49875,
+      "goals_per_min": 0.8925619910080997,
+      "wrong_exec_per_100": 106.16666666666667,
+      "action_precision": 0.45490028963949625,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.7940601870867764,
+      "token_err_committed": 0.20593981291322352,
+      "success_rate": 0.9766666666666666,
+      "trials_per_goal": 7.574166666666666,
+      "time_per_goal_s": 34.08375,
+      "goals_per_min": 1.7202989983023624,
+      "wrong_exec_per_100": 25.416666666666668,
+      "action_precision": 0.7937958156692558,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.6758135240383306,
+      "token_err_committed": 0.3241864759616695,
+      "success_rate": 0.9583333333333334,
+      "trials_per_goal": 10.183333333333332,
+      "time_per_goal_s": 45.824999999999996,
+      "goals_per_min": 1.2556385017888774,
+      "wrong_exec_per_100": 40.0,
+      "action_precision": 0.7087693566124943,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C5": {
+    "mean": {
+     "token_acc": 0.6014625580063611,
+     "token_err_committed": 0.1998185628016383,
+     "success_rate": 0.8991666666666668,
+     "trials_per_goal": 11.740092592592594,
+     "time_per_goal_s": 69.45050925925926,
+     "goals_per_min": 0.920632015377727,
+     "wrong_exec_per_100": 27.287037037037038,
+     "action_precision": 0.7907732484920438,
+     "false_rollback_per_100": 30.148148148148145
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7167870635764836,
+      "token_err_committed": 0.12342301158656883,
+      "success_rate": 0.9841666666666667,
+      "trials_per_goal": 8.941666666666666,
+      "time_per_goal_s": 52.171666666666674,
+      "goals_per_min": 1.2253781052526735,
+      "wrong_exec_per_100": 5.416666666666667,
+      "action_precision": 0.9487970739456637,
+      "false_rollback_per_100": 33.083333333333336
+     },
+     "2": {
+      "token_acc": 0.4461646645184005,
+      "token_err_committed": 0.30220167987619223,
+      "success_rate": 0.7125,
+      "trials_per_goal": 16.675,
+      "time_per_goal_s": 99.99249999999999,
+      "goals_per_min": 0.4907241140622738,
+      "wrong_exec_per_100": 52.666666666666664,
+      "action_precision": 0.5796488463862172,
+      "false_rollback_per_100": 20.666666666666668
+     },
+     "3": {
+      "token_acc": 0.737648662978042,
+      "token_err_committed": 0.10624274353778772,
+      "success_rate": 0.9933333333333335,
+      "trials_per_goal": 8.3075,
+      "time_per_goal_s": 48.11625,
+      "goals_per_min": 1.29628206575344,
+      "wrong_exec_per_100": 5.25,
+      "action_precision": 0.950290328373439,
+      "false_rollback_per_100": 34.916666666666664
+     },
+     "4": {
+      "token_acc": 0.5708599594608879,
+      "token_err_committed": 0.2216571247320793,
+      "success_rate": 0.8983333333333333,
+      "trials_per_goal": 12.745,
+      "time_per_goal_s": 75.6125,
+      "goals_per_min": 0.8039865212839707,
+      "wrong_exec_per_100": 30.666666666666668,
+      "action_precision": 0.7546617737418527,
+      "false_rollback_per_100": 29.416666666666668
+     },
+     "5": {
+      "token_acc": 0.45373569052267193,
+      "token_err_committed": 0.30495875457201044,
+      "success_rate": 0.75,
+      "trials_per_goal": 15.636666666666665,
+      "time_per_goal_s": 93.61333333333334,
+      "goals_per_min": 0.5642954476338341,
+      "wrong_exec_per_100": 71.41666666666667,
+      "action_precision": 0.5577035367480864,
+      "false_rollback_per_100": 23.416666666666668
+     },
+     "6": {
+      "token_acc": 0.5228099864423509,
+      "token_err_committed": 0.24884451633858454,
+      "success_rate": 0.8725,
+      "trials_per_goal": 12.795833333333334,
+      "time_per_goal_s": 76.12041666666669,
+      "goals_per_min": 0.762852555479463,
+      "wrong_exec_per_100": 31.166666666666668,
+      "action_precision": 0.7459169855695921,
+      "false_rollback_per_100": 28.916666666666668
+     },
+     "7": {
+      "token_acc": 0.6072153935785275,
+      "token_err_committed": 0.19669667961404544,
+      "success_rate": 0.9341666666666667,
+      "trials_per_goal": 11.091666666666669,
+      "time_per_goal_s": 65.48750000000001,
+      "goals_per_min": 0.945486136384443,
+      "wrong_exec_per_100": 21.75,
+      "action_precision": 0.8183092212667266,
+      "false_rollback_per_100": 33.166666666666664
+     },
+     "8": {
+      "token_acc": 0.6939614616322546,
+      "token_err_committed": 0.13240447869027472,
+      "success_rate": 0.9725,
+      "trials_per_goal": 9.191666666666668,
+      "time_per_goal_s": 53.66416666666667,
+      "goals_per_min": 1.1592303203398593,
+      "wrong_exec_per_100": 14.583333333333334,
+      "action_precision": 0.8722080927128394,
+      "false_rollback_per_100": 36.166666666666664
+     },
+     "9": {
+      "token_acc": 0.6639801393476303,
+      "token_err_committed": 0.16193807626720108,
+      "success_rate": 0.975,
+      "trials_per_goal": 10.275833333333333,
+      "time_per_goal_s": 60.276250000000005,
+      "goals_per_min": 1.0374528722095873,
+      "wrong_exec_per_100": 12.666666666666666,
+      "action_precision": 0.8894233776839761,
+      "false_rollback_per_100": 31.583333333333332
+     }
+    }
+   }
+  },
+  "FB-TS+LR+EA (LOSO)": {
+   "C0": {
+    "mean": {
+     "token_acc": 0.4243227314081728,
+     "token_err_committed": 0.5756772685918272,
+     "success_rate": 0.38583333333333336,
+     "trials_per_goal": 23.903703703703698,
+     "time_per_goal_s": 107.56666666666668,
+     "goals_per_min": 0.23812120839076606,
+     "wrong_exec_per_100": 52.333333333333336,
+     "action_precision": 0.4197165565389949,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.5021966948535989,
+      "token_err_committed": 0.4978033051464012,
+      "success_rate": 0.4808333333333334,
+      "trials_per_goal": 22.86916666666667,
+      "time_per_goal_s": 102.91125,
+      "goals_per_min": 0.28085719408321586,
+      "wrong_exec_per_100": 21.5,
+      "action_precision": 0.6911503116017945,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.28325594737019416,
+      "token_err_committed": 0.716744052629806,
+      "success_rate": 0.24083333333333334,
+      "trials_per_goal": 25.981666666666666,
+      "time_per_goal_s": 116.9175,
+      "goals_per_min": 0.12377148479965024,
+      "wrong_exec_per_100": 92.5,
+      "action_precision": 0.20658680472585048,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.5512344546007805,
+      "token_err_committed": 0.4487655453992195,
+      "success_rate": 0.7066666666666667,
+      "trials_per_goal": 18.566666666666666,
+      "time_per_goal_s": 83.55,
+      "goals_per_min": 0.5080338773081325,
+      "wrong_exec_per_100": 44.416666666666664,
+      "action_precision": 0.6151349746284616,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.3279667590852618,
+      "token_err_committed": 0.6720332409147383,
+      "success_rate": 0.1025,
+      "trials_per_goal": 28.42916666666667,
+      "time_per_goal_s": 127.93124999999999,
+      "goals_per_min": 0.048193927248935675,
+      "wrong_exec_per_100": 39.25,
+      "action_precision": 0.20571747671480622,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.34358174437107686,
+      "token_err_committed": 0.6564182556289232,
+      "success_rate": 0.15583333333333335,
+      "trials_per_goal": 27.462499999999995,
+      "time_per_goal_s": 123.58125,
+      "goals_per_min": 0.0758162735304853,
+      "wrong_exec_per_100": 49.666666666666664,
+      "action_precision": 0.23849189658527029,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.4496834959783043,
+      "token_err_committed": 0.5503165040216956,
+      "success_rate": 0.48000000000000004,
+      "trials_per_goal": 22.6575,
+      "time_per_goal_s": 101.95875000000001,
+      "goals_per_min": 0.28275196532172003,
+      "wrong_exec_per_100": 24.333333333333332,
+      "action_precision": 0.6644006055383372,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.3629607685904726,
+      "token_err_committed": 0.6370392314095273,
+      "success_rate": 0.15833333333333335,
+      "trials_per_goal": 26.97583333333333,
+      "time_per_goal_s": 121.39125,
+      "goals_per_min": 0.0783368938366407,
+      "wrong_exec_per_100": 85.66666666666667,
+      "action_precision": 0.1556846750898573,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.4804481354863073,
+      "token_err_committed": 0.5195518645136926,
+      "success_rate": 0.47083333333333327,
+      "trials_per_goal": 23.051666666666666,
+      "time_per_goal_s": 103.7325,
+      "goals_per_min": 0.2730305938641342,
+      "wrong_exec_per_100": 49.666666666666664,
+      "action_precision": 0.48629708614202355,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5175765823375585,
+      "token_err_committed": 0.4824234176624415,
+      "success_rate": 0.6766666666666666,
+      "trials_per_goal": 19.139166666666664,
+      "time_per_goal_s": 86.12625000000001,
+      "goals_per_min": 0.47229866552398025,
+      "wrong_exec_per_100": 64.0,
+      "action_precision": 0.5139851778245532,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C1": {
+    "mean": {
+     "token_acc": 0.47299548706983024,
+     "token_err_committed": 0.5270045129301697,
+     "success_rate": 0.5788888888888889,
+     "trials_per_goal": 20.588981481481486,
+     "time_per_goal_s": 92.65041666666667,
+     "goals_per_min": 0.42417032436674496,
+     "wrong_exec_per_100": 72.12962962962962,
+     "action_precision": 0.45604797860665613,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.6157172829397237,
+      "token_err_committed": 0.3842827170602763,
+      "success_rate": 0.8133333333333334,
+      "trials_per_goal": 17.03916666666667,
+      "time_per_goal_s": 76.67625,
+      "goals_per_min": 0.636606444121098,
+      "wrong_exec_per_100": 23.833333333333332,
+      "action_precision": 0.7738321304651908,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.2576755591136198,
+      "token_err_committed": 0.7423244408863802,
+      "success_rate": 0.25083333333333335,
+      "trials_per_goal": 25.6775,
+      "time_per_goal_s": 115.54875,
+      "goals_per_min": 0.13040179691034878,
+      "wrong_exec_per_100": 114.08333333333333,
+      "action_precision": 0.18054683734354196,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.6082664869941932,
+      "token_err_committed": 0.3917335130058069,
+      "success_rate": 0.9083333333333332,
+      "trials_per_goal": 14.11,
+      "time_per_goal_s": 63.495000000000005,
+      "goals_per_min": 0.8587802163759503,
+      "wrong_exec_per_100": 50.416666666666664,
+      "action_precision": 0.6439611584896913,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.4252954806858657,
+      "token_err_committed": 0.5747045193141344,
+      "success_rate": 0.3858333333333334,
+      "trials_per_goal": 24.651666666666667,
+      "time_per_goal_s": 110.93249999999999,
+      "goals_per_min": 0.2089008990266317,
+      "wrong_exec_per_100": 74.16666666666667,
+      "action_precision": 0.3420791010276612,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.38401063034225696,
+      "token_err_committed": 0.6159893696577431,
+      "success_rate": 0.31833333333333336,
+      "trials_per_goal": 25.001666666666665,
+      "time_per_goal_s": 112.50750000000001,
+      "goals_per_min": 0.17001606223741073,
+      "wrong_exec_per_100": 94.66666666666667,
+      "action_precision": 0.25202452892736343,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.4778725217379452,
+      "token_err_committed": 0.5221274782620547,
+      "success_rate": 0.6416666666666667,
+      "trials_per_goal": 19.75,
+      "time_per_goal_s": 88.875,
+      "goals_per_min": 0.43343877118011703,
+      "wrong_exec_per_100": 43.416666666666664,
+      "action_precision": 0.5973178257367198,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.4048431161242831,
+      "token_err_committed": 0.595156883875717,
+      "success_rate": 0.3533333333333333,
+      "trials_per_goal": 24.228333333333335,
+      "time_per_goal_s": 109.02750000000002,
+      "goals_per_min": 0.19445959743006772,
+      "wrong_exec_per_100": 117.25,
+      "action_precision": 0.23241652585118489,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.539369576737588,
+      "token_err_committed": 0.46063042326241194,
+      "success_rate": 0.7225,
+      "trials_per_goal": 18.32166666666667,
+      "time_per_goal_s": 82.4475,
+      "goals_per_min": 0.5261500026027508,
+      "wrong_exec_per_100": 61.666666666666664,
+      "action_precision": 0.5394935224411697,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5439087289529966,
+      "token_err_committed": 0.45609127104700337,
+      "success_rate": 0.8158333333333333,
+      "trials_per_goal": 16.520833333333332,
+      "time_per_goal_s": 74.34375,
+      "goals_per_min": 0.6587791294163292,
+      "wrong_exec_per_100": 69.66666666666667,
+      "action_precision": 0.542760177177382,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C2": {
+    "mean": {
+     "token_acc": 0.4845392445665012,
+     "token_err_committed": 0.5154607554334988,
+     "success_rate": 0.6121296296296296,
+     "trials_per_goal": 19.665925925925922,
+     "time_per_goal_s": 88.49666666666667,
+     "goals_per_min": 0.46547084248253945,
+     "wrong_exec_per_100": 86.56481481481482,
+     "action_precision": 0.4400508006861734,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.6261255773989668,
+      "token_err_committed": 0.3738744226010334,
+      "success_rate": 0.8408333333333333,
+      "trials_per_goal": 16.455000000000002,
+      "time_per_goal_s": 74.04750000000001,
+      "goals_per_min": 0.6821530392947436,
+      "wrong_exec_per_100": 26.916666666666668,
+      "action_precision": 0.7579294832243365,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.2609091155408059,
+      "token_err_committed": 0.739090884459194,
+      "success_rate": 0.2833333333333334,
+      "trials_per_goal": 24.80083333333333,
+      "time_per_goal_s": 111.60374999999999,
+      "goals_per_min": 0.15248001721678728,
+      "wrong_exec_per_100": 148.75,
+      "action_precision": 0.15992237982654714,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.6194635762192083,
+      "token_err_committed": 0.3805364237807916,
+      "success_rate": 0.8966666666666666,
+      "trials_per_goal": 13.230833333333331,
+      "time_per_goal_s": 59.53875,
+      "goals_per_min": 0.9042847592603156,
+      "wrong_exec_per_100": 52.333333333333336,
+      "action_precision": 0.6323578265393882,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.439645101953851,
+      "token_err_committed": 0.5603548980461489,
+      "success_rate": 0.43500000000000005,
+      "trials_per_goal": 23.09166666666667,
+      "time_per_goal_s": 103.91250000000001,
+      "goals_per_min": 0.2513746566555524,
+      "wrong_exec_per_100": 85.33333333333333,
+      "action_precision": 0.33843432777215005,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.39765685489153196,
+      "token_err_committed": 0.6023431451084681,
+      "success_rate": 0.3741666666666667,
+      "trials_per_goal": 24.08083333333333,
+      "time_per_goal_s": 108.36375000000002,
+      "goals_per_min": 0.2072495382614953,
+      "wrong_exec_per_100": 125.75,
+      "action_precision": 0.22927449929043098,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.49438753063432955,
+      "token_err_committed": 0.5056124693656704,
+      "success_rate": 0.6833333333333332,
+      "trials_per_goal": 18.8625,
+      "time_per_goal_s": 84.88125000000001,
+      "goals_per_min": 0.48418710755343636,
+      "wrong_exec_per_100": 49.166666666666664,
+      "action_precision": 0.5826633892134477,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.4184458987403859,
+      "token_err_committed": 0.5815541012596142,
+      "success_rate": 0.425,
+      "trials_per_goal": 23.095833333333335,
+      "time_per_goal_s": 103.93124999999999,
+      "goals_per_min": 0.24541580983773717,
+      "wrong_exec_per_100": 142.25,
+      "action_precision": 0.23029935472011417,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.5530502629105704,
+      "token_err_committed": 0.4469497370894297,
+      "success_rate": 0.7416666666666666,
+      "trials_per_goal": 17.458333333333332,
+      "time_per_goal_s": 78.56250000000001,
+      "goals_per_min": 0.5667662390056539,
+      "wrong_exec_per_100": 72.41666666666667,
+      "action_precision": 0.5060875332555782,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5511692828088607,
+      "token_err_committed": 0.44883071719113943,
+      "success_rate": 0.8291666666666666,
+      "trials_per_goal": 15.917499999999999,
+      "time_per_goal_s": 71.62875,
+      "goals_per_min": 0.6953264152571332,
+      "wrong_exec_per_100": 76.16666666666667,
+      "action_precision": 0.5234884123335678,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C5": {
+    "mean": {
+     "token_acc": 0.5025413835485133,
+     "token_err_committed": 0.2638132473455519,
+     "success_rate": 0.7810185185185184,
+     "trials_per_goal": 16.114444444444445,
+     "time_per_goal_s": 96.18435185185184,
+     "goals_per_min": 0.5682389077483461,
+     "wrong_exec_per_100": 26.537037037037038,
+     "action_precision": 0.7433017530514072,
+     "false_rollback_per_100": 23.888888888888893
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.5973951495520523,
+      "token_err_committed": 0.20843521594260894,
+      "success_rate": 0.8891666666666667,
+      "trials_per_goal": 13.085833333333333,
+      "time_per_goal_s": 77.36125,
+      "goals_per_min": 0.7515263592239382,
+      "wrong_exec_per_100": 13.333333333333334,
+      "action_precision": 0.8686939107072281,
+      "false_rollback_per_100": 26.416666666666668
+     },
+     "2": {
+      "token_acc": 0.37180194754084933,
+      "token_err_committed": 0.34202941046065716,
+      "success_rate": 0.5866666666666666,
+      "trials_per_goal": 19.985,
+      "time_per_goal_s": 120.33999999999999,
+      "goals_per_min": 0.3174495918424172,
+      "wrong_exec_per_100": 46.916666666666664,
+      "action_precision": 0.56111921604846,
+      "false_rollback_per_100": 15.416666666666666
+     },
+     "3": {
+      "token_acc": 0.6042642640297181,
+      "token_err_committed": 0.20362021430729693,
+      "success_rate": 0.9333333333333332,
+      "trials_per_goal": 12.514166666666668,
+      "time_per_goal_s": 73.88708333333334,
+      "goals_per_min": 0.8294566653400476,
+      "wrong_exec_per_100": 17.25,
+      "action_precision": 0.8464941702199972,
+      "false_rollback_per_100": 30.166666666666668
+     },
+     "4": {
+      "token_acc": 0.44281237987268934,
+      "token_err_committed": 0.2952302256570882,
+      "success_rate": 0.6775000000000001,
+      "trials_per_goal": 18.99083333333333,
+      "time_per_goal_s": 113.77625,
+      "goals_per_min": 0.39296470692454194,
+      "wrong_exec_per_100": 25.916666666666668,
+      "action_precision": 0.713931222410307,
+      "false_rollback_per_100": 19.333333333333332
+     },
+     "5": {
+      "token_acc": 0.4369697356595972,
+      "token_err_committed": 0.30478056751283494,
+      "success_rate": 0.6591666666666667,
+      "trials_per_goal": 19.202499999999997,
+      "time_per_goal_s": 115.04958333333332,
+      "goals_per_min": 0.3813564253677825,
+      "wrong_exec_per_100": 34.75,
+      "action_precision": 0.646070248638951,
+      "false_rollback_per_100": 17.166666666666668
+     },
+     "6": {
+      "token_acc": 0.5115633237016339,
+      "token_err_committed": 0.2581828694172155,
+      "success_rate": 0.8391666666666665,
+      "trials_per_goal": 15.14,
+      "time_per_goal_s": 90.24833333333333,
+      "goals_per_min": 0.621945737581085,
+      "wrong_exec_per_100": 18.166666666666668,
+      "action_precision": 0.819624591069592,
+      "false_rollback_per_100": 30.666666666666668
+     },
+     "7": {
+      "token_acc": 0.44078524055882234,
+      "token_err_committed": 0.30137620337504195,
+      "success_rate": 0.6666666666666666,
+      "trials_per_goal": 18.614166666666666,
+      "time_per_goal_s": 111.67958333333333,
+      "goals_per_min": 0.4021079921276145,
+      "wrong_exec_per_100": 34.583333333333336,
+      "action_precision": 0.6536700748920129,
+      "false_rollback_per_100": 19.583333333333332
+     },
+     "8": {
+      "token_acc": 0.5350652600879363,
+      "token_err_committed": 0.241548012364065,
+      "success_rate": 0.8624999999999998,
+      "trials_per_goal": 14.8125,
+      "time_per_goal_s": 88.03708333333333,
+      "goals_per_min": 0.640415489335933,
+      "wrong_exec_per_100": 28.5,
+      "action_precision": 0.7522063410778562,
+      "false_rollback_per_100": 27.416666666666668
+     },
+     "9": {
+      "token_acc": 0.5822151509333203,
+      "token_err_committed": 0.21911650707315836,
+      "success_rate": 0.915,
+      "trials_per_goal": 12.685,
+      "time_per_goal_s": 75.27999999999999,
+      "goals_per_min": 0.7769272019917547,
+      "wrong_exec_per_100": 19.416666666666668,
+      "action_precision": 0.8279060023982606,
+      "false_rollback_per_100": 28.833333333333332
+     }
+    }
+   }
+  },
+  "Hybrid SFE-GAT+ + FB-TS (LOSO)": {
+   "C0": {
+    "mean": {
+     "token_acc": 0.43448195726265354,
+     "token_err_committed": 0.5655180427373465,
+     "success_rate": 0.41962962962962963,
+     "trials_per_goal": 23.011944444444445,
+     "time_per_goal_s": 103.55374999999998,
+     "goals_per_min": 0.30268628466408526,
+     "wrong_exec_per_100": 61.48148148148149,
+     "action_precision": 0.4686172220034053,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.49171757713370196,
+      "token_err_committed": 0.508282422866298,
+      "success_rate": 0.3875,
+      "trials_per_goal": 24.38083333333333,
+      "time_per_goal_s": 109.71375,
+      "goals_per_min": 0.21208134577362717,
+      "wrong_exec_per_100": 6.916666666666667,
+      "action_precision": 0.849010991548827,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.3211240151554707,
+      "token_err_committed": 0.6788759848445293,
+      "success_rate": 0.1616666666666667,
+      "trials_per_goal": 27.355,
+      "time_per_goal_s": 123.09749999999998,
+      "goals_per_min": 0.0788994803637659,
+      "wrong_exec_per_100": 50.916666666666664,
+      "action_precision": 0.24162584138300724,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.6641940303269108,
+      "token_err_committed": 0.33580596967308923,
+      "success_rate": 0.8999999999999999,
+      "trials_per_goal": 13.115833333333335,
+      "time_per_goal_s": 59.02125,
+      "goals_per_min": 0.9156872324966434,
+      "wrong_exec_per_100": 26.5,
+      "action_precision": 0.7726138458646843,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.33134310753074775,
+      "token_err_committed": 0.6686568924692523,
+      "success_rate": 0.09000000000000001,
+      "trials_per_goal": 28.52333333333333,
+      "time_per_goal_s": 128.355,
+      "goals_per_min": 0.04215626480672919,
+      "wrong_exec_per_100": 49.0,
+      "action_precision": 0.15511386939764887,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.18631714857919524,
+      "token_err_committed": 0.8136828514208049,
+      "success_rate": 0.21333333333333335,
+      "trials_per_goal": 26.186666666666667,
+      "time_per_goal_s": 117.83999999999999,
+      "goals_per_min": 0.10935425193213334,
+      "wrong_exec_per_100": 223.58333333333334,
+      "action_precision": 0.08713818086054205,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.4405756854354797,
+      "token_err_committed": 0.5594243145645202,
+      "success_rate": 0.41916666666666674,
+      "trials_per_goal": 23.53333333333333,
+      "time_per_goal_s": 105.89999999999999,
+      "goals_per_min": 0.2377251384609876,
+      "wrong_exec_per_100": 24.25,
+      "action_precision": 0.6333678338515355,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.36722672923682825,
+      "token_err_committed": 0.6327732707631718,
+      "success_rate": 0.17,
+      "trials_per_goal": 27.00916666666667,
+      "time_per_goal_s": 121.54125,
+      "goals_per_min": 0.08396511337448692,
+      "wrong_exec_per_100": 100.83333333333333,
+      "action_precision": 0.1447692115880895,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.5475475571481815,
+      "token_err_committed": 0.45245244285181846,
+      "success_rate": 0.6475000000000001,
+      "trials_per_goal": 19.5825,
+      "time_per_goal_s": 88.12124999999999,
+      "goals_per_min": 0.44128821808736624,
+      "wrong_exec_per_100": 39.916666666666664,
+      "action_precision": 0.6188263033074373,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.5602917648173662,
+      "token_err_committed": 0.43970823518263374,
+      "success_rate": 0.7875,
+      "trials_per_goal": 17.420833333333334,
+      "time_per_goal_s": 78.39375,
+      "goals_per_min": 0.6030195166810273,
+      "wrong_exec_per_100": 31.416666666666668,
+      "action_precision": 0.7150889202288754,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C1": {
+    "mean": {
+     "token_acc": 0.5093375474107353,
+     "token_err_committed": 0.4906624525892646,
+     "success_rate": 0.6722222222222222,
+     "trials_per_goal": 17.105185185185185,
+     "time_per_goal_s": 76.97333333333333,
+     "goals_per_min": 0.7748611261389284,
+     "wrong_exec_per_100": 75.23148148148148,
+     "action_precision": 0.5274529528268591,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7656788565545029,
+      "token_err_committed": 0.23432114344549726,
+      "success_rate": 0.9983333333333334,
+      "trials_per_goal": 9.623333333333333,
+      "time_per_goal_s": 43.305,
+      "goals_per_min": 1.383411551272479,
+      "wrong_exec_per_100": 5.0,
+      "action_precision": 0.9524099505457233,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.37602451975305007,
+      "token_err_committed": 0.6239754802469498,
+      "success_rate": 0.3558333333333333,
+      "trials_per_goal": 24.679999999999996,
+      "time_per_goal_s": 111.06,
+      "goals_per_min": 0.19226923659275455,
+      "wrong_exec_per_100": 101.16666666666667,
+      "action_precision": 0.2609724076362793,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8140456785979344,
+      "token_err_committed": 0.18595432140206572,
+      "success_rate": 0.9874999999999999,
+      "trials_per_goal": 7.525833333333334,
+      "time_per_goal_s": 33.86625,
+      "goals_per_min": 1.7514058507048382,
+      "wrong_exec_per_100": 11.083333333333334,
+      "action_precision": 0.8992284586201004,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.42980183377298453,
+      "token_err_committed": 0.5701981662270156,
+      "success_rate": 0.5216666666666667,
+      "trials_per_goal": 22.364166666666666,
+      "time_per_goal_s": 100.63875000000002,
+      "goals_per_min": 0.311210798741489,
+      "wrong_exec_per_100": 105.33333333333333,
+      "action_precision": 0.33380883286718865,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.04916172336830318,
+      "token_err_committed": 0.9508382766316967,
+      "success_rate": 0.07166666666666667,
+      "trials_per_goal": 28.204166666666666,
+      "time_per_goal_s": 126.91874999999999,
+      "goals_per_min": 0.033993944909104526,
+      "wrong_exec_per_100": 65.91666666666667,
+      "action_precision": 0.1006417652874091,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.4967274765156855,
+      "token_err_committed": 0.5032725234843145,
+      "success_rate": 0.7733333333333333,
+      "trials_per_goal": 16.695,
+      "time_per_goal_s": 75.1275,
+      "goals_per_min": 0.6178977543531013,
+      "wrong_exec_per_100": 65.08333333333333,
+      "action_precision": 0.546275857281238,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.2753927680215891,
+      "token_err_committed": 0.7246072319784109,
+      "success_rate": 0.39250000000000007,
+      "trials_per_goal": 23.653333333333332,
+      "time_per_goal_s": 106.44000000000001,
+      "goals_per_min": 0.2213027585735732,
+      "wrong_exec_per_100": 261.6666666666667,
+      "action_precision": 0.13234657607060138,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.6712039603695067,
+      "token_err_committed": 0.3287960396304933,
+      "success_rate": 0.9633333333333333,
+      "trials_per_goal": 11.200000000000001,
+      "time_per_goal_s": 50.400000000000006,
+      "goals_per_min": 1.147555013753561,
+      "wrong_exec_per_100": 36.25,
+      "action_precision": 0.7272505770100596,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7060011097430627,
+      "token_err_committed": 0.29399889025693726,
+      "success_rate": 0.9858333333333332,
+      "trials_per_goal": 10.000833333333334,
+      "time_per_goal_s": 45.003750000000004,
+      "goals_per_min": 1.3147032263494547,
+      "wrong_exec_per_100": 25.583333333333332,
+      "action_precision": 0.794142150123133,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C2": {
+    "mean": {
+     "token_acc": 0.5235818945622441,
+     "token_err_committed": 0.47641810543775587,
+     "success_rate": 0.6993518518518518,
+     "trials_per_goal": 15.239907407407404,
+     "time_per_goal_s": 68.57958333333335,
+     "goals_per_min": 0.8676298473162881,
+     "wrong_exec_per_100": 191.10185185185185,
+     "action_precision": 0.48207758242917276,
+     "false_rollback_per_100": 0.0
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.7796130254856147,
+      "token_err_committed": 0.22038697451438538,
+      "success_rate": 0.9958333333333335,
+      "trials_per_goal": 8.880833333333333,
+      "time_per_goal_s": 39.963750000000005,
+      "goals_per_min": 1.4962013709877666,
+      "wrong_exec_per_100": 6.75,
+      "action_precision": 0.9366684154851258,
+      "false_rollback_per_100": 0.0
+     },
+     "2": {
+      "token_acc": 0.40852783099266987,
+      "token_err_committed": 0.5914721690073301,
+      "success_rate": 0.44416666666666665,
+      "trials_per_goal": 22.13083333333333,
+      "time_per_goal_s": 99.58875,
+      "goals_per_min": 0.26795544619488465,
+      "wrong_exec_per_100": 152.0,
+      "action_precision": 0.22660112468090632,
+      "false_rollback_per_100": 0.0
+     },
+     "3": {
+      "token_acc": 0.8419267624383431,
+      "token_err_committed": 0.15807323756165692,
+      "success_rate": 0.9841666666666665,
+      "trials_per_goal": 6.925833333333333,
+      "time_per_goal_s": 31.16625,
+      "goals_per_min": 1.895512332346379,
+      "wrong_exec_per_100": 17.75,
+      "action_precision": 0.8483367606573678,
+      "false_rollback_per_100": 0.0
+     },
+     "4": {
+      "token_acc": 0.4577235848156092,
+      "token_err_committed": 0.5422764151843907,
+      "success_rate": 0.615,
+      "trials_per_goal": 18.434166666666666,
+      "time_per_goal_s": 82.95375,
+      "goals_per_min": 0.44541752839559884,
+      "wrong_exec_per_100": 170.91666666666666,
+      "action_precision": 0.2659552798572375,
+      "false_rollback_per_100": 0.0
+     },
+     "5": {
+      "token_acc": 0.051980511286081416,
+      "token_err_committed": 0.9480194887139186,
+      "success_rate": 0.17416666666666666,
+      "trials_per_goal": 25.42583333333333,
+      "time_per_goal_s": 114.41625,
+      "goals_per_min": 0.09273388046426356,
+      "wrong_exec_per_100": 250.08333333333334,
+      "action_precision": 0.11120699131025645,
+      "false_rollback_per_100": 0.0
+     },
+     "6": {
+      "token_acc": 0.5186247178213713,
+      "token_err_committed": 0.4813752821786288,
+      "success_rate": 0.81,
+      "trials_per_goal": 14.309166666666664,
+      "time_per_goal_s": 64.39125,
+      "goals_per_min": 0.756518635901687,
+      "wrong_exec_per_100": 110.25,
+      "action_precision": 0.42395990126956634,
+      "false_rollback_per_100": 0.0
+     },
+     "7": {
+      "token_acc": 0.22616868061176576,
+      "token_err_committed": 0.7738313193882341,
+      "success_rate": 0.3441666666666667,
+      "trials_per_goal": 21.573333333333334,
+      "time_per_goal_s": 97.08,
+      "goals_per_min": 0.2128717315132891,
+      "wrong_exec_per_100": 945.3333333333334,
+      "action_precision": 0.03825803886575188,
+      "false_rollback_per_100": 0.0
+     },
+     "8": {
+      "token_acc": 0.7033295718840874,
+      "token_err_committed": 0.2966704281159126,
+      "success_rate": 0.9500000000000001,
+      "trials_per_goal": 9.998333333333333,
+      "time_per_goal_s": 44.9925,
+      "goals_per_min": 1.2669597081233122,
+      "wrong_exec_per_100": 38.916666666666664,
+      "action_precision": 0.7095476865290937,
+      "false_rollback_per_100": 0.0
+     },
+     "9": {
+      "token_acc": 0.7243423657246545,
+      "token_err_committed": 0.2756576342753457,
+      "success_rate": 0.9766666666666666,
+      "trials_per_goal": 9.480833333333335,
+      "time_per_goal_s": 42.66375,
+      "goals_per_min": 1.374497991919413,
+      "wrong_exec_per_100": 27.916666666666668,
+      "action_precision": 0.7781640432072491,
+      "false_rollback_per_100": 0.0
+     }
+    }
+   },
+   "C5": {
+    "mean": {
+     "token_acc": 0.5695803881769708,
+     "token_err_committed": 0.2204309962915761,
+     "success_rate": 0.8567592592592592,
+     "trials_per_goal": 13.033055555555556,
+     "time_per_goal_s": 77.41550925925927,
+     "goals_per_min": 0.8162059909065651,
+     "wrong_exec_per_100": 30.768518518518515,
+     "action_precision": 0.7582388366219456,
+     "false_rollback_per_100": 27.685185185185183
+    },
+    "per_subject": {
+     "1": {
+      "token_acc": 0.6919422692119364,
+      "token_err_committed": 0.1387296991157671,
+      "success_rate": 0.9775,
+      "trials_per_goal": 9.936666666666666,
+      "time_per_goal_s": 58.05166666666667,
+      "goals_per_min": 1.097626370996582,
+      "wrong_exec_per_100": 4.916666666666667,
+      "action_precision": 0.9523741476117968,
+      "false_rollback_per_100": 31.0
+     },
+     "2": {
+      "token_acc": 0.4606518760053088,
+      "token_err_committed": 0.28917641208882844,
+      "success_rate": 0.7133333333333334,
+      "trials_per_goal": 17.9575,
+      "time_per_goal_s": 107.37958333333334,
+      "goals_per_min": 0.45375674793058024,
+      "wrong_exec_per_100": 36.666666666666664,
+      "action_precision": 0.6577221098684151,
+      "false_rollback_per_100": 18.666666666666668
+     },
+     "3": {
+      "token_acc": 0.7259691069994335,
+      "token_err_committed": 0.11467205930809626,
+      "success_rate": 0.9874999999999999,
+      "trials_per_goal": 8.775833333333333,
+      "time_per_goal_s": 50.95208333333333,
+      "goals_per_min": 1.2316506421277804,
+      "wrong_exec_per_100": 5.416666666666667,
+      "action_precision": 0.9486108373418,
+      "false_rollback_per_100": 33.083333333333336
+     },
+     "4": {
+      "token_acc": 0.5205419450493385,
+      "token_err_committed": 0.2503959583061799,
+      "success_rate": 0.8158333333333333,
+      "trials_per_goal": 14.345833333333333,
+      "time_per_goal_s": 85.53541666666666,
+      "goals_per_min": 0.6596909588148417,
+      "wrong_exec_per_100": 35.833333333333336,
+      "action_precision": 0.7048603917846435,
+      "false_rollback_per_100": 25.666666666666668
+     },
+     "5": {
+      "token_acc": 0.32697322017291136,
+      "token_err_committed": 0.38169922114512195,
+      "success_rate": 0.5816666666666667,
+      "trials_per_goal": 18.950833333333332,
+      "time_per_goal_s": 114.89375000000001,
+      "goals_per_min": 0.3446532095494506,
+      "wrong_exec_per_100": 83.66666666666667,
+      "action_precision": 0.42452725056061985,
+      "false_rollback_per_100": 15.583333333333334
+     },
+     "6": {
+      "token_acc": 0.5667828678978483,
+      "token_err_committed": 0.2251097686365426,
+      "success_rate": 0.9058333333333333,
+      "trials_per_goal": 11.905833333333334,
+      "time_per_goal_s": 70.45041666666667,
+      "goals_per_min": 0.8424889361931388,
+      "wrong_exec_per_100": 29.416666666666668,
+      "action_precision": 0.7626854367177981,
+      "false_rollback_per_100": 30.0
+     },
+     "7": {
+      "token_acc": 0.4945991624013913,
+      "token_err_committed": 0.2760714742047677,
+      "success_rate": 0.8016666666666667,
+      "trials_per_goal": 15.291666666666666,
+      "time_per_goal_s": 91.49666666666667,
+      "goals_per_min": 0.6143287395848733,
+      "wrong_exec_per_100": 50.166666666666664,
+      "action_precision": 0.6407179366491145,
+      "false_rollback_per_100": 30.333333333333332
+     },
+     "8": {
+      "token_acc": 0.6516662457282928,
+      "token_err_committed": 0.16473153825230832,
+      "success_rate": 0.9566666666666667,
+      "trials_per_goal": 10.464166666666667,
+      "time_per_goal_s": 61.32875000000001,
+      "goals_per_min": 1.0008247176642044,
+      "wrong_exec_per_100": 21.0,
+      "action_precision": 0.8234391214824964,
+      "false_rollback_per_100": 30.666666666666668
+     },
+     "9": {
+      "token_acc": 0.6870968001262755,
+      "token_err_committed": 0.14329283556657266,
+      "success_rate": 0.9708333333333333,
+      "trials_per_goal": 9.669166666666667,
+      "time_per_goal_s": 56.65125,
+      "goals_per_min": 1.1008335952976338,
+      "wrong_exec_per_100": 9.833333333333334,
+      "action_precision": 0.9092122975808256,
+      "false_rollback_per_100": 34.166666666666664
+     }
+    }
+   }
+  }
+ }
+}

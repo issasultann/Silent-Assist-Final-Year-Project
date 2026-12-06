@@ -1,0 +1,13 @@
+FB-TS+LR+EA                      T=0.808  T-CV acc=65.74  E acc=68.67  seeds=[1]
+EEGNet+EA                        T=0.822  T-CV acc=74.38  E acc=74.65  seeds=[1]
+SFE-GAT+ (scratch)               T=1.012  T-CV acc=68.67  E acc=67.13  seeds=[3]
+SFE-GAT+ (pretrain+FT)           T=1.104  T-CV acc=70.99  E acc=66.32  seeds=[3]
+Hybrid (SFE-GAT+ FT + FB-TS)     T=0.650  T-CV acc=74.85  E acc=71.76  seeds=[3]
+adapt FB-TS+LR+EA                  none=68.67 errp=68.30 oracle=68.40
+adapt EEGNet+EA                    none=74.65 errp=75.01 oracle=75.12
+adapt SFE-GAT+ (scratch)           none=67.13 errp=68.58 oracle=68.71
+adapt SFE-GAT+ (pretrain+FT)       none=66.32 errp=68.37 oracle=68.90
+adapt Hybrid (SFE-GAT+ FT + FB-TS) none=71.76 errp=73.93 oracle=73.96
+simulation: 4860 sessions x 200 goals, 4 workers
+simulation seconds: 139.535224
+written C:\Users\AK\Documents\FYP\research\runs\20261206-120900-closedloop-main

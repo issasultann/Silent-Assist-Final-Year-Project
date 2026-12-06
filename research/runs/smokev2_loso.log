@@ -1,0 +1,10 @@
+eegnet_long_A01_s0_fNone: acc=0.4514 (130/288) train=0.365 50.7s
+atcnet_long_A01_s0_fNone: acc=0.2500 (72/288) train=0.248 93.3s
+small_recon_mix_long_A01_s0_fNone: acc=0.4479 (129/288) train=0.443 100.3s
+plus_recon_A01_s0_fNone: acc=0.5312 (153/288) train=0.481 117.7s
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261206-135944-improve-loso-smokev2
+eegnet_long              mean_acc=45.14%  (130/288)  train=36.5%
+atcnet_long              mean_acc=25.00%  (72/288)  train=24.8%
+small_recon_mix_long     mean_acc=44.79%  (129/288)  train=44.3%
+plus_recon               mean_acc=53.12%  (153/288)  train=48.1%

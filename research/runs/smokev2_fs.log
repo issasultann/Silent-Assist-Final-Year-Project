@@ -1,0 +1,18 @@
+eegnet_long_k5_A01_s0_fNone: acc=0.4549 (131/288) train=0.500 2.5s
+atcnet_long_k5_A01_s0_fNone: acc=0.2500 (72/288) train=0.250 2.7s
+eegnet_long_k72_A01_s0_fNone: acc=0.4653 (134/288) train=0.479 3.7s
+atcnet_long_k72_A01_s0_fNone: acc=0.2500 (72/288) train=0.250 4.9s
+small_recon_mix_long_k5_A01_s0_fNone: acc=0.4757 (137/288) train=0.400 0.2s
+plus_recon_k5_A01_s0_fNone: acc=0.5556 (160/288) train=0.800 0.2s
+small_recon_mix_long_k72_A01_s0_fNone: acc=0.5347 (154/288) train=0.528 3.0s
+plus_recon_k72_A01_s0_fNone: acc=0.6354 (183/288) train=0.601 3.7s
+
+run_dir C:\Users\AK\Documents\FYP\research\runs\20261206-140313-improve-fs-smokev2
+eegnet_long_k5           mean_acc=45.49%  (131/288)  train=50.0%
+eegnet_long_k72          mean_acc=46.53%  (134/288)  train=47.9%
+atcnet_long_k5           mean_acc=25.00%  (72/288)  train=25.0%
+atcnet_long_k72          mean_acc=25.00%  (72/288)  train=25.0%
+small_recon_mix_long_k5  mean_acc=47.57%  (137/288)  train=40.0%
+small_recon_mix_long_k72 mean_acc=53.47%  (154/288)  train=52.8%
+plus_recon_k5            mean_acc=55.56%  (160/288)  train=80.0%
+plus_recon_k72           mean_acc=63.54%  (183/288)  train=60.1%

@@ -1,0 +1,208 @@
+{
+  "args": {
+    "config": "C:\\Users\\AK\\Documents\\FYP\\research\\configs\\improve.yaml",
+    "kind": "ft",
+    "variants": [
+      "plus_recon"
+    ],
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "folds": [
+      0
+    ],
+    "epochs": null,
+    "workers": 4,
+    "tag": "ft",
+    "pretrained_dir": "runs/20261205-172857-improve-loso-final",
+    "device": null,
+    "override": null,
+    "suffix": ""
+  },
+  "config": {
+    "base": {
+      "data": {
+        "tmin": 1.5,
+        "tmax": 6.0,
+        "band": [
+          4.0,
+          40.0
+        ],
+        "order": 4,
+        "ea": "session",
+        "crop": 500,
+        "test_crops": 3,
+        "tau": 0.3,
+        "decim": 2
+      },
+      "train": {
+        "epochs": 100,
+        "loso_epochs": 30,
+        "ft_epochs": 50,
+        "ft_lr": 0.0003,
+        "batch_size": 32,
+        "lr": 0.001,
+        "weight_decay": 0.01,
+        "label_smoothing": 0.1,
+        "recon_weight": 0.0,
+        "schedule": "cosine"
+      },
+      "model": {
+        "arch": "sfegat_plus",
+        "f1": 8,
+        "kernel": 31,
+        "spatial_maps": 2,
+        "n_seg": 4,
+        "feat_dropout": 0.25,
+        "body": {
+          "hidden": 32,
+          "heads": 4,
+          "n_blocks": 3,
+          "dropout": 0.5,
+          "eta": 0.5,
+          "root": true,
+          "readout": "flatten"
+        }
+      }
+    },
+    "variants": {
+      "plus": {},
+      "plus_noea": {
+        "data": {
+          "ea": "none"
+        }
+      },
+      "plus_mean": {
+        "model": {
+          "body": {
+            "readout": "mean"
+          }
+        }
+      },
+      "plus_recon": {
+        "train": {
+          "recon_weight": 0.1
+        }
+      },
+      "plus_noroot": {
+        "model": {
+          "body": {
+            "root": false
+          }
+        }
+      },
+      "eegnet": {
+        "train": {
+          "epochs": 300,
+          "loso_epochs": 60
+        },
+        "model": {
+          "arch": "eegnet",
+          "f1": 8,
+          "d": 2,
+          "f2": 16,
+          "kernel": 32,
+          "dropout": 0.5,
+          "body": null
+        }
+      },
+      "eegnet_noea": {
+        "data": {
+          "ea": "none"
+        },
+        "train": {
+          "epochs": 300,
+          "loso_epochs": 60
+        },
+        "model": {
+          "arch": "eegnet",
+          "f1": 8,
+          "d": 2,
+          "f2": 16,
+          "kernel": 32,
+          "dropout": 0.5,
+          "body": null
+        }
+      },
+      "small_recon": {
+        "train": {
+          "recon_weight": 0.1
+        },
+        "model": {
+          "body": {
+            "hidden": 16,
+            "heads": 2
+          }
+        }
+      },
+      "small_recon_mix": {
+        "train": {
+          "recon_weight": 0.1,
+          "mixup": 0.2
+        },
+        "model": {
+          "body": {
+            "hidden": 16,
+            "heads": 2
+          }
+        }
+      },
+      "dual_recon": {
+        "train": {
+          "recon_weight": 0.1
+        },
+        "model": {
+          "arch": "sfegat_dual",
+          "body": {
+            "hidden": 16,
+            "heads": 2
+          },
+          "eegnet": {
+            "f1": 8,
+            "d": 2,
+            "f2": 16,
+            "kernel": 32,
+            "dropout": 0.5
+          }
+        }
+      }
+    }
+  },
+  "env": {
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cpu",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "argv": [
+      "scripts/improve_results.py",
+      "--workers",
+      "4",
+      "--kind",
+      "ft",
+      "--variants",
+      "plus_recon",
+      "--seeds",
+      "0",
+      "1",
+      "2",
+      "--pretrained-dir",
+      "runs/20261205-172857-improve-loso-final",
+      "--tag",
+      "ft"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "config": {
+    "loso_deep_run": "20261205-172857-improve-loso-final",
+    "window": [
+      2.5,
+      4.5
+    ],
+    "ts": {
+      "band": [
+        8,
+        30
+      ],
+      "C": 1.0
+    },
+    "fbts": {
+      "C": 0.1
+    },
+    "eta": 0.05,
+    "lambda": 0.5,
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C5"
+    ],
+    "temperature": 1.0
+  },
+  "closedloop_sim": {
+    "n_goals": 200,
+    "max_trials": 30,
+    "eps": 0.2,
+    "alpha": 1.0,
+    "zipf": 1.0,
+    "lambdas": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "primary_lambda": 0.5,
+    "t_mi": 4.5,
+    "t_errp": 1.0,
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "script": "scripts/closedloop_diagnostics.py",
+  "config": "configs/closedloop.yaml (lambda=primary 0.5)",
+  "decoders": [
+    "headline_decoder",
+    "graph_decoder"
+  ],
+  "cases": [
+    "C2 frozen history",
+    "C2",
+    "C3/C5 per ErrP subject",
+    "C3/C5 perfect ErrP"
+  ],
+  "status": "POST-HOC, not pre-registered"
+}

@@ -1,0 +1,5 @@
+{
+  "script": "closedloop.adapt.prequential (methods none/self/conf/errp/oracle)",
+  "eta": 0.05,
+  "status": "POST-HOC, not pre-registered"
+}

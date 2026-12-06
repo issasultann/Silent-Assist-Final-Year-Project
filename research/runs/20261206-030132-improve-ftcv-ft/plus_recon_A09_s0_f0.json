@@ -1,0 +1,22 @@
+{
+  "variant": "plus_recon",
+  "kind": "ftcv",
+  "subject": 9,
+  "seed": 0,
+  "fold": 0,
+  "params": 256780,
+  "seconds": 210.5,
+  "device": "cpu",
+  "accuracy": 0.8611111111111112,
+  "correct": 62,
+  "precision_macro": 0.866844654528478,
+  "f1_macro": 0.8618275515334338,
+  "kappa": 0.8148148148148149,
+  "n": 72,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9496262593435164,
+    0.9116022099447514,
+    0.8635034124146896
+  ]
+}

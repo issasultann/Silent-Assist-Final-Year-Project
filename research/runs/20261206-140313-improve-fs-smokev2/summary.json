@@ -1,0 +1,98 @@
+{
+  "eegnet_long_k5": {
+    "n_jobs": 1,
+    "mean_acc": 0.4548611111111111,
+    "std_acc": 0.0,
+    "correct": 131,
+    "total": 288,
+    "mean_kappa": 0.27314814814814814,
+    "mean_train_acc": 0.5,
+    "per_subject": {
+      "A01_s0": 0.4548611111111111
+    }
+  },
+  "eegnet_long_k72": {
+    "n_jobs": 1,
+    "mean_acc": 0.4652777777777778,
+    "std_acc": 0.0,
+    "correct": 134,
+    "total": 288,
+    "mean_kappa": 0.2870370370370371,
+    "mean_train_acc": 0.4791666666666667,
+    "per_subject": {
+      "A01_s0": 0.4652777777777778
+    }
+  },
+  "atcnet_long_k5": {
+    "n_jobs": 1,
+    "mean_acc": 0.25,
+    "std_acc": 0.0,
+    "correct": 72,
+    "total": 288,
+    "mean_kappa": 0.0,
+    "mean_train_acc": 0.25,
+    "per_subject": {
+      "A01_s0": 0.25
+    }
+  },
+  "atcnet_long_k72": {
+    "n_jobs": 1,
+    "mean_acc": 0.25,
+    "std_acc": 0.0,
+    "correct": 72,
+    "total": 288,
+    "mean_kappa": 0.0,
+    "mean_train_acc": 0.25,
+    "per_subject": {
+      "A01_s0": 0.25
+    }
+  },
+  "small_recon_mix_long_k5": {
+    "n_jobs": 1,
+    "mean_acc": 0.4756944444444444,
+    "std_acc": 0.0,
+    "correct": 137,
+    "total": 288,
+    "mean_kappa": 0.30092592592592593,
+    "mean_train_acc": 0.4,
+    "per_subject": {
+      "A01_s0": 0.4756944444444444
+    }
+  },
+  "small_recon_mix_long_k72": {
+    "n_jobs": 1,
+    "mean_acc": 0.5347222222222222,
+    "std_acc": 0.0,
+    "correct": 154,
+    "total": 288,
+    "mean_kappa": 0.37962962962962965,
+    "mean_train_acc": 0.5277777777777778,
+    "per_subject": {
+      "A01_s0": 0.5347222222222222
+    }
+  },
+  "plus_recon_k5": {
+    "n_jobs": 1,
+    "mean_acc": 0.5555555555555556,
+    "std_acc": 0.0,
+    "correct": 160,
+    "total": 288,
+    "mean_kappa": 0.40740740740740744,
+    "mean_train_acc": 0.8,
+    "per_subject": {
+      "A01_s0": 0.5555555555555556
+    }
+  },
+  "plus_recon_k72": {
+    "n_jobs": 1,
+    "mean_acc": 0.6354166666666666,
+    "std_acc": 0.0,
+    "correct": 183,
+    "total": 288,
+    "mean_kappa": 0.5138888888888888,
+    "mean_train_acc": 0.6006944444444444,
+    "per_subject": {
+      "A01_s0": 0.6354166666666666
+    }
+  }
+}

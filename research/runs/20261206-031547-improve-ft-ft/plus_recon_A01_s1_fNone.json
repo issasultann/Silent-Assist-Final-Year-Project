@@ -1,0 +1,22 @@
+{
+  "variant": "plus_recon",
+  "kind": "ft",
+  "subject": 1,
+  "seed": 1,
+  "fold": null,
+  "params": 256780,
+  "seconds": 372.6,
+  "device": "cpu",
+  "accuracy": 0.84375,
+  "correct": 243,
+  "precision_macro": 0.848322015323088,
+  "f1_macro": 0.8438092104559152,
+  "kappa": 0.7916666666666666,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9639327479623577,
+    0.928534866322794,
+    0.8894751348584479
+  ]
+}
