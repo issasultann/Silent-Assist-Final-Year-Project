@@ -1,0 +1,22 @@
+# Calibration-free (LOSO) analyses. Script: scripts/loso_boost.py
+# PRE-REGISTERED 2026-12-06 ~13:50, BEFORE any of these numbers existed. This is an ADDITION after the
+# first report draft and was not part of the original pre-registration; the report labels it so.
+# Every result below is reported whatever it turns out to be. Session E is never used to choose anything.
+#
+# L1  Cross-subject Riemannian models: TS+LR+EA (8-30 Hz, C = 1) and FB-TS+LR+EA (8 bands 4-40 Hz,
+#     standardised, C = 0.1): the same hyperparameters as the SD classic run. Train on the other 8
+#     subjects' sessions T and E, each session EA-aligned on its own trials (label-free); test on the
+#     held-out subject's session E, aligned on its own trials. Window 2.5-4.5 s.
+# L2  LOSO hybrid, the SAME rule as the pre-registered SD hybrid:
+#     p = 1/2 softmax(SFE-GAT+ LOSO logits) + 1/2 p(FB-TS+LR+EA LOSO).
+# L3  ErrP-gated bias adaptation (eta = 0.05, prequential, 6 ErrP pairings) on every LOSO decoder.
+#     Temperature 1 (LOSO has no calibration data for the new user).
+# L4  Closed loop (closedloop.yaml settings, lambda = 0.5; conditions C0, C1, C2, C5) on every LOSO decoder.
+loso_deep_run: 20261205-172857-improve-loso-final
+window: [2.5, 4.5]
+ts: {band: [8, 30], C: 1.0}
+fbts: {C: 0.1}
+eta: 0.05
+lambda: 0.5
+conditions: [C0, C1, C2, C5]
+temperature: 1.0

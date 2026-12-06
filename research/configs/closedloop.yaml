@@ -1,0 +1,30 @@
+# SilentAssist-CL closed-loop evaluation (SIMULATION; research/closedloop, scripts/closedloop_eval.py).
+# PRE-REGISTERED 2026-12-06 (file saved ~12:06; the main run started 12:09), before the first full run.
+# [Time corrected 2026-12-06: first mistyped here as ~12:50. No value below was changed.] These values are not tuned on any
+# result. A change after a result exists gets a dated comment and both results are reported.
+#
+# Decoder posteriors come from earlier runs (real BCI IV-2a session-E outputs, temperature fitted on
+# session-T CV fold 0). ErrP rates come from the BNCI 013-2015 run below (real, cross-session).
+decoders:
+  - "FB-TS+LR+EA"
+  - "EEGNet+EA"
+  - "SFE-GAT+ (scratch)"
+  - "SFE-GAT+ (pretrain+FT)"
+  - "Hybrid (SFE-GAT+ FT + FB-TS)"     # the pre-registered hybrid; FT is the headline SFE-GAT+ (won T-CV)
+headline_decoder: "Hybrid (SFE-GAT+ FT + FB-TS)"
+graph_decoder: "SFE-GAT+ (pretrain+FT)"
+errp_run: errp-B-slda-20261014-160835-36b562d0
+sim:
+  n_goals: 200          # goals per simulated session
+  max_trials: 30        # MI trials per goal before it counts as failed
+  eps: 0.2              # token-prior floor: (1 - eps) p + eps / 4
+  alpha: 1.0            # Laplace pseudo-count on KG-recorded history
+  zipf: 1.0             # habit = Zipf(1) over a per-subject random goal order
+  lambdas: [0.0, 0.5, 1.0]   # share of goals the KG habit model cannot predict
+  primary_lambda: 0.5
+  t_mi: 4.5             # s per MI trial (decoding window 1.5-6 s)
+  t_errp: 1.0           # s per ErrP check (feedback + 0.8 s epoch)
+  conditions: [C0, C1, C2, C3, C4, C5]
+adapt:
+  eta: 0.05             # bias learning rate (fixed, not tuned)
+  eta_sensitivity: [0.02, 0.1]   # reported as sensitivity only
