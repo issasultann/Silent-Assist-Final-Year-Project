@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon",
+  "kind": "cv",
+  "subject": 3,
+  "seed": 0,
+  "fold": 3,
+  "params": 146364,
+  "seconds": 266.7,
+  "device": "cuda:1",
+  "accuracy": 0.8472222222222222,
+  "correct": 61,
+  "precision_macro": 0.8488469251336899,
+  "f1_macro": 0.8447478991596639,
+  "kappa": 0.7962962962962963,
+  "n": 72,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9574816026165167,
+    0.9332788225674571,
+    0.9120196238757154
+  ]
+}

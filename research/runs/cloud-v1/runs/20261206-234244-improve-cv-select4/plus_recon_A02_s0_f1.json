@@ -1,0 +1,22 @@
+{
+  "variant": "plus_recon",
+  "kind": "cv",
+  "subject": 2,
+  "seed": 0,
+  "fold": 1,
+  "params": 256780,
+  "seconds": 27.9,
+  "device": "cuda:0",
+  "accuracy": 0.5555555555555556,
+  "correct": 40,
+  "precision_macro": 0.5637546685340803,
+  "f1_macro": 0.5580191050779286,
+  "kappa": 0.40740740740740744,
+  "n": 72,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9496448303078138,
+    0.91681136543015,
+    0.8861878453038674
+  ]
+}

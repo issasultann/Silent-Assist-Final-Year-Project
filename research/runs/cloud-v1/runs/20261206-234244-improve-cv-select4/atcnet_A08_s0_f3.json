@@ -1,0 +1,17 @@
+{
+  "variant": "atcnet",
+  "kind": "cv",
+  "subject": 8,
+  "seed": 0,
+  "fold": 3,
+  "params": 113220,
+  "seconds": 193.1,
+  "device": "cuda:1",
+  "accuracy": 0.8888888888888888,
+  "correct": 64,
+  "precision_macro": 0.8987771739130435,
+  "f1_macro": 0.8888399262143881,
+  "kappa": 0.8518518518518519,
+  "n": 72,
+  "train_acc_eval": 1.0
+}
