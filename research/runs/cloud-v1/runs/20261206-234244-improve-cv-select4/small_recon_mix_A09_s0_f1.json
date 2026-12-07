@@ -1,0 +1,22 @@
+{
+  "variant": "small_recon_mix",
+  "kind": "cv",
+  "subject": 9,
+  "seed": 0,
+  "fold": 1,
+  "params": 33676,
+  "seconds": 28.1,
+  "device": "cuda:0",
+  "accuracy": 0.8888888888888888,
+  "correct": 64,
+  "precision_macro": 0.9023515203182721,
+  "f1_macro": 0.8886590205187765,
+  "kappa": 0.8518518518518519,
+  "n": 72,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.8972546440900872,
+    0.8247575209600526,
+    0.7831662008877198
+  ]
+}

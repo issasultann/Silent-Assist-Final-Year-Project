@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon",
+  "kind": "loso",
+  "subject": 9,
+  "seed": 0,
+  "fold": null,
+  "params": 146364,
+  "seconds": 1037.2,
+  "device": "cuda:1",
+  "accuracy": 0.6597222222222222,
+  "correct": 190,
+  "precision_macro": 0.6703540914519155,
+  "f1_macro": 0.6623881657137634,
+  "kappa": 0.5462962962962963,
+  "n": 288,
+  "train_acc_eval": 0.9861111111111112,
+  "keep_fractions": [
+    0.9423178834943541,
+    0.9009009009009009,
+    0.8708980473686356
+  ]
+}

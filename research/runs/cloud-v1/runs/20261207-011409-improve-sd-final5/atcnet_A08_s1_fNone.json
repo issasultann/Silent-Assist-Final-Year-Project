@@ -1,0 +1,17 @@
+{
+  "variant": "atcnet",
+  "kind": "sd",
+  "subject": 8,
+  "seed": 1,
+  "fold": null,
+  "params": 113220,
+  "seconds": 246.9,
+  "device": "cuda:0",
+  "accuracy": 0.8472222222222222,
+  "correct": 244,
+  "precision_macro": 0.8482187559582841,
+  "f1_macro": 0.8452178169667953,
+  "kappa": 0.7962962962962963,
+  "n": 288,
+  "train_acc_eval": 1.0
+}
