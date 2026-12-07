@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon_permgraph",
+  "kind": "sd",
+  "subject": 6,
+  "seed": 1,
+  "fold": null,
+  "params": 146364,
+  "seconds": 358.2,
+  "device": "cuda:0",
+  "accuracy": 0.4895833333333333,
+  "correct": 141,
+  "precision_macro": 0.49467940685045947,
+  "f1_macro": 0.4882398816388853,
+  "kappa": 0.3194444444444444,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.912900844746986,
+    0.8641433609448044,
+    0.8538915771344214
+  ]
+}

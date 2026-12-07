@@ -1,0 +1,18 @@
+{
+  "variant": "atc_dual_recon_nograph",
+  "kind": "sd",
+  "subject": 5,
+  "seed": 1,
+  "fold": null,
+  "params": 146364,
+  "seconds": 338.2,
+  "device": "cuda:1",
+  "accuracy": 0.6493055555555556,
+  "correct": 187,
+  "precision_macro": 0.6781062051526412,
+  "f1_macro": 0.6275468381002361,
+  "kappa": 0.5324074074074074,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": null
+}

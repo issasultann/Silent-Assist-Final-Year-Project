@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon_norecon",
+  "kind": "sd",
+  "subject": 7,
+  "seed": 0,
+  "fold": null,
+  "params": 146364,
+  "seconds": 338.5,
+  "device": "cuda:0",
+  "accuracy": 0.8680555555555556,
+  "correct": 250,
+  "precision_macro": 0.8780962807660291,
+  "f1_macro": 0.8677400736628527,
+  "kappa": 0.8240740740740741,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9977252773565328,
+    0.9974060180381515,
+    0.9970468513049725
+  ]
+}

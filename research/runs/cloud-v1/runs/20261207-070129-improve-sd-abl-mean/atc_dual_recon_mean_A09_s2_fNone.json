@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon_mean",
+  "kind": "sd",
+  "subject": 9,
+  "seed": 2,
+  "fold": null,
+  "params": 143676,
+  "seconds": 222.2,
+  "device": "cuda:0",
+  "accuracy": 0.8576388888888888,
+  "correct": 247,
+  "precision_macro": 0.8669596623860811,
+  "f1_macro": 0.8599588403353858,
+  "kappa": 0.8101851851851851,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.9704863234274999,
+    0.9546288369817781,
+    0.941869471281236
+  ]
+}

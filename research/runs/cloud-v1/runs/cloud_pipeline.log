@@ -1,0 +1,815 @@
+[2026-12-06 23:40:16] environment
+3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]
+torch 2.11.0+cu130 cuda True 2 ['Tesla T4', 'Tesla T4']
+[2026-12-06 23:40:24] stage 0: download BCI IV-2a (BNCI 001-2014, public) + verify SHA-256
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 40.8M    0  281k    0     0   275k      0  0:02:31  0:00:01  0:02:30  275k 67 40.8M   67 27.5M    0     0  13.3M      0  0:00:03  0:00:02  0:00:01 13.3M100 40.8M  100 40.8M    0     0  17.7M      0  0:00:02  0:00:02 --:--:-- 17.7M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 41.7M    0  132k    0     0   164k      0  0:04:19 --:--:--  0:04:19  164k 30 41.7M   30 12.8M    0     0  7638k      0  0:00:05  0:00:01  0:00:04 7635k100 41.7M  100 41.7M    0     0  18.0M      0  0:00:02  0:00:02 --:--:-- 18.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  5 41.0M    5 2124k    0     0  1438k      0  0:00:29  0:00:01  0:00:28 1437k 99 41.0M   99 40.8M    0     0  16.9M      0  0:00:02  0:00:02 --:--:-- 16.9M100 41.0M  100 41.0M    0     0  17.0M      0  0:00:02  0:00:02 --:--:-- 17.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 42.1M    0  304k    0     0   294k      0  0:02:26  0:00:01  0:02:25  294k 48 42.1M   48 20.3M    0     0  10.3M      0  0:00:04  0:00:01  0:00:03 10.3M100 42.1M  100 42.1M    0     0  18.1M      0  0:00:02  0:00:02 --:--:-- 18.1M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 42.0M    0  140k    0     0   201k      0  0:03:33 --:--:--  0:03:33  201k 10 42.0M   10 4460k    0     0  2575k      0  0:00:16  0:00:01  0:00:15 2575k100 42.0M  100 42.0M    0     0  17.0M      0  0:00:02  0:00:02 --:--:-- 17.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2 40.3M    2 1117k    0     0   971k      0  0:00:42  0:00:01  0:00:41  971k 99 40.3M   99 40.0M    0     0  18.2M      0  0:00:02  0:00:02 --:--:-- 18.2M100 40.3M  100 40.3M    0     0  18.3M      0  0:00:02  0:00:02 --:--:-- 18.3M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  3 35.4M    3 1281k    0     0  1235k      0  0:00:29  0:00:01  0:00:28 1236k 84 35.4M   84 29.8M    0     0  15.2M      0  0:00:02  0:00:01  0:00:01 15.2M100 35.4M  100 35.4M    0     0  17.0M      0  0:00:02  0:00:02 --:--:-- 17.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 39.7M    0  304k    0     0   331k      0  0:02:03 --:--:--  0:02:03  331k 58 39.7M   58 23.3M    0     0  12.6M      0  0:00:03  0:00:01  0:00:02 12.6M100 39.7M  100 39.7M    0     0  18.0M      0  0:00:02  0:00:02 --:--:-- 18.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 40.4M    0  117k    0     0   169k      0  0:04:04 --:--:--  0:04:04  169k 21 40.4M   21 8906k    0     0  5195k      0  0:00:07  0:00:01  0:00:06 5193k100 40.4M  100 40.4M    0     0  17.5M      0  0:00:02  0:00:02 --:--:-- 17.5M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  3 42.3M    3 1414k    0     0  1032k      0  0:00:41  0:00:01  0:00:40 1032k 97 42.3M   97 41.2M    0     0  17.0M      0  0:00:02  0:00:02 --:--:-- 17.0M100 42.3M  100 42.3M    0     0  17.4M      0  0:00:02  0:00:02 --:--:-- 17.4M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 42.5M    0  117k    0     0   118k      0  0:06:07 --:--:--  0:06:07  118k 29 42.5M   29 12.3M    0     0  6672k      0  0:00:06  0:00:01  0:00:05 6671k100 42.5M  100 42.5M    0     0  17.6M      0  0:00:02  0:00:02 --:--:-- 17.7M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 41.3M    0 15979    0     0  28214      0  0:25:38 --:--:--  0:25:38 28181 12 41.3M   12 5359k    0     0  3628k      0  0:00:11  0:00:01  0:00:10 3628k100 41.3M  100 41.3M    0     0  18.9M      0  0:00:02  0:00:02 --:--:-- 18.9M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  3 40.8M    3 1460k    0     0  1063k      0  0:00:39  0:00:01  0:00:38 1063k 84 40.8M   84 34.5M    0     0  14.9M      0  0:00:02  0:00:02 --:--:-- 14.9M100 40.8M  100 40.8M    0     0  16.7M      0  0:00:02  0:00:02 --:--:-- 16.7M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 40.2M    0  140k    0     0   157k      0  0:04:21 --:--:--  0:04:21  157k 16 40.2M   16 6835k    0     0  3571k      0  0:00:11  0:00:01  0:00:10 3571k100 40.2M  100 40.2M    0     0  16.0M      0  0:00:02  0:00:02 --:--:-- 16.0M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  4 42.9M    4 2070k    0     0  1517k      0  0:00:28  0:00:01  0:00:27 1516k100 42.9M  100 42.9M    0     0  18.5M      0  0:00:02  0:00:02 --:--:-- 18.5M100 42.9M  100 42.9M    0     0  18.5M      0  0:00:02  0:00:02 --:--:-- 18.5M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 44.1M    0  312k    0     0   303k      0  0:02:28  0:00:01  0:02:27  303k 59 44.1M   59 26.3M    0     0  12.7M      0  0:00:03  0:00:02  0:00:01 12.7M100 44.1M  100 44.1M    0     0  18.9M      0  0:00:02  0:00:02 --:--:-- 18.9M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 42.7M    0  117k    0     0   169k      0  0:04:18 --:--:--  0:04:18  169k 52 42.7M   52 22.4M    0     0  12.9M      0  0:00:03  0:00:01  0:00:02 12.9M100 42.7M  100 42.7M    0     0  20.4M      0  0:00:02  0:00:02 --:--:-- 20.4M
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0 42.7M    0 47979    0     0  82548      0  0:09:02 --:--:--  0:09:02 82438 38 42.7M   38 16.3M    0     0  10.1M      0  0:00:04  0:00:01  0:00:03 10.1M100 42.7M  100 42.7M    0     0  20.3M      0  0:00:02  0:00:02 --:--:-- 20.3M
+A01E.mat: OK
+A01T.mat: OK
+A02E.mat: OK
+A02T.mat: OK
+A03E.mat: OK
+A03T.mat: OK
+A04E.mat: OK
+A04T.mat: OK
+A05E.mat: OK
+A05T.mat: OK
+A06E.mat: OK
+A06T.mat: OK
+A07E.mat: OK
+A07T.mat: OK
+A08E.mat: OK
+A08T.mat: OK
+A09E.mat: OK
+A09T.mat: OK
+wrote /kaggle/working/research/cache/A01T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A01E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A02T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A02E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A03T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A03E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A04T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A04E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A05T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A05E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A06T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A06E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A07T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A07E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A08T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A08E_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A09T_paper.npz (288, 22, 8) (288, 22, 22)
+wrote /kaggle/working/research/cache/A09E_paper.npz (288, 22, 8) (288, 22, 22)
+[2026-12-06 23:42:41] == data done
+[2026-12-06 23:42:41] stage 1: T-CV selection (4 folds)
+plus_recon_A01_s0_f2: acc=0.8472 (61/72) train=1.000 41.7s
+plus_recon_A01_s0_f3: acc=0.7778 (56/72) train=1.000 41.7s
+plus_recon_A01_s0_f0: acc=0.7083 (51/72) train=1.000 41.8s
+plus_recon_A01_s0_f1: acc=0.7361 (53/72) train=1.000 42.0s
+plus_recon_A02_s0_f2: acc=0.5972 (43/72) train=1.000 27.8s
+plus_recon_A02_s0_f1: acc=0.5556 (40/72) train=1.000 27.9s
+plus_recon_A02_s0_f0: acc=0.6528 (47/72) train=1.000 28.0s
+plus_recon_A02_s0_f3: acc=0.6111 (44/72) train=1.000 28.0s
+plus_recon_A03_s0_f0: acc=0.8750 (63/72) train=1.000 27.9s
+plus_recon_A03_s0_f1: acc=0.8333 (60/72) train=1.000 27.8s
+plus_recon_A03_s0_f2: acc=0.8472 (61/72) train=1.000 28.1s
+plus_recon_A03_s0_f3: acc=0.8611 (62/72) train=1.000 28.1s
+plus_recon_A04_s0_f1: acc=0.4306 (31/72) train=1.000 28.1s
+plus_recon_A04_s0_f2: acc=0.4028 (29/72) train=1.000 28.1s
+plus_recon_A04_s0_f0: acc=0.3611 (26/72) train=1.000 28.7s
+plus_recon_A04_s0_f3: acc=0.5278 (38/72) train=1.000 28.8s
+plus_recon_A05_s0_f0: acc=0.5417 (39/72) train=1.000 27.7s
+plus_recon_A05_s0_f1: acc=0.4583 (33/72) train=1.000 27.8s
+plus_recon_A05_s0_f2: acc=0.4861 (35/72) train=1.000 27.7s
+plus_recon_A05_s0_f3: acc=0.5972 (43/72) train=1.000 27.8s
+plus_recon_A06_s0_f0: acc=0.4306 (31/72) train=1.000 27.9s
+plus_recon_A06_s0_f1: acc=0.5000 (36/72) train=1.000 27.8s
+plus_recon_A06_s0_f2: acc=0.5417 (39/72) train=1.000 27.8s
+plus_recon_A06_s0_f3: acc=0.5278 (38/72) train=1.000 27.9s
+plus_recon_A07_s0_f0: acc=0.8611 (62/72) train=1.000 27.8s
+plus_recon_A07_s0_f1: acc=0.6806 (49/72) train=1.000 27.7s
+plus_recon_A07_s0_f2: acc=0.8750 (63/72) train=1.000 28.2s
+plus_recon_A07_s0_f3: acc=0.9028 (65/72) train=1.000 28.2s
+plus_recon_A08_s0_f1: acc=0.7778 (56/72) train=1.000 27.8s
+plus_recon_A08_s0_f0: acc=0.8333 (60/72) train=1.000 27.9s
+plus_recon_A08_s0_f2: acc=0.8472 (61/72) train=1.000 28.2s
+plus_recon_A08_s0_f3: acc=0.7778 (56/72) train=1.000 28.2s
+plus_recon_A09_s0_f1: acc=0.8611 (62/72) train=1.000 27.6s
+plus_recon_A09_s0_f0: acc=0.7361 (53/72) train=1.000 27.9s
+plus_recon_A09_s0_f2: acc=0.7917 (57/72) train=1.000 27.7s
+plus_recon_A09_s0_f3: acc=0.8333 (60/72) train=1.000 27.9s
+small_recon_A01_s0_f0: acc=0.7222 (52/72) train=1.000 27.9s
+small_recon_A01_s0_f1: acc=0.7222 (52/72) train=1.000 27.9s
+small_recon_A01_s0_f2: acc=0.7500 (54/72) train=1.000 28.1s
+small_recon_A01_s0_f3: acc=0.7222 (52/72) train=1.000 28.0s
+small_recon_A02_s0_f0: acc=0.5833 (42/72) train=1.000 27.1s
+small_recon_A02_s0_f1: acc=0.5694 (41/72) train=1.000 27.2s
+small_recon_A02_s0_f2: acc=0.5694 (41/72) train=1.000 27.6s
+small_recon_A02_s0_f3: acc=0.6389 (46/72) train=1.000 27.6s
+small_recon_A03_s0_f0: acc=0.8333 (60/72) train=1.000 27.1s
+small_recon_A03_s0_f1: acc=0.8472 (61/72) train=1.000 27.2s
+small_recon_A03_s0_f2: acc=0.8056 (58/72) train=1.000 27.9s
+small_recon_A03_s0_f3: acc=0.7778 (56/72) train=1.000 27.9s
+small_recon_A04_s0_f0: acc=0.4306 (31/72) train=1.000 27.2s
+small_recon_A04_s0_f1: acc=0.4306 (31/72) train=1.000 27.2s
+small_recon_A04_s0_f2: acc=0.4167 (30/72) train=1.000 27.1s
+small_recon_A04_s0_f3: acc=0.4306 (31/72) train=1.000 27.4s
+small_recon_A05_s0_f0: acc=0.5139 (37/72) train=1.000 26.9s
+small_recon_A05_s0_f1: acc=0.4861 (35/72) train=1.000 27.1s
+small_recon_A05_s0_f2: acc=0.4028 (29/72) train=1.000 26.9s
+small_recon_A05_s0_f3: acc=0.5694 (41/72) train=1.000 27.1s
+small_recon_A06_s0_f0: acc=0.3750 (27/72) train=1.000 27.2s
+small_recon_A06_s0_f1: acc=0.5556 (40/72) train=1.000 27.2s
+small_recon_A06_s0_f2: acc=0.4028 (29/72) train=1.000 27.3s
+small_recon_A06_s0_f3: acc=0.3194 (23/72) train=1.000 27.4s
+small_recon_A07_s0_f0: acc=0.8472 (61/72) train=1.000 27.0s
+small_recon_A07_s0_f1: acc=0.7083 (51/72) train=1.000 27.0s
+small_recon_A07_s0_f2: acc=0.8056 (58/72) train=1.000 27.4s
+small_recon_A07_s0_f3: acc=0.7917 (57/72) train=1.000 27.4s
+small_recon_A08_s0_f0: acc=0.7917 (57/72) train=1.000 27.5s
+small_recon_A08_s0_f1: acc=0.7778 (56/72) train=1.000 27.5s
+small_recon_A08_s0_f2: acc=0.7917 (57/72) train=1.000 27.5s
+small_recon_A08_s0_f3: acc=0.7500 (54/72) train=1.000 27.4s
+small_recon_A09_s0_f0: acc=0.8333 (60/72) train=1.000 27.0s
+small_recon_A09_s0_f1: acc=0.8472 (61/72) train=1.000 27.0s
+small_recon_A09_s0_f2: acc=0.7361 (53/72) train=1.000 26.9s
+small_recon_A09_s0_f3: acc=0.7917 (57/72) train=1.000 26.9s
+small_recon_mix_A01_s0_f0: acc=0.7639 (55/72) train=1.000 27.8s
+small_recon_mix_A01_s0_f1: acc=0.7917 (57/72) train=1.000 27.6s
+small_recon_mix_A01_s0_f2: acc=0.8056 (58/72) train=1.000 28.0s
+small_recon_mix_A01_s0_f3: acc=0.8194 (59/72) train=1.000 27.9s
+small_recon_mix_A02_s0_f0: acc=0.6806 (49/72) train=1.000 28.2s
+small_recon_mix_A02_s0_f1: acc=0.6111 (44/72) train=1.000 28.1s
+small_recon_mix_A02_s0_f2: acc=0.5972 (43/72) train=1.000 28.2s
+small_recon_mix_A02_s0_f3: acc=0.6250 (45/72) train=1.000 28.2s
+small_recon_mix_A03_s0_f1: acc=0.8750 (63/72) train=1.000 28.5s
+small_recon_mix_A03_s0_f0: acc=0.8472 (61/72) train=1.000 28.6s
+small_recon_mix_A03_s0_f2: acc=0.8750 (63/72) train=1.000 28.2s
+small_recon_mix_A03_s0_f3: acc=0.8889 (64/72) train=1.000 28.3s
+small_recon_mix_A04_s0_f0: acc=0.5000 (36/72) train=1.000 28.3s
+small_recon_mix_A04_s0_f1: acc=0.5000 (36/72) train=1.000 28.4s
+small_recon_mix_A04_s0_f2: acc=0.4583 (33/72) train=1.000 28.3s
+small_recon_mix_A04_s0_f3: acc=0.4583 (33/72) train=1.000 28.2s
+small_recon_mix_A05_s0_f0: acc=0.4444 (32/72) train=0.991 28.2s
+small_recon_mix_A05_s0_f1: acc=0.5556 (40/72) train=0.991 28.4s
+small_recon_mix_A05_s0_f2: acc=0.4861 (35/72) train=0.991 28.0s
+small_recon_mix_A05_s0_f3: acc=0.5556 (40/72) train=0.981 28.3s
+small_recon_mix_A06_s0_f0: acc=0.4583 (33/72) train=1.000 28.0s
+small_recon_mix_A06_s0_f1: acc=0.5694 (41/72) train=0.991 28.1s
+small_recon_mix_A06_s0_f2: acc=0.4583 (33/72) train=1.000 28.1s
+small_recon_mix_A06_s0_f3: acc=0.4444 (32/72) train=1.000 27.9s
+small_recon_mix_A07_s0_f0: acc=0.8056 (58/72) train=1.000 28.2s
+small_recon_mix_A07_s0_f1: acc=0.8611 (62/72) train=1.000 28.3s
+small_recon_mix_A07_s0_f2: acc=0.9028 (65/72) train=1.000 28.0s
+small_recon_mix_A07_s0_f3: acc=0.8750 (63/72) train=0.995 28.0s
+small_recon_mix_A08_s0_f0: acc=0.8611 (62/72) train=1.000 27.8s
+small_recon_mix_A08_s0_f1: acc=0.8194 (59/72) train=1.000 28.0s
+small_recon_mix_A08_s0_f2: acc=0.8611 (62/72) train=1.000 27.8s
+small_recon_mix_A08_s0_f3: acc=0.8333 (60/72) train=1.000 27.9s
+small_recon_mix_A09_s0_f0: acc=0.8056 (58/72) train=1.000 28.0s
+small_recon_mix_A09_s0_f1: acc=0.8889 (64/72) train=1.000 28.1s
+small_recon_mix_A09_s0_f2: acc=0.7778 (56/72) train=1.000 28.3s
+small_recon_mix_A09_s0_f3: acc=0.8472 (61/72) train=1.000 28.3s
+dual_recon_A01_s0_f0: acc=0.6528 (47/72) train=1.000 29.8s
+dual_recon_A01_s0_f1: acc=0.8056 (58/72) train=1.000 29.7s
+dual_recon_A01_s0_f2: acc=0.7917 (57/72) train=1.000 29.3s
+dual_recon_A01_s0_f3: acc=0.7639 (55/72) train=1.000 29.4s
+dual_recon_A02_s0_f0: acc=0.6528 (47/72) train=1.000 29.3s
+dual_recon_A02_s0_f1: acc=0.5556 (40/72) train=1.000 29.4s
+dual_recon_A02_s0_f2: acc=0.5972 (43/72) train=1.000 29.1s
+dual_recon_A02_s0_f3: acc=0.6111 (44/72) train=1.000 29.2s
+dual_recon_A03_s0_f0: acc=0.8611 (62/72) train=1.000 29.3s
+dual_recon_A03_s0_f1: acc=0.8194 (59/72) train=1.000 29.5s
+dual_recon_A03_s0_f2: acc=0.8194 (59/72) train=1.000 29.5s
+dual_recon_A03_s0_f3: acc=0.7778 (56/72) train=1.000 29.6s
+dual_recon_A04_s0_f0: acc=0.4861 (35/72) train=1.000 29.5s
+dual_recon_A04_s0_f1: acc=0.5000 (36/72) train=1.000 29.6s
+dual_recon_A04_s0_f2: acc=0.5417 (39/72) train=1.000 29.5s
+dual_recon_A04_s0_f3: acc=0.5139 (37/72) train=1.000 29.7s
+dual_recon_A05_s0_f0: acc=0.4861 (35/72) train=1.000 29.5s
+dual_recon_A05_s0_f1: acc=0.4583 (33/72) train=1.000 29.5s
+dual_recon_A05_s0_f2: acc=0.5556 (40/72) train=1.000 29.6s
+dual_recon_A05_s0_f3: acc=0.5972 (43/72) train=1.000 29.8s
+dual_recon_A06_s0_f0: acc=0.4306 (31/72) train=1.000 29.3s
+dual_recon_A06_s0_f1: acc=0.4722 (34/72) train=1.000 29.5s
+dual_recon_A06_s0_f2: acc=0.4167 (30/72) train=1.000 29.3s
+dual_recon_A06_s0_f3: acc=0.4722 (34/72) train=1.000 29.2s
+dual_recon_A07_s0_f0: acc=0.8750 (63/72) train=1.000 29.4s
+dual_recon_A07_s0_f1: acc=0.7778 (56/72) train=1.000 29.9s
+dual_recon_A07_s0_f2: acc=0.8750 (63/72) train=1.000 30.0s
+dual_recon_A07_s0_f3: acc=0.8889 (64/72) train=1.000 29.8s
+dual_recon_A08_s0_f0: acc=0.8333 (60/72) train=1.000 29.4s
+dual_recon_A08_s0_f1: acc=0.7639 (55/72) train=1.000 29.6s
+dual_recon_A08_s0_f2: acc=0.8194 (59/72) train=1.000 29.6s
+dual_recon_A08_s0_f3: acc=0.7500 (54/72) train=1.000 29.7s
+dual_recon_A09_s0_f0: acc=0.7778 (56/72) train=1.000 29.3s
+dual_recon_A09_s0_f1: acc=0.8750 (63/72) train=1.000 29.3s
+dual_recon_A09_s0_f2: acc=0.8056 (58/72) train=1.000 29.6s
+dual_recon_A09_s0_f3: acc=0.8472 (61/72) train=1.000 29.5s
+atc_dual_recon_A01_s0_f0: acc=0.8611 (62/72) train=1.000 269.6s
+atc_dual_recon_A01_s0_f1: acc=0.7917 (57/72) train=1.000 269.4s
+atc_dual_recon_A01_s0_f2: acc=0.8611 (62/72) train=1.000 270.9s
+atc_dual_recon_A01_s0_f3: acc=0.8611 (62/72) train=1.000 270.9s
+atc_dual_recon_A02_s0_f0: acc=0.6528 (47/72) train=1.000 270.9s
+atc_dual_recon_A02_s0_f1: acc=0.6806 (49/72) train=1.000 271.0s
+atc_dual_recon_A02_s0_f2: acc=0.6944 (50/72) train=1.000 271.6s
+atc_dual_recon_A02_s0_f3: acc=0.6806 (49/72) train=1.000 271.7s
+atc_dual_recon_A03_s0_f0: acc=0.8611 (62/72) train=1.000 264.8s
+atc_dual_recon_A03_s0_f1: acc=0.9306 (67/72) train=1.000 265.0s
+atc_dual_recon_A03_s0_f2: acc=0.9306 (67/72) train=1.000 266.6s
+atc_dual_recon_A03_s0_f3: acc=0.8472 (61/72) train=1.000 266.7s
+atc_dual_recon_A04_s0_f0: acc=0.6111 (44/72) train=1.000 272.1s
+atc_dual_recon_A04_s0_f1: acc=0.5694 (41/72) train=1.000 272.3s
+atc_dual_recon_A04_s0_f2: acc=0.6806 (49/72) train=1.000 273.3s
+atc_dual_recon_A04_s0_f3: acc=0.5139 (37/72) train=1.000 273.3s
+atc_dual_recon_A05_s0_f0: acc=0.7639 (55/72) train=1.000 272.8s
+atc_dual_recon_A05_s0_f1: acc=0.7083 (51/72) train=1.000 272.8s
+atc_dual_recon_A05_s0_f2: acc=0.5556 (40/72) train=1.000 273.7s
+atc_dual_recon_A05_s0_f3: acc=0.8056 (58/72) train=1.000 273.8s
+atc_dual_recon_A06_s0_f0: acc=0.4861 (35/72) train=1.000 272.5s
+atc_dual_recon_A06_s0_f1: acc=0.6250 (45/72) train=1.000 272.4s
+atc_dual_recon_A06_s0_f2: acc=0.5833 (42/72) train=1.000 273.3s
+atc_dual_recon_A06_s0_f3: acc=0.4444 (32/72) train=1.000 273.3s
+atc_dual_recon_A07_s0_f0: acc=0.8889 (64/72) train=1.000 271.8s
+atc_dual_recon_A07_s0_f1: acc=0.8333 (60/72) train=1.000 272.2s
+atc_dual_recon_A07_s0_f2: acc=0.8750 (63/72) train=1.000 272.1s
+atc_dual_recon_A07_s0_f3: acc=0.8889 (64/72) train=1.000 272.2s
+atc_dual_recon_A08_s0_f0: acc=0.9167 (66/72) train=1.000 265.0s
+atc_dual_recon_A08_s0_f1: acc=0.9028 (65/72) train=1.000 264.9s
+atc_dual_recon_A08_s0_f2: acc=0.8194 (59/72) train=1.000 266.8s
+atc_dual_recon_A08_s0_f3: acc=0.8889 (64/72) train=1.000 266.6s
+atc_dual_recon_A09_s0_f0: acc=0.8750 (63/72) train=1.000 269.4s
+atc_dual_recon_A09_s0_f1: acc=0.8750 (63/72) train=1.000 269.3s
+atc_dual_recon_A09_s0_f2: acc=0.8750 (63/72) train=1.000 270.0s
+atc_dual_recon_A09_s0_f3: acc=0.9306 (67/72) train=1.000 270.1s
+eegnet_A01_s0_f0: acc=0.7639 (55/72) train=0.991 16.9s
+eegnet_A01_s0_f1: acc=0.8194 (59/72) train=0.977 16.9s
+eegnet_A01_s0_f2: acc=0.8750 (63/72) train=0.995 17.1s
+eegnet_A01_s0_f3: acc=0.8611 (62/72) train=1.000 17.0s
+eegnet_A02_s0_f0: acc=0.6250 (45/72) train=0.981 16.8s
+eegnet_A02_s0_f1: acc=0.6806 (49/72) train=0.981 16.8s
+eegnet_A02_s0_f2: acc=0.6111 (44/72) train=0.986 16.9s
+eegnet_A02_s0_f3: acc=0.6250 (45/72) train=0.977 16.9s
+eegnet_A03_s0_f0: acc=0.9028 (65/72) train=1.000 17.0s
+eegnet_A03_s0_f1: acc=0.9306 (67/72) train=0.995 16.9s
+eegnet_A03_s0_f2: acc=0.8889 (64/72) train=1.000 16.8s
+eegnet_A03_s0_f3: acc=0.8611 (62/72) train=0.986 16.9s
+eegnet_A04_s0_f0: acc=0.5278 (38/72) train=0.889 16.9s
+eegnet_A04_s0_f1: acc=0.6111 (44/72) train=0.884 16.8s
+eegnet_A04_s0_f2: acc=0.4306 (31/72) train=0.944 16.9s
+eegnet_A04_s0_f3: acc=0.5417 (39/72) train=0.963 16.9s
+eegnet_A05_s0_f0: acc=0.6528 (47/72) train=0.977 16.7s
+eegnet_A05_s0_f1: acc=0.5278 (38/72) train=0.958 16.6s
+eegnet_A05_s0_f2: acc=0.5833 (42/72) train=0.912 16.9s
+eegnet_A05_s0_f3: acc=0.6806 (49/72) train=0.931 16.9s
+eegnet_A06_s0_f0: acc=0.3611 (26/72) train=0.884 16.9s
+eegnet_A06_s0_f1: acc=0.5694 (41/72) train=0.921 16.9s
+eegnet_A06_s0_f2: acc=0.5000 (36/72) train=0.884 17.2s
+eegnet_A06_s0_f3: acc=0.4306 (31/72) train=0.866 17.3s
+eegnet_A07_s0_f0: acc=0.8056 (58/72) train=1.000 17.1s
+eegnet_A07_s0_f1: acc=0.7778 (56/72) train=0.986 17.1s
+eegnet_A07_s0_f2: acc=0.7639 (55/72) train=1.000 16.7s
+eegnet_A07_s0_f3: acc=0.8750 (63/72) train=0.995 16.8s
+eegnet_A08_s0_f0: acc=0.8472 (61/72) train=1.000 17.0s
+eegnet_A08_s0_f1: acc=0.8472 (61/72) train=1.000 16.9s
+eegnet_A08_s0_f2: acc=0.8056 (58/72) train=1.000 17.3s
+eegnet_A08_s0_f3: acc=0.8333 (60/72) train=0.995 17.2s
+eegnet_A09_s0_f0: acc=0.8889 (64/72) train=0.991 17.0s
+eegnet_A09_s0_f1: acc=0.9306 (67/72) train=0.995 17.1s
+eegnet_A09_s0_f2: acc=0.8333 (60/72) train=0.995 16.6s
+eegnet_A09_s0_f3: acc=0.9444 (68/72) train=0.991 16.9s
+atcnet_A01_s0_f0: acc=0.9306 (67/72) train=1.000 199.8s
+atcnet_A01_s0_f1: acc=0.8333 (60/72) train=1.000 199.9s
+atcnet_A01_s0_f2: acc=0.8611 (62/72) train=1.000 199.8s
+atcnet_A01_s0_f3: acc=0.8333 (60/72) train=1.000 200.0s
+atcnet_A02_s0_f0: acc=0.6944 (50/72) train=1.000 193.2s
+atcnet_A02_s0_f1: acc=0.7083 (51/72) train=1.000 193.3s
+atcnet_A02_s0_f2: acc=0.6250 (45/72) train=1.000 193.6s
+atcnet_A02_s0_f3: acc=0.6528 (47/72) train=1.000 193.5s
+atcnet_A03_s0_f0: acc=0.8611 (62/72) train=1.000 193.9s
+atcnet_A03_s0_f1: acc=0.9444 (68/72) train=1.000 194.0s
+atcnet_A03_s0_f2: acc=0.9306 (67/72) train=1.000 194.7s
+atcnet_A03_s0_f3: acc=0.9167 (66/72) train=1.000 194.8s
+atcnet_A04_s0_f0: acc=0.5972 (43/72) train=1.000 192.2s
+atcnet_A04_s0_f1: acc=0.5694 (41/72) train=1.000 192.0s
+atcnet_A04_s0_f2: acc=0.5278 (38/72) train=1.000 192.5s
+atcnet_A04_s0_f3: acc=0.5000 (36/72) train=1.000 192.5s
+atcnet_A05_s0_f0: acc=0.6667 (48/72) train=1.000 190.3s
+atcnet_A05_s0_f1: acc=0.6944 (50/72) train=1.000 190.2s
+atcnet_A05_s0_f2: acc=0.7500 (54/72) train=1.000 190.6s
+atcnet_A05_s0_f3: acc=0.7778 (56/72) train=1.000 190.7s
+atcnet_A06_s0_f0: acc=0.4306 (31/72) train=1.000 192.9s
+atcnet_A06_s0_f1: acc=0.5556 (40/72) train=1.000 192.8s
+atcnet_A06_s0_f2: acc=0.4722 (34/72) train=1.000 194.6s
+atcnet_A06_s0_f3: acc=0.5139 (37/72) train=1.000 194.5s
+atcnet_A07_s0_f0: acc=0.9306 (67/72) train=1.000 194.0s
+atcnet_A07_s0_f1: acc=0.9167 (66/72) train=1.000 194.3s
+atcnet_A07_s0_f2: acc=0.8194 (59/72) train=1.000 194.8s
+atcnet_A07_s0_f3: acc=0.9167 (66/72) train=1.000 194.7s
+atcnet_A08_s0_f0: acc=0.8611 (62/72) train=1.000 192.3s
+atcnet_A08_s0_f1: acc=0.8889 (64/72) train=1.000 192.6s
+atcnet_A08_s0_f2: acc=0.8750 (63/72) train=1.000 192.8s
+atcnet_A08_s0_f3: acc=0.8889 (64/72) train=1.000 193.1s
+atcnet_A09_s0_f0: acc=0.8472 (61/72) train=1.000 191.6s
+atcnet_A09_s0_f1: acc=0.9167 (66/72) train=1.000 191.3s
+atcnet_A09_s0_f2: acc=0.8472 (61/72) train=1.000 191.3s
+atcnet_A09_s0_f3: acc=0.9167 (66/72) train=1.000 190.5s
+
+run_dir /kaggle/working/research/runs/20261206-234244-improve-cv-select4
+plus_recon               mean_acc=68.02%  (1763/2592)  train=100.0%
+small_recon              mean_acc=64.85%  (1681/2592)  train=100.0%
+small_recon_mix          mean_acc=70.02%  (1815/2592)  train=99.8%
+dual_recon               mean_acc=68.13%  (1766/2592)  train=100.0%
+atc_dual_recon           mean_acc=76.58%  (1985/2592)  train=100.0%
+eegnet                   mean_acc=72.26%  (1873/2592)  train=96.8%
+atcnet                   mean_acc=76.31%  (1978/2592)  train=100.0%
+  plus_recon         68.02  (1763/2592)
+  small_recon        64.85  (1681/2592)
+  small_recon_mix    70.02  (1815/2592)
+  dual_recon         68.13  (1766/2592)
+  atc_dual_recon     76.58  (1985/2592)
+  eegnet             72.26  (1873/2592)
+  atcnet             76.31  (1978/2592)
+  SELECTED: atc_dual_recon
+[2026-12-07 01:14:06] == s1 done
+[2026-12-07 01:14:06] BEST = atc_dual_recon
+[2026-12-07 01:14:06] stage 2: SD T->E, 5 seeds
+atc_dual_recon_A01_s0_fNone: acc=0.8819 (254/288) train=1.000 356.4s
+atc_dual_recon_A01_s3_fNone: acc=0.8646 (249/288) train=1.000 356.3s
+atc_dual_recon_A01_s1_fNone: acc=0.8611 (248/288) train=1.000 357.1s
+atc_dual_recon_A01_s2_fNone: acc=0.8715 (251/288) train=1.000 357.0s
+atc_dual_recon_A02_s0_fNone: acc=0.5799 (167/288) train=1.000 357.5s
+atc_dual_recon_A01_s4_fNone: acc=0.8611 (248/288) train=1.000 357.4s
+atc_dual_recon_A02_s1_fNone: acc=0.5590 (161/288) train=1.000 357.9s
+atc_dual_recon_A02_s2_fNone: acc=0.5799 (167/288) train=1.000 357.9s
+atc_dual_recon_A02_s3_fNone: acc=0.5903 (170/288) train=1.000 355.7s
+atc_dual_recon_A03_s0_fNone: acc=0.9062 (261/288) train=1.000 355.0s
+atc_dual_recon_A02_s4_fNone: acc=0.5694 (164/288) train=1.000 355.7s
+atc_dual_recon_A03_s1_fNone: acc=0.9132 (263/288) train=1.000 355.1s
+atc_dual_recon_A03_s4_fNone: acc=0.9097 (262/288) train=1.000 355.4s
+atc_dual_recon_A03_s3_fNone: acc=0.9167 (264/288) train=1.000 355.4s
+atc_dual_recon_A03_s2_fNone: acc=0.8993 (259/288) train=1.000 355.5s
+atc_dual_recon_A04_s0_fNone: acc=0.7118 (205/288) train=1.000 355.4s
+atc_dual_recon_A04_s2_fNone: acc=0.6840 (197/288) train=1.000 356.6s
+atc_dual_recon_A04_s1_fNone: acc=0.6250 (180/288) train=1.000 356.8s
+atc_dual_recon_A04_s3_fNone: acc=0.6285 (181/288) train=1.000 356.7s
+atc_dual_recon_A04_s4_fNone: acc=0.6736 (194/288) train=1.000 356.7s
+atc_dual_recon_A05_s0_fNone: acc=0.6285 (181/288) train=1.000 357.6s
+atc_dual_recon_A05_s1_fNone: acc=0.6076 (175/288) train=1.000 357.7s
+atc_dual_recon_A05_s2_fNone: acc=0.6528 (188/288) train=1.000 357.7s
+atc_dual_recon_A05_s3_fNone: acc=0.6285 (181/288) train=1.000 357.7s
+atc_dual_recon_A05_s4_fNone: acc=0.6146 (177/288) train=1.000 356.4s
+atc_dual_recon_A06_s0_fNone: acc=0.5729 (165/288) train=1.000 356.3s
+atc_dual_recon_A06_s1_fNone: acc=0.5382 (155/288) train=1.000 356.4s
+atc_dual_recon_A06_s2_fNone: acc=0.5694 (164/288) train=1.000 356.5s
+atc_dual_recon_A06_s3_fNone: acc=0.5903 (170/288) train=1.000 358.3s
+atc_dual_recon_A06_s4_fNone: acc=0.5833 (168/288) train=1.000 358.5s
+atc_dual_recon_A07_s1_fNone: acc=0.8160 (235/288) train=1.000 358.3s
+atc_dual_recon_A07_s0_fNone: acc=0.8993 (259/288) train=1.000 358.6s
+atc_dual_recon_A07_s2_fNone: acc=0.8924 (257/288) train=1.000 357.5s
+atc_dual_recon_A07_s3_fNone: acc=0.8576 (247/288) train=1.000 357.3s
+atc_dual_recon_A07_s4_fNone: acc=0.9201 (265/288) train=1.000 357.5s
+atc_dual_recon_A08_s0_fNone: acc=0.8646 (249/288) train=1.000 357.4s
+atc_dual_recon_A08_s1_fNone: acc=0.8715 (251/288) train=1.000 355.8s
+atc_dual_recon_A08_s2_fNone: acc=0.8056 (232/288) train=1.000 356.2s
+atc_dual_recon_A08_s3_fNone: acc=0.8056 (232/288) train=1.000 355.9s
+atc_dual_recon_A08_s4_fNone: acc=0.8507 (245/288) train=1.000 356.3s
+atc_dual_recon_A09_s0_fNone: acc=0.8264 (238/288) train=1.000 362.3s
+atc_dual_recon_A09_s1_fNone: acc=0.8333 (240/288) train=1.000 362.6s
+atc_dual_recon_A09_s2_fNone: acc=0.8819 (254/288) train=1.000 362.4s
+atc_dual_recon_A09_s3_fNone: acc=0.8194 (236/288) train=1.000 362.7s
+eegnet_A01_s0_fNone: acc=0.8403 (242/288) train=0.993 22.6s
+eegnet_A01_s2_fNone: acc=0.8194 (236/288) train=1.000 22.6s
+eegnet_A01_s1_fNone: acc=0.8472 (244/288) train=0.993 24.5s
+eegnet_A01_s3_fNone: acc=0.8611 (248/288) train=0.993 22.7s
+eegnet_A01_s4_fNone: acc=0.8160 (235/288) train=0.997 22.6s
+eegnet_A02_s0_fNone: acc=0.5938 (171/288) train=0.990 24.6s
+eegnet_A02_s1_fNone: acc=0.5486 (158/288) train=0.934 22.4s
+eegnet_A02_s2_fNone: acc=0.5625 (162/288) train=0.955 22.3s
+eegnet_A02_s3_fNone: acc=0.5764 (166/288) train=0.948 24.3s
+eegnet_A02_s4_fNone: acc=0.5694 (164/288) train=0.965 22.3s
+eegnet_A03_s0_fNone: acc=0.9306 (268/288) train=0.993 22.3s
+eegnet_A03_s1_fNone: acc=0.9271 (267/288) train=0.986 24.5s
+eegnet_A03_s2_fNone: acc=0.9271 (267/288) train=0.990 22.3s
+eegnet_A03_s3_fNone: acc=0.9167 (264/288) train=0.993 22.4s
+eegnet_A03_s4_fNone: acc=0.9167 (264/288) train=0.997 24.2s
+eegnet_A04_s0_fNone: acc=0.6597 (190/288) train=0.903 22.5s
+eegnet_A04_s1_fNone: acc=0.6424 (185/288) train=0.931 22.4s
+eegnet_A04_s2_fNone: acc=0.6562 (189/288) train=0.934 24.2s
+eegnet_A04_s3_fNone: acc=0.6771 (195/288) train=0.941 22.4s
+eegnet_A04_s4_fNone: acc=0.6389 (184/288) train=0.951 22.4s
+eegnet_A05_s0_fNone: acc=0.6285 (181/288) train=0.924 24.2s
+eegnet_A05_s2_fNone: acc=0.6875 (198/288) train=0.944 22.4s
+eegnet_A05_s1_fNone: acc=0.6285 (181/288) train=0.944 22.3s
+eegnet_A05_s3_fNone: acc=0.5903 (170/288) train=0.924 24.2s
+eegnet_A06_s0_fNone: acc=0.5174 (149/288) train=0.840 22.4s
+eegnet_A05_s4_fNone: acc=0.6215 (179/288) train=0.986 22.4s
+eegnet_A06_s1_fNone: acc=0.4861 (140/288) train=0.882 24.5s
+eegnet_A06_s2_fNone: acc=0.5139 (148/288) train=0.844 22.6s
+eegnet_A06_s3_fNone: acc=0.5243 (151/288) train=0.872 22.6s
+eegnet_A06_s4_fNone: acc=0.5069 (146/288) train=0.840 24.1s
+eegnet_A07_s1_fNone: acc=0.8368 (241/288) train=1.000 22.4s
+eegnet_A07_s0_fNone: acc=0.8785 (253/288) train=0.990 22.6s
+atc_dual_recon_A09_s4_fNone: acc=0.8438 (243/288) train=1.000 297.7s
+eegnet_A07_s2_fNone: acc=0.8785 (253/288) train=1.000 23.7s
+eegnet_A07_s3_fNone: acc=0.8299 (239/288) train=0.993 23.1s
+eegnet_A07_s4_fNone: acc=0.8403 (242/288) train=1.000 23.0s
+eegnet_A08_s0_fNone: acc=0.8611 (248/288) train=1.000 21.9s
+eegnet_A08_s1_fNone: acc=0.8542 (246/288) train=1.000 21.9s
+eegnet_A08_s3_fNone: acc=0.8611 (248/288) train=1.000 22.8s
+eegnet_A08_s2_fNone: acc=0.8576 (247/288) train=0.993 22.8s
+eegnet_A08_s4_fNone: acc=0.8472 (244/288) train=1.000 22.2s
+eegnet_A09_s0_fNone: acc=0.8681 (250/288) train=0.990 22.1s
+eegnet_A09_s1_fNone: acc=0.8681 (250/288) train=0.990 22.7s
+eegnet_A09_s2_fNone: acc=0.8507 (245/288) train=0.997 22.8s
+eegnet_A09_s3_fNone: acc=0.8472 (244/288) train=1.000 21.8s
+eegnet_A09_s4_fNone: acc=0.8403 (242/288) train=0.993 21.7s
+atcnet_A01_s0_fNone: acc=0.8611 (248/288) train=1.000 260.7s
+atcnet_A01_s1_fNone: acc=0.8646 (249/288) train=1.000 260.7s
+atcnet_A01_s2_fNone: acc=0.8993 (259/288) train=1.000 258.9s
+atcnet_A01_s3_fNone: acc=0.8576 (247/288) train=1.000 258.9s
+atcnet_A01_s4_fNone: acc=0.8611 (248/288) train=1.000 249.5s
+atcnet_A02_s0_fNone: acc=0.5694 (164/288) train=1.000 249.4s
+atcnet_A02_s1_fNone: acc=0.5660 (163/288) train=1.000 248.7s
+atcnet_A02_s2_fNone: acc=0.5833 (168/288) train=1.000 248.7s
+atcnet_A02_s3_fNone: acc=0.5660 (163/288) train=1.000 251.8s
+atcnet_A02_s4_fNone: acc=0.5694 (164/288) train=1.000 251.8s
+atcnet_A03_s0_fNone: acc=0.8889 (256/288) train=1.000 251.5s
+atcnet_A03_s1_fNone: acc=0.8993 (259/288) train=1.000 251.5s
+atcnet_A03_s2_fNone: acc=0.9028 (260/288) train=1.000 247.2s
+atcnet_A03_s3_fNone: acc=0.9097 (262/288) train=1.000 247.2s
+atcnet_A03_s4_fNone: acc=0.8646 (249/288) train=1.000 247.0s
+atcnet_A04_s0_fNone: acc=0.7292 (210/288) train=1.000 247.0s
+atcnet_A04_s1_fNone: acc=0.7153 (206/288) train=1.000 252.2s
+atcnet_A04_s2_fNone: acc=0.6458 (186/288) train=1.000 252.1s
+atcnet_A04_s3_fNone: acc=0.7083 (204/288) train=1.000 251.8s
+atcnet_A04_s4_fNone: acc=0.7014 (202/288) train=1.000 251.8s
+atcnet_A05_s0_fNone: acc=0.6632 (191/288) train=1.000 250.5s
+atcnet_A05_s1_fNone: acc=0.6771 (195/288) train=1.000 250.5s
+atcnet_A05_s2_fNone: acc=0.6424 (185/288) train=1.000 250.2s
+atcnet_A05_s3_fNone: acc=0.6354 (183/288) train=1.000 250.2s
+atcnet_A05_s4_fNone: acc=0.6562 (189/288) train=1.000 252.1s
+atcnet_A06_s0_fNone: acc=0.5903 (170/288) train=1.000 252.1s
+atcnet_A06_s1_fNone: acc=0.5868 (169/288) train=1.000 253.1s
+atcnet_A06_s2_fNone: acc=0.5486 (158/288) train=1.000 253.0s
+atcnet_A06_s3_fNone: acc=0.5694 (164/288) train=1.000 254.6s
+atcnet_A06_s4_fNone: acc=0.5451 (157/288) train=1.000 254.6s
+atcnet_A07_s0_fNone: acc=0.9097 (262/288) train=1.000 253.3s
+atcnet_A07_s1_fNone: acc=0.9028 (260/288) train=1.000 253.4s
+atcnet_A07_s2_fNone: acc=0.9271 (267/288) train=1.000 247.6s
+atcnet_A07_s3_fNone: acc=0.9306 (268/288) train=1.000 247.7s
+atcnet_A07_s4_fNone: acc=0.9097 (262/288) train=1.000 247.6s
+atcnet_A08_s0_fNone: acc=0.8889 (256/288) train=1.000 247.6s
+atcnet_A08_s1_fNone: acc=0.8472 (244/288) train=1.000 246.9s
+atcnet_A08_s2_fNone: acc=0.8611 (248/288) train=1.000 246.8s
+atcnet_A08_s3_fNone: acc=0.8542 (246/288) train=1.000 246.7s
+atcnet_A08_s4_fNone: acc=0.8611 (248/288) train=1.000 246.7s
+atcnet_A09_s0_fNone: acc=0.8194 (236/288) train=1.000 246.6s
+atcnet_A09_s1_fNone: acc=0.8611 (248/288) train=1.000 246.5s
+atcnet_A09_s2_fNone: acc=0.8542 (246/288) train=1.000 246.4s
+atcnet_A09_s3_fNone: acc=0.8646 (249/288) train=1.000 246.2s
+atcnet_A09_s4_fNone: acc=0.8403 (242/288) train=1.000 132.2s
+
+run_dir /kaggle/working/research/runs/20261207-011409-improve-sd-final5
+atc_dual_recon           mean_acc=75.25%  (9752/12960)  train=100.0%
+eegnet                   mean_acc=74.34%  (9634/12960)  train=96.3%
+atcnet                   mean_acc=76.47%  (9910/12960)  train=100.0%
+[2026-12-07 03:15:20] == s2 done
+[2026-12-07 03:15:20] stage 3: LOSO
+atc_dual_recon_A01_s0_fNone: acc=0.7049 (203/288) train=0.979 1147.1s
+atc_dual_recon_A03_s0_fNone: acc=0.7569 (218/288) train=0.983 1147.1s
+atc_dual_recon_A02_s0_fNone: acc=0.3576 (103/288) train=0.988 1152.6s
+atc_dual_recon_A04_s0_fNone: acc=0.4201 (121/288) train=0.990 1152.6s
+atc_dual_recon_A06_s0_fNone: acc=0.4896 (141/288) train=0.991 1144.1s
+atc_dual_recon_A05_s0_fNone: acc=0.3403 (98/288) train=0.990 1144.2s
+atc_dual_recon_A07_s0_fNone: acc=0.3646 (105/288) train=0.986 1142.4s
+atc_dual_recon_A08_s0_fNone: acc=0.7222 (208/288) train=0.981 1142.5s
+eegnet_A02_s0_fNone: acc=0.3125 (90/288) train=0.741 72.3s
+eegnet_A03_s0_fNone: acc=0.6806 (196/288) train=0.639 72.2s
+eegnet_A01_s0_fNone: acc=0.7292 (210/288) train=0.682 77.9s
+eegnet_A04_s0_fNone: acc=0.3924 (113/288) train=0.686 71.2s
+eegnet_A05_s0_fNone: acc=0.3507 (101/288) train=0.677 71.2s
+eegnet_A06_s0_fNone: acc=0.3993 (115/288) train=0.708 77.9s
+eegnet_A07_s0_fNone: acc=0.5069 (146/288) train=0.681 72.0s
+eegnet_A08_s0_fNone: acc=0.6979 (201/288) train=0.684 72.0s
+eegnet_A09_s0_fNone: acc=0.6076 (175/288) train=0.672 78.2s
+atcnet_A03_s0_fNone: acc=0.7882 (227/288) train=0.896 722.0s
+atc_dual_recon_A09_s0_fNone: acc=0.6597 (190/288) train=0.986 1037.2s
+atcnet_A02_s0_fNone: acc=0.3368 (97/288) train=0.905 838.9s
+atcnet_A01_s0_fNone: acc=0.7188 (207/288) train=0.903 839.0s
+atcnet_A04_s0_fNone: acc=0.3542 (102/288) train=0.911 826.8s
+atcnet_A05_s0_fNone: acc=0.3958 (114/288) train=0.894 826.8s
+atcnet_A06_s0_fNone: acc=0.4062 (117/288) train=0.903 824.8s
+atcnet_A07_s0_fNone: acc=0.4236 (122/288) train=0.889 824.8s
+atcnet_A09_s0_fNone: acc=0.6667 (192/288) train=0.896 745.0s
+atcnet_A08_s0_fNone: acc=0.6597 (190/288) train=0.885 744.9s
+
+run_dir /kaggle/working/research/runs/20261207-031523-improve-loso-final
+atc_dual_recon           mean_acc=53.51%  (1387/2592)  train=98.6%
+eegnet                   mean_acc=51.97%  (1347/2592)  train=68.6%
+atcnet                   mean_acc=52.78%  (1368/2592)  train=89.8%
+[2026-12-07 04:39:26] == s3 done
+[2026-12-07 04:39:26] stage 4: LOSO-pretrain + fine-tune
+atc_dual_recon_A01_s0_f0: acc=0.8194 (59/72) train=1.000 47.9s
+atc_dual_recon_A01_s0_f2: acc=0.8889 (64/72) train=1.000 48.1s
+atc_dual_recon_A01_s0_f1: acc=0.8611 (62/72) train=1.000 50.2s
+atc_dual_recon_A01_s0_f3: acc=0.8889 (64/72) train=1.000 50.2s
+atc_dual_recon_A02_s0_f0: acc=0.7083 (51/72) train=0.981 46.9s
+atc_dual_recon_A02_s0_f1: acc=0.6667 (48/72) train=0.991 47.0s
+atc_dual_recon_A02_s0_f2: acc=0.6944 (50/72) train=0.986 48.1s
+atc_dual_recon_A02_s0_f3: acc=0.7083 (51/72) train=0.995 48.2s
+atc_dual_recon_A03_s0_f0: acc=0.8889 (64/72) train=1.000 47.3s
+atc_dual_recon_A03_s0_f1: acc=0.9306 (67/72) train=1.000 47.3s
+atc_dual_recon_A03_s0_f2: acc=0.8611 (62/72) train=1.000 48.1s
+atc_dual_recon_A03_s0_f3: acc=0.8889 (64/72) train=1.000 48.1s
+atc_dual_recon_A04_s0_f0: acc=0.5833 (42/72) train=1.000 47.4s
+atc_dual_recon_A04_s0_f1: acc=0.6944 (50/72) train=0.986 47.5s
+atc_dual_recon_A04_s0_f2: acc=0.5278 (38/72) train=0.991 48.2s
+atc_dual_recon_A04_s0_f3: acc=0.5833 (42/72) train=0.986 48.3s
+atc_dual_recon_A05_s0_f0: acc=0.6250 (45/72) train=1.000 48.1s
+atc_dual_recon_A05_s0_f1: acc=0.6528 (47/72) train=0.995 48.2s
+atc_dual_recon_A05_s0_f2: acc=0.6806 (49/72) train=1.000 48.0s
+atc_dual_recon_A05_s0_f3: acc=0.6528 (47/72) train=1.000 48.1s
+atc_dual_recon_A06_s0_f0: acc=0.4583 (33/72) train=0.986 47.5s
+atc_dual_recon_A06_s0_f1: acc=0.5833 (42/72) train=0.986 47.7s
+atc_dual_recon_A06_s0_f2: acc=0.5556 (40/72) train=0.991 48.2s
+atc_dual_recon_A06_s0_f3: acc=0.5972 (43/72) train=0.986 48.3s
+atc_dual_recon_A07_s0_f0: acc=0.8472 (61/72) train=1.000 47.4s
+atc_dual_recon_A07_s0_f1: acc=0.8333 (60/72) train=1.000 47.5s
+atc_dual_recon_A07_s0_f2: acc=0.8056 (58/72) train=1.000 48.0s
+atc_dual_recon_A07_s0_f3: acc=0.8333 (60/72) train=1.000 48.2s
+atc_dual_recon_A08_s0_f0: acc=0.8611 (62/72) train=1.000 47.4s
+atc_dual_recon_A08_s0_f1: acc=0.8750 (63/72) train=1.000 47.4s
+atc_dual_recon_A08_s0_f2: acc=0.8611 (62/72) train=1.000 47.9s
+atc_dual_recon_A08_s0_f3: acc=0.8611 (62/72) train=1.000 47.9s
+atc_dual_recon_A09_s0_f0: acc=0.8333 (60/72) train=1.000 44.8s
+atc_dual_recon_A09_s0_f1: acc=0.9028 (65/72) train=1.000 44.9s
+atc_dual_recon_A09_s0_f2: acc=0.8194 (59/72) train=1.000 44.3s
+atc_dual_recon_A09_s0_f3: acc=0.8472 (61/72) train=1.000 44.2s
+
+run_dir /kaggle/working/research/runs/20261207-043929-improve-ftcv-ft4
+atc_dual_recon           mean_acc=75.50%  (1957/2592)  train=99.6%
+atc_dual_recon_A01_s3_fNone: acc=0.8750 (252/288) train=1.000 62.6s
+atc_dual_recon_A01_s0_fNone: acc=0.8646 (249/288) train=1.000 62.6s
+atc_dual_recon_A01_s2_fNone: acc=0.8750 (252/288) train=1.000 63.0s
+atc_dual_recon_A01_s1_fNone: acc=0.8715 (251/288) train=1.000 63.0s
+atc_dual_recon_A02_s0_fNone: acc=0.5833 (168/288) train=0.979 59.2s
+atc_dual_recon_A01_s4_fNone: acc=0.8785 (253/288) train=1.000 59.2s
+atc_dual_recon_A02_s1_fNone: acc=0.6007 (173/288) train=0.986 59.5s
+atc_dual_recon_A02_s2_fNone: acc=0.5903 (170/288) train=0.983 59.5s
+atc_dual_recon_A02_s3_fNone: acc=0.5972 (172/288) train=0.986 59.7s
+atc_dual_recon_A02_s4_fNone: acc=0.5868 (169/288) train=0.983 59.8s
+atc_dual_recon_A03_s0_fNone: acc=0.9236 (266/288) train=1.000 60.1s
+atc_dual_recon_A03_s1_fNone: acc=0.9132 (263/288) train=1.000 60.1s
+atc_dual_recon_A03_s2_fNone: acc=0.9201 (265/288) train=1.000 59.1s
+atc_dual_recon_A03_s3_fNone: acc=0.9097 (262/288) train=1.000 59.1s
+atc_dual_recon_A03_s4_fNone: acc=0.9167 (264/288) train=1.000 59.2s
+atc_dual_recon_A04_s0_fNone: acc=0.6771 (195/288) train=0.983 59.3s
+atc_dual_recon_A04_s1_fNone: acc=0.6771 (195/288) train=0.983 58.6s
+atc_dual_recon_A04_s2_fNone: acc=0.6701 (193/288) train=0.990 58.6s
+atc_dual_recon_A04_s3_fNone: acc=0.6875 (198/288) train=0.983 58.8s
+atc_dual_recon_A04_s4_fNone: acc=0.6806 (196/288) train=0.986 58.9s
+atc_dual_recon_A05_s0_fNone: acc=0.4826 (139/288) train=1.000 60.2s
+atc_dual_recon_A05_s2_fNone: acc=0.4792 (138/288) train=0.997 59.8s
+atc_dual_recon_A05_s1_fNone: acc=0.4618 (133/288) train=0.993 60.2s
+atc_dual_recon_A05_s3_fNone: acc=0.4826 (139/288) train=0.997 59.9s
+atc_dual_recon_A05_s4_fNone: acc=0.5035 (145/288) train=0.993 60.3s
+atc_dual_recon_A06_s1_fNone: acc=0.6458 (186/288) train=0.979 60.4s
+atc_dual_recon_A06_s0_fNone: acc=0.6562 (189/288) train=0.983 60.5s
+atc_dual_recon_A06_s2_fNone: acc=0.6389 (184/288) train=0.983 60.5s
+atc_dual_recon_A06_s3_fNone: acc=0.6562 (189/288) train=0.986 59.1s
+atc_dual_recon_A07_s0_fNone: acc=0.8681 (250/288) train=1.000 59.1s
+atc_dual_recon_A06_s4_fNone: acc=0.6528 (188/288) train=0.990 59.2s
+atc_dual_recon_A07_s1_fNone: acc=0.8542 (246/288) train=1.000 59.1s
+atc_dual_recon_A07_s2_fNone: acc=0.8750 (252/288) train=1.000 60.8s
+atc_dual_recon_A07_s3_fNone: acc=0.8576 (247/288) train=1.000 60.8s
+atc_dual_recon_A07_s4_fNone: acc=0.8542 (246/288) train=1.000 60.9s
+atc_dual_recon_A08_s0_fNone: acc=0.8646 (249/288) train=1.000 60.8s
+atc_dual_recon_A08_s1_fNone: acc=0.8785 (253/288) train=1.000 58.5s
+atc_dual_recon_A08_s2_fNone: acc=0.8785 (253/288) train=1.000 58.6s
+atc_dual_recon_A08_s3_fNone: acc=0.8785 (253/288) train=1.000 58.6s
+atc_dual_recon_A08_s4_fNone: acc=0.8681 (250/288) train=1.000 58.6s
+atc_dual_recon_A09_s0_fNone: acc=0.8090 (233/288) train=1.000 58.6s
+atc_dual_recon_A09_s1_fNone: acc=0.8229 (237/288) train=1.000 58.7s
+atc_dual_recon_A09_s2_fNone: acc=0.8264 (238/288) train=1.000 58.7s
+atc_dual_recon_A09_s3_fNone: acc=0.8125 (234/288) train=1.000 58.9s
+atc_dual_recon_A09_s4_fNone: acc=0.8056 (232/288) train=1.000 29.9s
+
+run_dir /kaggle/working/research/runs/20261207-044708-improve-ft-ft5
+atc_dual_recon           mean_acc=74.92%  (9709/12960)  train=99.4%
+[2026-12-07 04:59:27] == s4 done
+[2026-12-07 04:59:27] stage 5: ablations of atc_dual_recon (SD, seeds 0-2)
+atc_dual_recon_noevo_A01_s2_fNone: acc=0.8611 (248/288) train=1.000 366.2s
+atc_dual_recon_noevo_A02_s0_fNone: acc=0.5729 (165/288) train=1.000 366.2s
+atc_dual_recon_noevo_A01_s1_fNone: acc=0.8750 (252/288) train=1.000 367.0s
+atc_dual_recon_noevo_A01_s0_fNone: acc=0.8507 (245/288) train=1.000 367.1s
+atc_dual_recon_noevo_A03_s0_fNone: acc=0.8854 (255/288) train=1.000 360.9s
+atc_dual_recon_noevo_A03_s1_fNone: acc=0.8993 (259/288) train=1.000 361.0s
+atc_dual_recon_noevo_A02_s2_fNone: acc=0.5868 (169/288) train=1.000 362.1s
+atc_dual_recon_noevo_A02_s1_fNone: acc=0.5833 (168/288) train=1.000 362.1s
+atc_dual_recon_noevo_A03_s2_fNone: acc=0.8785 (253/288) train=1.000 367.4s
+atc_dual_recon_noevo_A04_s0_fNone: acc=0.6979 (201/288) train=1.000 367.4s
+atc_dual_recon_noevo_A04_s1_fNone: acc=0.6389 (184/288) train=1.000 367.6s
+atc_dual_recon_noevo_A04_s2_fNone: acc=0.6458 (186/288) train=1.000 367.7s
+atc_dual_recon_noevo_A05_s0_fNone: acc=0.6285 (181/288) train=1.000 354.1s
+atc_dual_recon_noevo_A05_s1_fNone: acc=0.5799 (167/288) train=1.000 354.1s
+atc_dual_recon_noevo_A05_s2_fNone: acc=0.6806 (196/288) train=1.000 355.6s
+atc_dual_recon_noevo_A06_s0_fNone: acc=0.5868 (169/288) train=1.000 355.8s
+atc_dual_recon_noevo_A06_s1_fNone: acc=0.5625 (162/288) train=1.000 355.1s
+atc_dual_recon_noevo_A06_s2_fNone: acc=0.6007 (173/288) train=1.000 355.2s
+atc_dual_recon_noevo_A07_s0_fNone: acc=0.8819 (254/288) train=1.000 355.9s
+atc_dual_recon_noevo_A07_s1_fNone: acc=0.8333 (240/288) train=1.000 355.9s
+atc_dual_recon_noevo_A07_s2_fNone: acc=0.8611 (248/288) train=1.000 359.4s
+atc_dual_recon_noevo_A08_s0_fNone: acc=0.8715 (251/288) train=1.000 359.5s
+atc_dual_recon_noevo_A08_s1_fNone: acc=0.8576 (247/288) train=1.000 360.0s
+atc_dual_recon_noevo_A08_s2_fNone: acc=0.7951 (229/288) train=1.000 360.2s
+atc_dual_recon_noevo_A09_s2_fNone: acc=0.8542 (246/288) train=1.000 220.3s
+atc_dual_recon_noevo_A09_s0_fNone: acc=0.8438 (243/288) train=1.000 313.5s
+atc_dual_recon_noevo_A09_s1_fNone: acc=0.8438 (243/288) train=1.000 315.7s
+
+run_dir /kaggle/working/research/runs/20261207-045929-improve-sd-abl-noevo
+atc_dual_recon_noevo     mean_acc=75.03%  (5834/7776)  train=100.0%
+atc_dual_recon_norecon_A02_s0_fNone: acc=0.5312 (153/288) train=1.000 323.0s
+atc_dual_recon_norecon_A01_s2_fNone: acc=0.8403 (242/288) train=1.000 323.0s
+atc_dual_recon_norecon_A01_s1_fNone: acc=0.8507 (245/288) train=1.000 325.2s
+atc_dual_recon_norecon_A01_s0_fNone: acc=0.8403 (242/288) train=1.000 325.2s
+atc_dual_recon_norecon_A02_s1_fNone: acc=0.5590 (161/288) train=1.000 317.3s
+atc_dual_recon_norecon_A02_s2_fNone: acc=0.5417 (156/288) train=1.000 317.4s
+atc_dual_recon_norecon_A03_s0_fNone: acc=0.9097 (262/288) train=1.000 317.4s
+atc_dual_recon_norecon_A03_s1_fNone: acc=0.9097 (262/288) train=1.000 317.3s
+atc_dual_recon_norecon_A03_s2_fNone: acc=0.8785 (253/288) train=1.000 314.6s
+atc_dual_recon_norecon_A04_s0_fNone: acc=0.7257 (209/288) train=1.000 314.7s
+atc_dual_recon_norecon_A04_s1_fNone: acc=0.6389 (184/288) train=1.000 314.8s
+atc_dual_recon_norecon_A04_s2_fNone: acc=0.6528 (188/288) train=1.000 314.9s
+atc_dual_recon_norecon_A05_s0_fNone: acc=0.6736 (194/288) train=1.000 330.0s
+atc_dual_recon_norecon_A05_s1_fNone: acc=0.5903 (170/288) train=1.000 330.1s
+atc_dual_recon_norecon_A05_s2_fNone: acc=0.6076 (175/288) train=1.000 329.6s
+atc_dual_recon_norecon_A06_s0_fNone: acc=0.5590 (161/288) train=1.000 329.6s
+atc_dual_recon_norecon_A06_s1_fNone: acc=0.5347 (154/288) train=1.000 337.4s
+atc_dual_recon_norecon_A06_s2_fNone: acc=0.5972 (172/288) train=1.000 337.6s
+atc_dual_recon_norecon_A07_s0_fNone: acc=0.8681 (250/288) train=1.000 338.5s
+atc_dual_recon_norecon_A07_s1_fNone: acc=0.8819 (254/288) train=1.000 338.6s
+atc_dual_recon_norecon_A07_s2_fNone: acc=0.9028 (260/288) train=1.000 319.1s
+atc_dual_recon_norecon_A08_s0_fNone: acc=0.8611 (248/288) train=1.000 319.2s
+atc_dual_recon_norecon_A08_s1_fNone: acc=0.8611 (248/288) train=1.000 319.2s
+atc_dual_recon_norecon_A08_s2_fNone: acc=0.7882 (227/288) train=1.000 319.3s
+atc_dual_recon_norecon_A09_s2_fNone: acc=0.8438 (243/288) train=1.000 194.3s
+atc_dual_recon_norecon_A09_s0_fNone: acc=0.8438 (243/288) train=1.000 302.8s
+atc_dual_recon_norecon_A09_s1_fNone: acc=0.8472 (244/288) train=1.000 302.7s
+
+run_dir /kaggle/working/research/runs/20261207-054125-improve-sd-abl-norecon
+atc_dual_recon_norecon   mean_acc=74.59%  (5800/7776)  train=100.0%
+atc_dual_recon_noea_A01_s1_fNone: acc=0.8368 (241/288) train=1.000 361.7s
+atc_dual_recon_noea_A02_s0_fNone: acc=0.3681 (106/288) train=1.000 361.7s
+atc_dual_recon_noea_A01_s2_fNone: acc=0.7778 (224/288) train=1.000 368.0s
+atc_dual_recon_noea_A01_s0_fNone: acc=0.7639 (220/288) train=1.000 368.1s
+atc_dual_recon_noea_A02_s1_fNone: acc=0.3403 (98/288) train=1.000 356.8s
+atc_dual_recon_noea_A02_s2_fNone: acc=0.3229 (93/288) train=1.000 356.9s
+atc_dual_recon_noea_A03_s0_fNone: acc=0.8264 (238/288) train=1.000 359.6s
+atc_dual_recon_noea_A03_s1_fNone: acc=0.8403 (242/288) train=1.000 359.7s
+atc_dual_recon_noea_A03_s2_fNone: acc=0.8368 (241/288) train=1.000 360.9s
+atc_dual_recon_noea_A04_s0_fNone: acc=0.5799 (167/288) train=1.000 360.9s
+atc_dual_recon_noea_A04_s1_fNone: acc=0.5729 (165/288) train=1.000 362.2s
+atc_dual_recon_noea_A04_s2_fNone: acc=0.5938 (171/288) train=1.000 362.2s
+atc_dual_recon_noea_A05_s0_fNone: acc=0.4618 (133/288) train=1.000 370.1s
+atc_dual_recon_noea_A05_s1_fNone: acc=0.4271 (123/288) train=1.000 370.3s
+atc_dual_recon_noea_A05_s2_fNone: acc=0.4896 (141/288) train=1.000 372.7s
+atc_dual_recon_noea_A06_s0_fNone: acc=0.5104 (147/288) train=1.000 372.7s
+atc_dual_recon_noea_A06_s1_fNone: acc=0.5104 (147/288) train=1.000 360.8s
+atc_dual_recon_noea_A06_s2_fNone: acc=0.5139 (148/288) train=1.000 360.8s
+atc_dual_recon_noea_A07_s0_fNone: acc=0.8021 (231/288) train=1.000 361.5s
+atc_dual_recon_noea_A07_s1_fNone: acc=0.8194 (236/288) train=1.000 361.4s
+atc_dual_recon_noea_A07_s2_fNone: acc=0.7361 (212/288) train=1.000 357.5s
+atc_dual_recon_noea_A08_s0_fNone: acc=0.7917 (228/288) train=1.000 357.5s
+atc_dual_recon_noea_A08_s1_fNone: acc=0.8264 (238/288) train=1.000 358.5s
+atc_dual_recon_noea_A08_s2_fNone: acc=0.7639 (220/288) train=1.000 358.7s
+atc_dual_recon_noea_A09_s2_fNone: acc=0.8229 (237/288) train=1.000 228.5s
+atc_dual_recon_noea_A09_s0_fNone: acc=0.8542 (246/288) train=1.000 318.3s
+atc_dual_recon_noea_A09_s1_fNone: acc=0.8403 (242/288) train=1.000 319.5s
+
+run_dir /kaggle/working/research/runs/20261207-061927-improve-sd-abl-noea
+atc_dual_recon_noea      mean_acc=66.04%  (5135/7776)  train=100.0%
+atc_dual_recon_mean_A01_s0_fNone: acc=0.8681 (250/288) train=1.000 364.1s
+atc_dual_recon_mean_A01_s1_fNone: acc=0.8576 (247/288) train=1.000 364.3s
+atc_dual_recon_mean_A02_s0_fNone: acc=0.5764 (166/288) train=1.000 367.1s
+atc_dual_recon_mean_A01_s2_fNone: acc=0.8993 (259/288) train=1.000 367.2s
+atc_dual_recon_mean_A02_s1_fNone: acc=0.5729 (165/288) train=1.000 354.2s
+atc_dual_recon_mean_A02_s2_fNone: acc=0.5660 (163/288) train=1.000 354.2s
+atc_dual_recon_mean_A03_s1_fNone: acc=0.9201 (265/288) train=1.000 354.8s
+atc_dual_recon_mean_A03_s0_fNone: acc=0.9271 (267/288) train=1.000 354.9s
+atc_dual_recon_mean_A03_s2_fNone: acc=0.9028 (260/288) train=1.000 358.5s
+atc_dual_recon_mean_A04_s0_fNone: acc=0.6840 (197/288) train=1.000 358.5s
+atc_dual_recon_mean_A04_s1_fNone: acc=0.7188 (207/288) train=1.000 358.7s
+atc_dual_recon_mean_A04_s2_fNone: acc=0.6285 (181/288) train=1.000 358.8s
+atc_dual_recon_mean_A05_s0_fNone: acc=0.6146 (177/288) train=1.000 365.1s
+atc_dual_recon_mean_A05_s1_fNone: acc=0.6042 (174/288) train=1.000 365.2s
+atc_dual_recon_mean_A05_s2_fNone: acc=0.6701 (193/288) train=1.000 365.1s
+atc_dual_recon_mean_A06_s0_fNone: acc=0.5556 (160/288) train=1.000 365.2s
+atc_dual_recon_mean_A06_s1_fNone: acc=0.5556 (160/288) train=1.000 369.8s
+atc_dual_recon_mean_A06_s2_fNone: acc=0.5868 (169/288) train=1.000 370.0s
+atc_dual_recon_mean_A07_s0_fNone: acc=0.8681 (250/288) train=1.000 369.0s
+atc_dual_recon_mean_A07_s1_fNone: acc=0.9132 (263/288) train=1.000 369.1s
+atc_dual_recon_mean_A07_s2_fNone: acc=0.8750 (252/288) train=1.000 356.6s
+atc_dual_recon_mean_A08_s0_fNone: acc=0.8611 (248/288) train=1.000 356.7s
+atc_dual_recon_mean_A08_s1_fNone: acc=0.8576 (247/288) train=1.000 358.0s
+atc_dual_recon_mean_A08_s2_fNone: acc=0.8715 (251/288) train=1.000 358.0s
+atc_dual_recon_mean_A09_s2_fNone: acc=0.8576 (247/288) train=1.000 222.2s
+atc_dual_recon_mean_A09_s0_fNone: acc=0.8507 (245/288) train=1.000 310.5s
+atc_dual_recon_mean_A09_s1_fNone: acc=0.8611 (248/288) train=1.000 310.5s
+
+run_dir /kaggle/working/research/runs/20261207-070129-improve-sd-abl-mean
+atc_dual_recon_mean      mean_acc=76.02%  (5911/7776)  train=100.0%
+atc_dual_recon_permgraph_A01_s0_fNone: acc=0.8333 (240/288) train=1.000 359.2s
+atc_dual_recon_permgraph_A02_s0_fNone: acc=0.5521 (159/288) train=1.000 359.3s
+atc_dual_recon_permgraph_A01_s2_fNone: acc=0.8750 (252/288) train=1.000 362.6s
+atc_dual_recon_permgraph_A01_s1_fNone: acc=0.8681 (250/288) train=1.000 362.7s
+atc_dual_recon_permgraph_A02_s1_fNone: acc=0.5556 (160/288) train=1.000 367.1s
+atc_dual_recon_permgraph_A02_s2_fNone: acc=0.5556 (160/288) train=1.000 367.0s
+atc_dual_recon_permgraph_A03_s0_fNone: acc=0.8889 (256/288) train=1.000 368.2s
+atc_dual_recon_permgraph_A03_s1_fNone: acc=0.8715 (251/288) train=1.000 368.2s
+atc_dual_recon_permgraph_A03_s2_fNone: acc=0.8299 (239/288) train=1.000 355.1s
+atc_dual_recon_permgraph_A04_s0_fNone: acc=0.6076 (175/288) train=1.000 355.1s
+atc_dual_recon_permgraph_A04_s1_fNone: acc=0.6250 (180/288) train=1.000 355.6s
+atc_dual_recon_permgraph_A04_s2_fNone: acc=0.5660 (163/288) train=1.000 355.6s
+atc_dual_recon_permgraph_A05_s0_fNone: acc=0.5347 (154/288) train=1.000 355.1s
+atc_dual_recon_permgraph_A05_s1_fNone: acc=0.6111 (176/288) train=1.000 355.1s
+atc_dual_recon_permgraph_A05_s2_fNone: acc=0.6181 (178/288) train=1.000 354.9s
+atc_dual_recon_permgraph_A06_s0_fNone: acc=0.4722 (136/288) train=1.000 354.9s
+atc_dual_recon_permgraph_A06_s1_fNone: acc=0.4896 (141/288) train=1.000 358.2s
+atc_dual_recon_permgraph_A06_s2_fNone: acc=0.4792 (138/288) train=1.000 358.2s
+atc_dual_recon_permgraph_A07_s0_fNone: acc=0.8924 (257/288) train=1.000 359.5s
+atc_dual_recon_permgraph_A07_s1_fNone: acc=0.8993 (259/288) train=1.000 359.6s
+atc_dual_recon_permgraph_A07_s2_fNone: acc=0.8403 (242/288) train=1.000 358.0s
+atc_dual_recon_permgraph_A08_s0_fNone: acc=0.8368 (241/288) train=1.000 358.1s
+atc_dual_recon_permgraph_A08_s1_fNone: acc=0.8542 (246/288) train=1.000 358.2s
+atc_dual_recon_permgraph_A08_s2_fNone: acc=0.8403 (242/288) train=1.000 358.2s
+atc_dual_recon_permgraph_A09_s2_fNone: acc=0.8681 (250/288) train=1.000 225.1s
+atc_dual_recon_permgraph_A09_s0_fNone: acc=0.8472 (244/288) train=1.000 315.7s
+atc_dual_recon_permgraph_A09_s1_fNone: acc=0.8472 (244/288) train=1.000 315.9s
+
+run_dir /kaggle/working/research/runs/20261207-074323-improve-sd-abl-permgraph
+atc_dual_recon_permgraph mean_acc=72.44%  (5633/7776)  train=100.0%
+atc_dual_recon_nograph_A01_s1_fNone: acc=0.8576 (247/288) train=1.000 335.7s
+atc_dual_recon_nograph_A02_s0_fNone: acc=0.5764 (166/288) train=1.000 335.8s
+atc_dual_recon_nograph_A01_s0_fNone: acc=0.8507 (245/288) train=1.000 338.3s
+atc_dual_recon_nograph_A01_s2_fNone: acc=0.8646 (249/288) train=1.000 338.4s
+atc_dual_recon_nograph_A02_s1_fNone: acc=0.5729 (165/288) train=1.000 330.8s
+atc_dual_recon_nograph_A02_s2_fNone: acc=0.5590 (161/288) train=1.000 330.8s
+atc_dual_recon_nograph_A03_s0_fNone: acc=0.9167 (264/288) train=1.000 335.2s
+atc_dual_recon_nograph_A03_s1_fNone: acc=0.9201 (265/288) train=1.000 335.2s
+atc_dual_recon_nograph_A03_s2_fNone: acc=0.9132 (263/288) train=1.000 336.4s
+atc_dual_recon_nograph_A04_s0_fNone: acc=0.6875 (198/288) train=1.000 336.4s
+atc_dual_recon_nograph_A04_s1_fNone: acc=0.6597 (190/288) train=1.000 341.2s
+atc_dual_recon_nograph_A04_s2_fNone: acc=0.7083 (204/288) train=1.000 341.3s
+atc_dual_recon_nograph_A05_s0_fNone: acc=0.6528 (188/288) train=1.000 338.4s
+atc_dual_recon_nograph_A05_s1_fNone: acc=0.6493 (187/288) train=1.000 338.2s
+atc_dual_recon_nograph_A05_s2_fNone: acc=0.6424 (185/288) train=1.000 340.0s
+atc_dual_recon_nograph_A06_s0_fNone: acc=0.5521 (159/288) train=1.000 339.9s
+atc_dual_recon_nograph_A06_s1_fNone: acc=0.5694 (164/288) train=1.000 333.3s
+atc_dual_recon_nograph_A06_s2_fNone: acc=0.5521 (159/288) train=1.000 333.3s
+atc_dual_recon_nograph_A07_s0_fNone: acc=0.8889 (256/288) train=1.000 334.0s
+atc_dual_recon_nograph_A07_s1_fNone: acc=0.9271 (267/288) train=1.000 334.1s
+atc_dual_recon_nograph_A07_s2_fNone: acc=0.9236 (266/288) train=1.000 339.7s
+atc_dual_recon_nograph_A08_s0_fNone: acc=0.8681 (250/288) train=1.000 339.7s
+atc_dual_recon_nograph_A08_s1_fNone: acc=0.8715 (251/288) train=1.000 343.7s
+atc_dual_recon_nograph_A08_s2_fNone: acc=0.8368 (241/288) train=1.000 343.9s
+atc_dual_recon_nograph_A09_s2_fNone: acc=0.8333 (240/288) train=1.000 220.3s
+atc_dual_recon_nograph_A09_s1_fNone: acc=0.8403 (242/288) train=1.000 306.1s
+atc_dual_recon_nograph_A09_s0_fNone: acc=0.8472 (244/288) train=1.000 308.0s
+
+run_dir /kaggle/working/research/runs/20261207-082508-improve-sd-abl-nograph
+atc_dual_recon_nograph   mean_acc=76.08%  (5916/7776)  train=100.0%
+[2026-12-07 09:04:23] == s5 done
+[2026-12-07 09:04:23] ALL DONE

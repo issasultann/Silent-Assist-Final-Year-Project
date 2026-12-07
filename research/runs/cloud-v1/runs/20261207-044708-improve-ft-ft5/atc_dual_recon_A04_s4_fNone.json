@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon",
+  "kind": "ft",
+  "subject": 4,
+  "seed": 4,
+  "fold": null,
+  "params": 146364,
+  "seconds": 58.9,
+  "device": "cuda:1",
+  "accuracy": 0.6805555555555556,
+  "correct": 196,
+  "precision_macro": 0.6900258291722485,
+  "f1_macro": 0.6797558555942702,
+  "kappa": 0.5740740740740741,
+  "n": 288,
+  "train_acc_eval": 0.9861111111111112,
+  "keep_fractions": [
+    0.9703650024791182,
+    0.9477859567489225,
+    0.9269232236164614
+  ]
+}

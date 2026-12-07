@@ -1,0 +1,22 @@
+{
+  "variant": "atc_dual_recon_noea",
+  "kind": "sd",
+  "subject": 3,
+  "seed": 0,
+  "fold": null,
+  "params": 146364,
+  "seconds": 359.6,
+  "device": "cuda:1",
+  "accuracy": 0.8263888888888888,
+  "correct": 238,
+  "precision_macro": 0.8210623590024998,
+  "f1_macro": 0.8213638916129202,
+  "kappa": 0.7685185185185185,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "keep_fractions": [
+    0.959673820438963,
+    0.9325733295468376,
+    0.9096920767576778
+  ]
+}
