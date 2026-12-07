@@ -1,0 +1,27 @@
+# SilentAssist-CL closed-loop evaluation, GPU decoders (SIMULATION). Created 2026-12-07 AFTER the
+# Kaggle T4 run (runs/cloud-v1/runs) had produced its session-E results. ONLY the decoder list differs
+# from the pre-registered configs/closedloop.yaml (2026-12-06 ~12:06): every simulation, ErrP and
+# adaptation value below is copied unchanged and nothing was tuned. Decoders are post-hoc inputs to a
+# pre-registered protocol and are labelled that way in the report.
+#
+decoders:
+  - "ATC-dual SFE-GAT+ (GPU)"            # atc_dual_recon, selected by rule R1 on session-T CV only
+  - "ATCNet (GPU)"                       # baseline (not ours); its 5-seed ensemble ties ours on session E
+  - "Hybrid GPU (ATC-dual + FB-TS)"      # the same pre-registered 1/2 + 1/2 hybrid rule
+headline_decoder: "Hybrid GPU (ATC-dual + FB-TS)"
+graph_decoder: "ATC-dual SFE-GAT+ (GPU)"
+errp_run: errp-B-slda-20261014-160835-36b562d0
+sim:
+  n_goals: 200          # goals per simulated session
+  max_trials: 30        # MI trials per goal before it counts as failed
+  eps: 0.2              # token-prior floor: (1 - eps) p + eps / 4
+  alpha: 1.0            # Laplace pseudo-count on KG-recorded history
+  zipf: 1.0             # habit = Zipf(1) over a per-subject random goal order
+  lambdas: [0.0, 0.5, 1.0]   # share of goals the KG habit model cannot predict
+  primary_lambda: 0.5
+  t_mi: 4.5             # s per MI trial (decoding window 1.5-6 s)
+  t_errp: 1.0           # s per ErrP check (feedback + 0.8 s epoch)
+  conditions: [C0, C1, C2, C3, C4, C5]
+adapt:
+  eta: 0.05             # bias learning rate (fixed, not tuned)
+  eta_sensitivity: [0.02, 0.1]   # reported as sensitivity only

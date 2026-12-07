@@ -1,0 +1,59 @@
+{
+  "args": {
+    "config": "configs/closedloop_gpu.yaml",
+    "subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "goals": null,
+    "workers": 4,
+    "tag": "gpu"
+  },
+  "config": {
+    "decoders": [
+      "ATC-dual SFE-GAT+ (GPU)",
+      "ATCNet (GPU)",
+      "Hybrid GPU (ATC-dual + FB-TS)"
+    ],
+    "headline_decoder": "Hybrid GPU (ATC-dual + FB-TS)",
+    "graph_decoder": "ATC-dual SFE-GAT+ (GPU)",
+    "errp_run": "errp-B-slda-20261014-160835-36b562d0",
+    "sim": {
+      "n_goals": 200,
+      "max_trials": 30,
+      "eps": 0.2,
+      "alpha": 1.0,
+      "zipf": 1.0,
+      "lambdas": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "primary_lambda": 0.5,
+      "t_mi": 4.5,
+      "t_errp": 1.0,
+      "conditions": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    "adapt": {
+      "eta": 0.05,
+      "eta_sensitivity": [
+        0.02,
+        0.1
+      ]
+    }
+  }
+}
