@@ -1,7 +1,7 @@
 /* SilentAssist - SA.brain.oscilloscope: HiDPI canvas EEG/ErrP scope. Owner: VIZ.
- * Reads waveforms ONLY from SA.data.miReplay / SA.data.errpReplay (via SA.core.b64) and live SA.bus events
- * (eeg:decoded, errp:observed, app:ready). No domain-module access. rAF is used only for the short MI playhead sweep.
- *   mount(hostEl, mode)  mode: 'auto' (ErrP after an observation, else MI) | 'errp'. */
+ * Reads waveforms ONLY from SA.data.errpReplay (via SA.core.b64) and live SA.bus events
+ * (errp:observed, action:executed, app:ready). No domain-module access. Static draw, no animation loop.
+ *   mount(hostEl): draws the last observed epoch; the card is hidden until one exists. */
 (function (root) {
   'use strict';
   var SA = root.SA = root.SA || {};
@@ -9,14 +9,10 @@
 
   var FS_E = 512, T0_E = 512, I0 = 410, I1 = 922, WIN0 = 614, WIN1 = 870;       // ErrP: event at sample 512, plot -200..+800 ms
   var CH_E = { FCz: 46, Cz: 47 };
-  var MI_CH = [['C3', 7], ['Cz', 9], ['C4', 11]];
-  var CLS = [['left', 'PREV'], ['right', 'NEXT'], ['feet', 'SELECT'], ['tongue', 'BACK']];
   var COL = { FCz: '#FFC94D', Cz: '#6CD4FF', grid: 'rgba(255,255,255,0.08)', text: '#B5C0CE', bad: '#FF8A8A', ok: '#5CE085' };
   var FONT = '600 11px "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif';
-  var views = [], state = { mi: null, errp: null }, cache = {}, inited = false;
+  var views = [], state = { errp: null }, cache = {}, inited = false;
 
-  function reduced() { try { return SA.store.get('prefs.reducedMotion') === true; } catch (e) { return false; } }
-  function now() { return (root.performance && root.performance.now) ? root.performance.now() : 0; }
 
   function f32(str) { return SA.core.b64.decodeF32(str); }
   function errpEpoch(id) {
@@ -41,28 +37,6 @@
     }
     cache[key] = { ch: out, label: ep.label, id: ep.id };
     return cache[key];
-  }
-  function miTrial(id) {
-    var R = SA.data && SA.data.miReplay;
-    if (!R || !id) return null;
-    var key = 'm:' + id;
-    if (cache[key] !== undefined) return cache[key];
-    var rec = null, i;
-    for (i = 0; i < R.records.length; i++) if (R.records[i].id === id) rec = R.records[i];
-    if (!rec) { cache[key] = null; return null; }
-    var raw = f32(rec.b64), T = R.manifest.nSamples, out = MI_CH.map(function (c) { return raw.subarray(c[1] * T, (c[1] + 1) * T); });
-    cache[key] = out; return out;
-  }
-  function simulated(cls, T) {                                   // physiologically-shaped mu/beta rhythm with contralateral ERD
-    var out = [0, 1, 2].map(function () { return new Float64Array(T); }), c, t, erd, ph;
-    for (c = 0; c < 3; c++) {
-      erd = (cls === 'left' && c === 2) || (cls === 'right' && c === 0) || (cls === 'feet' && c === 1) ? 0.35 : 1;
-      for (t = 0; t < T; t++) {
-        ph = t / 250;
-        out[c][t] = erd * (9 * Math.sin(2 * Math.PI * (10 + c * 0.4) * ph + c) + 4 * Math.sin(2 * Math.PI * 21 * ph + 2 * c)) * (0.8 + 0.2 * Math.sin(ph * 1.7));
-      }
-    }
-    return out;
   }
 
   function fit(v) {
@@ -93,7 +67,8 @@
     var tr = 0, ti = WIN0 - I0, a = ep.ch.FCz;                   // FCz trough inside the decision window
     for (k = WIN0 - I0; k < WIN1 - I0; k++) if (a[k] < tr) { tr = a[k]; ti = k; }
     g.fillStyle = COL.FCz; g.beginPath(); g.arc(tx(ti), mid - tr * sc, 3.6, 0, 6.2832); g.fill();
-    label(g, (tr < 0 ? '\u2212' : '') + Math.abs(tr).toFixed(1) + ' \u00B5V', tx(ti) + 8, Math.min(top + ph - 4, mid - tr * sc + 14), COL.FCz);
+    var uv = meta && typeof meta.fcz === 'number' ? meta.fcz : tr;              // detector's FCz value (matches the status line)
+    label(g, 'FCz ' + (uv < 0 ? '−' : '') + Math.abs(uv).toFixed(1) + ' µV', tx(ti) + 8, Math.min(top + ph - 4, mid - tr * sc + 14), COL.FCz);
     label(g, 'action', tx(T0_E - I0) + 4, top + 11, COL.text);
     label(g, '+200 ms', tx(WIN0 - I0), H - bot - gaugeH + 14, COL.text);
     label(g, '+700 ms', tx(WIN1 - I0), H - bot - gaugeH + 14, COL.text, 'right');
@@ -109,35 +84,11 @@
     }
   }
 
-  function drawMi(v) {
-    var f = fit(v), g = f.g, W = f.w, H = f.h, m = state.mi || { cls: null, probs: null, trialId: null }, T = 1000;
-    var real = miTrial(m.trialId), data = real || simulated(m.cls, T), barW = Math.min(150, W * 0.36), plotR = W - barW - 14, rowH = (H - 26) / 3;
-    var prog = reduced() || !m.t0 ? 1 : Math.min(1, (now() - m.t0) / 1400), hi = Math.floor((T - 1) * prog) + 1;
-    for (var c = 0; c < 3; c++) {
-      var y0 = 18 + rowH * c + rowH / 2, mx = 1; for (var k = 0; k < T; k += 4) mx = Math.max(mx, Math.abs(data[c][k]));
-      g.strokeStyle = COL.grid; g.beginPath(); g.moveTo(34, y0); g.lineTo(plotR, y0); g.stroke();
-      line(g, data[c], 0, hi, 34, 34 + (plotR - 34) * hi / T, y0, 0, (rowH * 0.42) / mx, COL.Cz, 1.3);
-      label(g, MI_CH[c][0], 4, y0 + 4, COL.text);
-    }
-    label(g, real ? 'BCI IV-2a replay \u00B7 ' + m.trialId : 'Simulated waveform', 34, 12, real ? COL.ok : COL.text);
-    var probs = m.probs || CLS.map(function (c, i) { return m.cls ? (c[0] === m.cls ? 0.9 : 0.033) : 0.25; }), best = 0, i;
-    for (i = 1; i < 4; i++) if (probs[i] > probs[best]) best = i;
-    for (i = 0; i < 4; i++) {
-      var by = 20 + i * ((H - 30) / 4), bx = W - barW;
-      g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(bx + 52, by, barW - 52, 10);
-      g.fillStyle = i === best && m.cls ? COL.FCz : 'rgba(181,192,206,0.55)'; g.fillRect(bx + 52, by, (barW - 52) * Math.max(0.02, probs[i]), 10);
-      label(g, CLS[i][1], bx, by + 9, i === best && m.cls ? '#FFFFFF' : COL.text);
-    }
-    if (prog < 1) schedule();
-  }
-
   function draw(v) {
-    if (!v.host.offsetParent && v.host.offsetWidth === 0) return;
-    var showErrp = v.mode === 'errp' || (state.errp && state.errp.at > (state.mi ? state.mi.at : 0));
     var ep = state.errp && errpEpoch(state.errp.epochId);
-    if (showErrp && ep) { drawErrp(v, ep, state.errp); v.host.setAttribute('data-scope', 'errp'); }
-    else if (v.mode === 'errp') { var d = errpEpoch('SYN-error-seed509'); if (d) drawErrp(v, d, null); v.host.setAttribute('data-scope', 'errp'); }
-    else { drawMi(v); v.host.setAttribute('data-scope', 'mi'); }
+    v.host.setAttribute('data-scope', ep ? 'errp' : 'empty');   // CSS shows the card only with a real observation
+    if (!ep || !v.host.offsetWidth) return;
+    drawErrp(v, ep, state.errp);
   }
   var pending = false;
   function schedule() {
@@ -151,7 +102,7 @@
     host.__saScope = true;
     var cv = root.document.createElement('canvas');
     cv.className = 'sa-scope-canvas'; cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', mode === 'errp' ? 'ErrP waveform at FCz and Cz with the 200 to 700 millisecond decision window' : 'Motor imagery EEG at C3, Cz and C4 with four-class posterior bars');
+    cv.setAttribute('aria-label', 'ErrP waveform at FCz and Cz with the 200 to 700 millisecond decision window');
     host.appendChild(cv);
     views.push({ host: host, canvas: cv, mode: mode });
     schedule();
@@ -161,16 +112,14 @@
     if (inited || !root.document) return;
     inited = true;
     mount(root.document.getElementById('sa-errp-scope'), 'errp');
-    SA.bus.on('eeg:decoded', function (p) {
-      state.mi = { cls: p && p.cls, probs: p && p.probs, trialId: p && p.trial && p.trial.id, t0: now() + 1, at: now() };
-      schedule();
-    });
+    SA.bus.on('action:executed', function () { state.errp = null; schedule(); });
     SA.bus.on('errp:observed', function (p) {
       if (!p) return;
-      state.errp = { epochId: p.epochId, q: p.q, tStar: p.tStar, decision: p.decision, at: now() + 2 };
+      state.errp = { epochId: p.epochId, q: p.q, tStar: p.tStar, decision: p.decision, fcz: p.fczMinUv };
       schedule();
     });
-    SA.bus.on('store:changed', function (e) { if (e && /^ui\.(screen|subState)/.test(e.path || '')) schedule(); });
+    SA.bus.on('store:changed', function (e) { if (e && /^(ui|episode)/.test(e.path || '')) schedule(); });
+    SA.bus.on('demo:reset', function () { state.errp = null; schedule(); });
     if (typeof root.addEventListener === 'function') root.addEventListener('resize', schedule);
   }
 
