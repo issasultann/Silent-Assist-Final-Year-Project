@@ -1,9 +1,12 @@
-5# SilentAssist: Interactive FYP-I Web Prototype (POC)
+# SilentAssist: Interactive FYP-I Web Prototype (POC)
 
 **Project:** SilentAssist — Adaptive EEG-Based Assistive Home & Cognitive Support System  
 **Institution:** FAST-NUCES Islamabad, Department of AI & Data Science  
 **Supervisor:** Dr. Adil Majeed  
 **Team:** Ali Farqaleet, Abdul Haseeb, Issa Sultan  
+
+**Live demo:** https://silentassist-production-0447147b.up.railway.app  
+Runs entirely in the browser (models included); press `H` for keys. Offline: open `POC/index.html` directly.
 
 ---
 
