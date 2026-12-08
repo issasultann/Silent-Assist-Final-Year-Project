@@ -92,16 +92,16 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
-          pytest -q -p no:cacheprovider \
+          pytest -q --tb=short -p no:cacheprovider \
             tests/test_preprocess.py \
             tests/test_dense_equivalence.py \
             tests/test_plus.py \
             tests/test_v2.py \
             tests/js_parity/dsp/test_dsp_parity.py
-          pytest -q -p no:cacheprovider tests/test_closedloop.py -k "not test_classic_posteriors_match_reported_accuracy"
-          pytest -q -p no:cacheprovider tests/test_errp_pipeline.py -k "not test_fast_lda_equals_sklearn"
-          pytest -q -p no:cacheprovider tests/test_errp_synth.py -k "not test_js_reference_parity"
-          pytest -q -p no:cacheprovider tests/test_export.py -k "test_common_format or test_b64_chunks_le_1000 or test_weights_sos_are_scipy"
+          pytest -q --tb=short -p no:cacheprovider tests/test_closedloop.py -k "not test_classic_posteriors_match_reported_accuracy"
+          pytest -q --tb=short -p no:cacheprovider tests/test_errp_pipeline.py -k "not test_fast_lda_equals_sklearn"
+          pytest -q --tb=short -p no:cacheprovider tests/test_errp_synth.py -k "not test_js_reference_parity"
+          pytest -q --tb=short -p no:cacheprovider tests/test_export.py -k "test_common_format or test_b64_chunks_le_1000 or test_weights_sos_are_scipy"
 
       - name: Generate Synthetic SFE-GAT Parity Reference & Verify Python-to-JS Stage Parity
         run: |

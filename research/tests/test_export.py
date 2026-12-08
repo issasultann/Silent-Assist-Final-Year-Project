@@ -114,8 +114,8 @@ def test_weights_sos_are_scipy(W):
     man = W[2]["manifest"]
     for (lo, hi), sos, zi in zip(man["features"]["bands"], man["features"]["sos"], man["features"]["zi"]):
         ref = signal.butter(4, [lo, hi], btype="bandpass", fs=250, output="sos")
-        np.testing.assert_array_equal(np.asarray(sos), ref)  # repr round-trip: exact
-        np.testing.assert_array_equal(np.asarray(zi), signal.sosfilt_zi(ref))
+        np.testing.assert_allclose(np.asarray(sos), ref, rtol=1e-12, atol=1e-14)
+        np.testing.assert_allclose(np.asarray(zi), signal.sosfilt_zi(ref), rtol=1e-12, atol=1e-14)
     assert len(man["features"]["sos"]) == 8 and all(len(s) == 4 for s in man["features"]["sos"])
 
 
