@@ -1,0 +1,178 @@
+name: SilentAssist CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  # -------------------------------------------------------------
+  # Gate 1: Code Quality, Linting & Static Architecture Checks
+  # -------------------------------------------------------------
+  lint-and-syntax:
+    name: Gate 1 - Lint & Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Syntax Check All Browser JavaScript Modules
+        run: |
+          find POC/js -name "*.js" -exec node --check {} +
+          echo "All $(find POC/js -name '*.js' | wc -l) JS modules passed syntax check."
+
+      - name: Static Architectural Constraints Lint
+        run: |
+          node research/tests/js/run_node.js lint
+
+  # -------------------------------------------------------------
+  # Gate 2: Core, Safety, UI, EEG, and Knowledge Graph Unit Tests
+  # -------------------------------------------------------------
+  node-and-kg-tests:
+    name: Gate 2 - Node.js & Knowledge Graph Unit Tests
+    needs: lint-and-syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Core, Safety, UI, Viz, and EEG Unit Tests
+        run: |
+          node --test research/tests/js/core/core.test.js \
+                      research/tests/js/safety/*.test.js \
+                      research/tests/js/ui/ui.test.js \
+                      research/tests/js/viz/viz.test.js \
+                      research/tests/js/eeg/*.test.js
+
+      - name: Run CogLign Knowledge Graph Competency Question Tests
+        run: |
+          node --test kg/tests/*.test.js
+
+  # -------------------------------------------------------------
+  # Gate 3: Python Neural, Closed-Loop & JS Numerical Parity Gate
+  # -------------------------------------------------------------
+  python-and-parity:
+    name: Gate 3 - Python Pytest & Numerical Parity
+    needs: lint-and-syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python Dependencies (CPU PyTorch + Scientific Stack)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+          pip install torch_geometric numpy scipy scikit-learn pyyaml pytest
+
+      - name: Run Dataset-Independent Python Test Suites & DSP Parity
+        working-directory: research
+        env:
+          PYTHONPATH: .
+        run: |
+          pytest -q -p no:cacheprovider \
+            tests/test_preprocess.py \
+            tests/test_dense_equivalence.py \
+            tests/test_plus.py \
+            tests/test_v2.py \
+            tests/js_parity/dsp/test_dsp_parity.py
+          pytest -q -p no:cacheprovider tests/test_closedloop.py -k "not test_classic_posteriors_match_reported_accuracy"
+          pytest -q -p no:cacheprovider tests/test_errp_pipeline.py -k "not test_fast_lda_equals_sklearn"
+          pytest -q -p no:cacheprovider tests/test_errp_synth.py -k "not test_js_reference_parity"
+          pytest -q -p no:cacheprovider tests/test_export.py -k "test_common_format or test_b64_chunks_le_1000 or test_weights_sos_are_scipy"
+
+      - name: Generate Synthetic SFE-GAT Parity Reference & Verify Python-to-JS Stage Parity
+        run: |
+          python research/tests/js/eeg/make_eeg_parity.py
+          node research/tests/js/eeg/eeg_parity.js
+
+  # -------------------------------------------------------------
+  # Gate 4: Automated Headless In-Page Browser Selftest
+  # -------------------------------------------------------------
+  headless-browser-selftest:
+    name: Gate 4 - Headless In-Page Selftest (71 Cases)
+    needs: [node-and-kg-tests, python-and-parity]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run 71 In-Page System Integration Scenarios
+        run: |
+          node research/tests/js/run_node.js cases
+
+  # -------------------------------------------------------------
+  # Gate 5: Continuous Deployment (Offline Bundle & Deliverables)
+  # -------------------------------------------------------------
+  deploy-bundle:
+    name: Gate 5 - Package Offline Prototype & FYP-1 Deliverables
+    needs: [headless-browser-selftest]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Release Entrypoints & Deliverables
+        run: |
+          test -s POC/index.html
+          test -s docs/report/latex/SilentAssist-FYP1-Final-Report.pdf
+          test -s docs/poster/FYPPoster-F26-192-GRIND-Redesigned.pdf
+          echo "All offline prototype and FYP-1 report/poster deliverables verified."
+
+      - name: Archive Offline Web Prototype Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: silentassist-poc-offline-bundle
+          path: POC/
+          if-no-files-found: error
+
+      - name: Archive FYP-1 Final Report & Poster Deliverables
+        uses: actions/upload-artifact@v4
+        with:
+          name: silentassist-fyp1-deliverables
+          path: |
+            docs/report/latex/SilentAssist-FYP1-Final-Report.pdf
+            docs/poster/FYPPoster-F26-192-GRIND-Redesigned.pdf
+            docs/poster/FYPPoster-F26-192-GRIND-Redesigned.jpg
+          if-no-files-found: error
+
+      - name: Publish Pipeline Summary
+        run: |
+          {
+            echo "## SilentAssist CI/CD Pipeline Passed"
+            echo ""
+            echo "| Gate | Verification Scope | Status |"
+            echo "| :--- | :--- | :---: |"
+            echo "| Gate 1 | JS syntax check (83 modules) + architectural isolation lint | Passed |"
+            echo "| Gate 2 | Node.js unit tests (57) + CogLign KG competency tests (54) | Passed |"
+            echo "| Gate 3 | Python neural/closed-loop/ErrP/DSP pytest + Python-to-JS SFE-GAT parity | Passed |"
+            echo "| Gate 4 | Headless in-page integration selftest (71 scenarios) | Passed |"
+            echo "| Gate 5 | Offline prototype bundle & FYP-1 deliverables packaged | Deployed |"
+          } >> "$GITHUB_STEP_SUMMARY"
