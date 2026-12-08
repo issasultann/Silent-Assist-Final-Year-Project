@@ -84,3 +84,9 @@
   #hz-next::after, #hz-prev::after, #hz-select::after, #hz-back::after { display: none; }
   .hz-field select { max-width: 200px; }
 }
+@media (max-width: 1359px) {
+  .hz-btn { padding: 0 9px; font-size: 13px; }
+  .hz-field { font-size: 12px; }
+  .hz-row { gap: 6px; }
+  .hz-field select { max-width: 180px; }
+}

@@ -59,7 +59,7 @@
 #sa-coglign { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--sp-3); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 #sa-graphs { display: flex; flex: 0 0 auto; min-height: 0; }
 #sa-kg-view, #sa-brain-view {
-  width: 100%; height: clamp(200px, 30vh, 280px); flex: 1 1 100%; min-width: 0;
+  width: 100%; height: clamp(150px, 24vh, 280px); flex: 1 1 100%; min-width: 0;
   padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--rim-hairline); border-radius: var(--r-panel); position: relative; overflow: hidden;
 }
 
@@ -84,7 +84,7 @@
     box-shadow: var(--rim-specular), var(--shadow-bento);
   }
   #sa-graphs { flex-direction: column; }
-  #sa-rail #sa-kg-view, #sa-rail #sa-brain-view {
+  #sa-rail[data-graph-tab] #sa-kg-view, #sa-rail[data-graph-tab] #sa-brain-view {
     width: 100%; height: auto; flex: 1 1 50%; visibility: visible; border-width: 1px; pointer-events: auto;
   }
   #cl-sparql > summary { display: none; }
@@ -97,4 +97,18 @@
   #sa-stage { overflow: visible; }
   #sa-graphs { flex-wrap: wrap; }
   #sa-harness #hz-expanded { display: none; }
+}
+/* Compact standard tier (1280-1359 wide, e.g. 1280x720 projectors) */
+@media (min-width: 1280px) and (max-width: 1359px) {
+  :root { --rail-w: 480px; }
+  #pill-voice { display: none; }   /* voice state is still announced and shown in the harness */
+  #sa-topbar { gap: 6px; }
+  .sa-pill { padding: 2px 10px; }
+  #btn-caregiver { padding: 0 var(--sp-3); }
+}
+@media (max-height: 760px) {
+  #sa-kg-view, #sa-brain-view { height: 140px; }
+  #sa-rail { gap: var(--sp-2); }
+  .cl-row { padding: 1px 0; }
+  .cl-fusion { margin: 2px 0 14px; }
 }

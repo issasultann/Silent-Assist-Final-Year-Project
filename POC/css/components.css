@@ -9,11 +9,11 @@
 /* Card: Apple-Home tile. DOM order is marker, title, sub, icon, meter; flex order puts the icon first. */
 .sa-card {
   position: relative; display: flex; flex-direction: column; gap: 6px;
-  min-height: var(--card-min-h); padding: 18px 20px 18px;
+  min-height: var(--card-min-h); padding: 16px 18px;
   background: var(--bg-surface); background-image: var(--glass-card); color: var(--text);
   border: 1px solid rgba(255, 255, 255, .09); border-radius: var(--r-card);
   box-shadow: var(--rim-specular), var(--shadow-card);
-  scroll-margin: 28px; transform: translateZ(0) scale(1);
+  scroll-margin: 28px 28px 110px; transform: translateZ(0) scale(1);
   transition: transform var(--dur-focus) var(--ease-spring), box-shadow var(--dur-focus) var(--ease-spring), border-color var(--dur-focus) ease, background-color var(--dur-focus) ease;
 }
 .sa-card.is-focused {
@@ -27,7 +27,7 @@
 .sa-card-meter { order: 2; }
 /* Refined capsule focus marker, top-right (text stays "● Focused" in the DOM) */
 .sa-focus-marker {
-  position: absolute; top: 18px; right: 18px; visibility: hidden; opacity: 0; transform: translateY(-3px);
+  position: absolute; top: 16px; right: 16px; visibility: hidden; opacity: 0; transform: translateY(-3px);
   padding: 2px 12px; border-radius: var(--r-pill); background: var(--focus-ring); color: var(--on-focus);
   font-size: var(--fs-marker); font-weight: 700; line-height: 1.4; letter-spacing: var(--track-body); white-space: nowrap;
   transition: opacity var(--dur-focus) var(--ease-spring), transform var(--dur-focus) var(--ease-spring);
@@ -40,7 +40,7 @@
 /* Icon squircle with live state */
 .sa-card-icon {
   position: relative; flex: 0 0 auto; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center;
-  width: 48px; height: 48px; margin-bottom: 6px; border-radius: 15px;
+  width: 44px; height: 44px; margin-bottom: 4px; border-radius: 14px;
   background: rgba(255, 255, 255, .07); color: var(--text-muted); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
   transition: background-color 320ms var(--ease-spring), color 320ms var(--ease-spring), box-shadow 320ms var(--ease-spring);
 }
@@ -86,6 +86,7 @@
 }
 #sa-alert:empty, #sa-alert.is-empty { display: none; }
 #sa-status {
+  position: sticky; bottom: 0; z-index: 2;   /* caption always visible; cards scroll beneath it */
   margin-top: auto; font-size: var(--fs-caption); line-height: var(--lh-body); min-height: calc(var(--fs-caption) * 1.4 + 2 * var(--sp-2));
   padding: var(--sp-2) 18px; border-radius: var(--r-panel); color: var(--text);
   background: var(--bg-raised); border: 1px solid rgba(255, 255, 255, .07); box-shadow: var(--rim-specular);
@@ -166,13 +167,13 @@ html[data-reduced-motion="true"] .sa-radar-dot { animation: none; }
 /* CogLign panel refinements: quiet labels, contained trace */
 .cl-heading { font-size: 15px; font-weight: 600; letter-spacing: var(--track-title); margin-bottom: 6px; }
 .cl-label, .cl-group-label { font-style: normal; color: var(--text-muted); }
-.cl-row { border-bottom-color: rgba(255, 255, 255, .07); padding: 3px 0; }
-.cl-group { border-left: 0; padding-left: 0; margin: 6px 0; }
+.cl-row { border-bottom-color: rgba(255, 255, 255, .07); padding: 2px 0; }
+.cl-group { border-left: 0; padding-left: 0; margin: 4px 0; }
 .cl-chip { border-width: 1px; padding: 0 10px; }
 .cl-trace { max-height: 116px; overflow: auto; background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, .06); font-size: 13px; line-height: 1.45; }
 .cl-decode { font-size: 13px; }
 /* Fusion meter: c = n x s against the policy thresholds */
-.cl-fusion { margin: 8px 0 18px; }
+.cl-fusion { margin: 4px 0 16px; }
 .cl-fu-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
 .cl-fu-k { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cl-fu-track { position: relative; height: 6px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .09); }
@@ -196,3 +197,5 @@ html[data-reduced-motion="true"] .sa-radar-dot { animation: none; }
 .sa-seg-btn:hover:not(.is-on) { color: var(--text); background: rgba(255, 255, 255, .04); }
 .sa-seg-btn.is-on { background: #3B4859; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); }
 .sa-seg-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
+.cl-group { grid-template-columns: auto auto minmax(0, 1fr); gap: 0 var(--sp-4); }
+.cl-group .cl-label { white-space: nowrap; }

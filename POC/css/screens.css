@@ -5,11 +5,13 @@
 #sa-screen-title { order: 0; } #sa-alert { order: 1; } #sa-observation { order: 2; } #sa-result { order: 3; }
 #sa-errp-scope { order: 3; } #sa-listbox { order: 4; } #sa-position { order: 5; } #sa-status { order: 7; }
 #sa-app[data-screen="S5"][data-substate="outcome"] #sa-alert { display: none; }
-#sa-app[data-screen="S5"] .sa-card { min-height: 112px; }
+#sa-app[data-screen="S5"] .sa-card { min-height: 0; padding-top: 14px; padding-bottom: 14px; }
+#sa-app[data-screen="S5"] .sa-card-icon { display: none; }
+#sa-app[data-screen="S5"] .sa-focus-marker { top: 12px; right: 12px; }
 
 /* S5 result */
 #sa-result {
-  display: flex; flex-direction: column; gap: var(--sp-2); padding: 18px 22px; margin: 0 var(--listbox-pad);
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; margin: 0 var(--listbox-pad);
   background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--r-card); box-shadow: var(--rim-specular);
 }
 #sa-result-errp { order: 0; font-size: 22px; font-weight: 600; color: var(--danger); }
@@ -36,4 +38,14 @@
   background: var(--bg-surface); border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--r-panel);
 }
 .sa-scope-canvas { width: 100%; height: 100%; display: block; }
-@media (max-height: 720px) { #sa-app[data-screen="S5"] #sa-errp-scope { height: 150px; } }
+@media (max-height: 820px) {
+  #sa-app[data-screen="S5"] #sa-errp-scope[data-scope="errp"] { height: 132px; }
+  #sa-app[data-screen="S5"] .sa-result-note { display: none; }   /* raw metadata stays in the DOM; shown on taller screens */
+  #sa-app[data-screen="S5"] #sa-stage { gap: var(--sp-2); }
+  #sa-app[data-screen="S5"] #sa-screen-title { font-size: 28px; }
+}
+#sa-app[data-screen="S5"] #sa-position { display: none; }   /* the caption already reads "n of N" */
+@media (max-height: 760px) {
+  #sa-app[data-screen="S5"] #sa-screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* visually hidden, still announced */
+  #sa-app[data-screen="S5"] #sa-errp-scope[data-scope="errp"] { height: 120px; }
+}
