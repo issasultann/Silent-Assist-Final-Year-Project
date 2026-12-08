@@ -2,7 +2,7 @@
 
 \section{Proposal Feedback Summary}
 
-At the FYP-1 proposal defence (11 September 2026), the panel approved the scope with five directives: (1) eliminate open-loop actuation errors; (2) keep the MI vocabulary minimal; (3) ground devices in a formal home ontology; (4) gate hazardous commands (e.g.\ HVAC extremes); and (5) verify the published baseline and test automatically. At the mid-term evaluation (15 October 2026), the supervisor and panel added Form~10 actions A1--A4: align report/code/paper deviations, close the accuracy gap, display room/light/state in the UI, and contact the SFE-GAT authors.
+At the FYP-1 proposal defence (Mon, 14 September 2026; Project \texttt{F26-192-GRIND}), the panel approved the scope with minor modifications (Form~10 action A1: define the set of controlled activities and actions, and fix the movement vocabulary) alongside five operational directives: (1) eliminate open-loop actuation errors; (2) keep the MI vocabulary minimal; (3) ground devices in a formal home ontology; (4) gate hazardous commands (e.g.\ HVAC extremes); and (5) verify the published baseline and test automatically. At the mid-term evaluation (Wed, 4 November 2026; Project \texttt{F26-192-GRIND}), no specific panel feedback was provided (Form~10 action A2), while supervisor reviews added Form~10 actions A3--A6: align report/code/paper deviations, close the accuracy gap, display room/light/state in the UI, and contact the SFE-GAT authors.
 
 \section{Proposal Action Register}
 
@@ -27,16 +27,16 @@ Tables~\ref{tab:proposal-register} and~\ref{tab:midterm-actions} summarise actio
 
 \begin{table}[H]
 \centering\footnotesize
-\caption{Mid-term Form 10 actions summary (full register: Appendix~\ref{app:action}).}
+\caption{Supervisor review Form 10 actions summary (full register A1--A6: Appendix~\ref{app:action}).}
 \label{tab:midterm-actions}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}Y>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{3.3cm}Y>{\raggedright\arraybackslash}p{2.5cm}@{}}
 \toprule
 \textbf{ID} & \textbf{Action} & \textbf{What we did} & \textbf{Status}\\
 \midrule
-A1 & Report/code alignment & Aligned methods, deviations (Table~\ref{tab:deviations}), and scripted run-folder tables. & Done\\
-A2 & Close decoder gap & SD: 79.89\% ens.\ / 79.97\% hybrid vs.\ 77.70\% ($p=0.250$); single 75.24\%. LOSO closed to 66.31\% with $\sim$10\,min calibration (\S\ref{sec:calibration}). & Done (SD); calib.\ for LOSO\\
-A3 & Room/light/state UI & Light cards show ON/OFF; hub shows active count; room selector visible. & Done\\
-A4 & Email SFE-GAT authors & Emailed 16 Oct 2026; no reply by 8 Dec 2026; ambiguities logged. & Done (no reply)\\
+A3 & Report/code alignment & Aligned methods, deviations (Table~\ref{tab:deviations}), scripted run-folder tables, and Form~13 disclosure. & Done\\
+A4 & Close decoder gap & SD: 79.89\% ens.\ / 79.97\% hybrid vs.\ 77.70\% ($p=0.250$); single 75.24\%. LOSO closed to 66.31\% with $\sim$10\,min calibration (\S\ref{sec:calibration}). & Done (SD); calib.\ for LOSO\\
+A5 & Room/light/state UI & Light cards show ON/OFF; hub shows active count; room selector visible. & Done\\
+A6 & Email SFE-GAT authors & Emailed 16 Oct 2026; no reply by 8 Dec 2026; ambiguities logged. & Done (no reply)\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -47,7 +47,7 @@ FYP-1 executed two evidence-gated iterations, with FYP-2 planned as Iterations~3
 
 \section{Iteration 1 Plan}
 
-Iteration~1 (September--15 October 2026) planned and delivered five milestones by mid-term: (1) SFE-GAT replication harness across all 9 IV-2a subjects, (2) cross-session ErrP pipeline on BNCI 013-2015, (3) in-browser CogLign KG and SPARQL engine, (4) six-screen offline prototype with caregiver dashboard and audit chain, and (5) automated Python/Node test suites (Chapter~\ref{ch:iter1}).
+Iteration~1 (September--October 2026) planned and delivered five milestones ahead of the mid-term evaluation: (1) SFE-GAT replication harness across all 9 IV-2a subjects, (2) cross-session ErrP pipeline on BNCI 013-2015, (3) in-browser CogLign KG and SPARQL engine, (4) six-screen offline prototype with caregiver dashboard and audit chain, and (5) automated Python/Node test suites (Chapter~\ref{ch:iter1}).
 
 \section{Iteration 2 Plan}
 
@@ -102,9 +102,9 @@ Issa Sultan (23i-2596) & MI decoder research (shared); browser prototype (\textt
 \toprule
 \textbf{Date (2026)} & \textbf{Milestone} & \textbf{Evidence}\\
 \midrule
-11 Sep & Proposal defence approved (5 directives) & Table~\ref{tab:proposal-register}\\
+14 Sep & Proposal defence approved with minor modifications (Form~10 A1; 5 directives) & Table~\ref{tab:proposal-register}, App.~\ref{app:action}\\
 14 Oct & SFE-GAT replication (35.68\%) \& ErrP cross-session (0.710 BA) & \texttt{docs/replication.md}, \texttt{docs/errp.md}\\
-15 Oct & Mid-term evaluation; actions A1--A4 issued & Form~10 (Appendix~\ref{app:action})\\
+4 Nov & Mid-term evaluation (Form~10 A2; no specific feedback) \& supervisor actions A3--A6 & Form~10 (Appendix~\ref{app:action})\\
 5--6 Dec & Laptop SFE-GAT+ (66.42\% / 71.75\% hybrid) \& Closed-loop config & \texttt{research/runs/*-improve-*}, \texttt{closedloop.yaml}\\
 6--7 Dec & GPU run 1: selection, SD, LOSO, ablations (657 jobs) & \texttt{research/runs/cloud-v1/}\\
 7--8 Dec & GPU run 2: new-user calibration (540 jobs) \& Final report & \texttt{research/runs/cloud-v2/}, this document\\

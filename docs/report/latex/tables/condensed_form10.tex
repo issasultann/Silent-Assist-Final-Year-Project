@@ -1,11 +1,24 @@
-% Compact portrait Form 10 action register with resolved team dates and metadata
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}
+% Official 8-column Form 10 Panel Action Register (FYP Handbook p. 45) for Project F26-192-GRIND
+\begingroup\scriptsize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.90cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.50cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{0.80cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.00cm}@{}}
+\caption{Form 10 -- Panel Action Register (Project \texttt{F26-192-GRIND}).}\label{tab:form10}\\
 \toprule
-\textbf{ID} & \textbf{Raised at} & \textbf{Required action} & \textbf{Owner(s) \& Status} & \textbf{Evidence link / note} & \textbf{Panel status}\\
+\textbf{Action ID} & \textbf{Raised at} & \textbf{Required action / criticism} & \textbf{Owner(s)} & \textbf{Due by} & \textbf{Status} & \textbf{Evidence link / note} & \textbf{Panel status} \\
 \midrule
-A1 & Mid-term review (15 Oct 2026) & Better report alignment with base paper and code & Abdul Haseeb $\cdot$ \textbf{Done} & Methods, deviations (Table~\ref{tab:deviations}), scripted tables from run folders (App.~\ref{app:repository}), and Form~5 disclosure (Table~\ref{tab:tools}) aligned with code. & {[panel]}\\
-A2 & Mid-term review (15 Oct 2026) & Get closer to base paper's results & All members $\cdot$ \textbf{Done} (SD); LOSO needs calib. & SD path: 35.68\% $\rightarrow$ 66.42\% (CPU) $\rightarrow$ 79.89\% ens.\ / 79.97\% hybrid (GPU, 6/9 above paper, $p=0.250$); single model 75.24\%. Few-shot $k=20$ ($\sim$10\,min) reaches 66.31\% vs 66.59\% LOSO. & {[panel]}\\
-A3 & Mid-term review (15 Oct 2026) & Show room, light name, and ON/OFF state in UI & Issa Sultan $\cdot$ \textbf{Done} & Lights screen shows ON/OFF per fixture; home hub shows active count; context panel displays and switches active room. & {[panel]}\\
-A4 & Mid-term review (15 Oct 2026) & Email base paper's authors for exact parameters & Team $\cdot$ \textbf{Done} (no reply) & Email sent to SFE-GAT corresponding author on 16 Oct 2026 (record archived); no reply as of 8 Dec 2026; ambiguities logged in \texttt{docs/replication.md}. & {[panel]}\\
+\endfirsthead
+\toprule
+\textbf{Action ID} & \textbf{Raised at} & \textbf{Required action / criticism} & \textbf{Owner(s)} & \textbf{Due by} & \textbf{Status} & \textbf{Evidence link / note} & \textbf{Panel status} \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\textit{continued on the next page}} \\
+\endfoot
 \bottomrule
-\end{tabularx}
+\endlastfoot
+A1 & Proposal Defense (Mon, 14 Sep 2026, \texttt{F26-192-GRIND}) & Decision: Approved with Minor Modifications --- ``Define the set of activities your system will be controlling. Define your actions\dots\ Fix movement.'' & All members & Mid Eval.\ / FYP-1 Final & \textbf{Done} & Fixed 4-token MI movement vocabulary (Right Hand$\rightarrow$NEXT, Left Hand$\rightarrow$PREVIOUS, Both Feet$\rightarrow$SELECT, Tongue$\rightarrow$BACK); defined controlled home activities (Lights, Fans, AC with 18--30\,\textdegree C guard, TV \& Media, 4 Presets) \& CogLign actions (\texttt{POC/js/input/tokenbus.js}, \texttt{kg/silentassist.ttl}, \texttt{README.md}). & {[panel]} \\
+A2 & Mid Evaluation (Wed, 4 Nov 2026, \texttt{F26-192-GRIND}) & ``No specific feedback was provided.'' & All members & FYP-1 Final & \textbf{Done} & No specific panel changes requested; team proceeded with Iteration~2 GPU runs (\texttt{cloud-v1/v2}), closed-loop evaluation (\texttt{SilentAssist-CL}), 320 automated tests, CI/CD, and Railway live demo. & {[panel]} \\
+A3 & Supervisor Review, FYP-1 & Better report alignment with base paper and code & Abdul Haseeb Siddiqui & FYP-1 Final & \textbf{Done} & Methods, deviations (Table~\ref{tab:deviations}), scripted run-folder tables (App.~\ref{app:repository}), and Form~13 tool disclosure (Table~\ref{tab:tools}, Table~\ref{tab:form13}) aligned with code. & {[panel]} \\
+A4 & Supervisor Review, FYP-1 & Get closer to the base paper's results & All members & FYP-1 Final & \textbf{Done} & SD met; LOSO via calibration. SD progression: 35.68\% $\rightarrow$ 66.42\% (CPU) $\rightarrow$ 79.89\% ens.\ / 79.97\% hybrid (GPU, 6/9 above paper, $p=0.250$); single model 75.24\%; $\sim$10\,min $k=20$ calibration reaches 66.31\% vs.\ 66.59\% LOSO. & {[panel]} \\
+A5 & Supervisor Review, FYP-1 & Improve UI: show room, light name, and ON/OFF state & Issa Sultan & FYP-1 Final & \textbf{Done} & Lights screen shows ON/OFF per fixture; Hub shows active count (``1 Active of 3''); context panel displays \& switches active room (\texttt{POC/js/ui/}). & {[panel]} \\
+A6 & Supervisor Review, FYP-1 & Email the base paper's authors for exact parameters & All members & FYP-1 Final & \textbf{Done} & No reply yet: email sent to SFE-GAT corresponding author on 16 Oct 2026 (record archived); no reply by 8 Dec 2026; ambiguities logged in \texttt{docs/replication.md}. & {[panel]} \\
+\end{xltabular}
+\endgroup
