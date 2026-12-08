@@ -1,0 +1,23 @@
+\chapter{Detailed Requirements}\label{app:requirements}
+
+Table~\ref{tab:trace} traces every project objective (Table~\ref{tab:objectives}) to its functional/non-functional requirements (Chapter~\ref{ch:requirements}), implementing modules (Table~\ref{tab:modules}), and verification evidence.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Requirements traceability matrix from objectives to requirements, modules, and evidence.}
+\label{tab:trace}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.2cm}Y@{}}
+\toprule
+\textbf{Obj.} & \textbf{Requirements} & \textbf{Modules} & \textbf{Verification evidence}\\
+\midrule
+O1 & FR-02, FR-03 & M1 & Table~\ref{tab:replication}; \texttt{docs/replication.md}; parity tests\\
+O2 & FR-03, FR-16 & M1 & Tables~\ref{tab:cpu-sd}, \ref{tab:gpu-sd}, \ref{tab:gpu-stats}, \ref{tab:abl-gpu}; \texttt{research/runs/}\\
+O3 & FR-08 & M2 & Table~\ref{tab:errp}; \texttt{docs/errp.md}; \texttt{test\_errp\_pipeline.py}\\
+O4 & FR-04, FR-05, FR-10 & M3 & \texttt{kg/tests/} (16 competency questions, 54 tests)\\
+O5 & FR-06, FR-07, FR-09, FR-11, FR-12 & M4, M5 & Policy, episode, rollback, and audit tests; NFR-03, NFR-04\\
+O6 & FR-15, FR-16 & M1--M5 (res.) & Table~\ref{tab:cl}; \texttt{test\_closedloop.py}\\
+O7 & FR-01, FR-13, FR-14 & M6 \& all & 320 passing tests; NFR-02, NFR-06, AC-1--AC-7\\
+O8 & FR-15 & M1 (res.) & Tables~\ref{tab:loso}, \ref{tab:calib}, \ref{tab:calib-cl}\\
+\bottomrule
+\end{tabularx}
+\end{table}

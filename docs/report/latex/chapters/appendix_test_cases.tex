@@ -1,0 +1,43 @@
+\chapter{Detailed Test Cases}\label{app:tests}
+
+Table~\ref{tab:testfiles} catalogues the automated test files executed on 8 December 2026 (320 passed, 1 documented expected failure across 321 tests, plus 83 static lint checks).
+
+\begingroup\scriptsize\renewcommand{\arraystretch}{1.02}
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X@{}}
+\caption{Automated test files and verified behaviours.}\label{tab:testfiles}\\
+\toprule
+\textbf{Test file} & \textbf{Verified behaviour}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Test file} & \textbf{Verified behaviour}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l}{\textit{Python: \texttt{pytest research/tests} (138 passed, 1 documented xfail)}}\\
+\texttt{test\_preprocess.py} & Filter/window invariants, channel order, trial shapes.\\
+\texttt{test\_dense\_equivalence.py} & Dense SFE-GAT matches PyTorch Geometric implementation.\\
+\texttt{test\_sfegat\_parity.py} & Exported SFE-GAT weights match PyTorch logits ($\leq 9.77\times10^{-15}$).\\
+\texttt{test\_sfegat\_plus\_parity.py}, \texttt{test\_plus.py} & SFE-GAT+ shapes, parameter counts, and browser parity.\\
+\texttt{test\_errp\_*.py} & 72-feature ErrP pipeline, shrinkage LDA, Platt scaling, $t^*$, documented short-window filter xfail.\\
+\texttt{test\_export.py} & Browser weight/trial bundle format and integrity.\\
+\texttt{test\_closedloop.py} & 37-goal shortest-path map, KG prior, simulation, baseline reproduction.\\
+\texttt{test\_v2.py} & Few-shot sampling, label-free AdaBN, ensemble trial counts.\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Node.js prototype: \texttt{node --test research/tests/js} (57 passed)}}\\
+\texttt{core/core.test.js} & Event bus, store, clock, reset, deterministic script loading.\\
+\texttt{eeg/eeg.test.js}, \texttt{plus.test.js} & DSP filters, PLV graph, features, decoder parity vs.\ Python.\\
+\texttt{safety/errp.test.js}, \texttt{episode.test.js} & ErrP threshold, action episodes, confirmation, caregiver approvals.\\
+\texttt{safety/rollback.test.js}, \texttt{audit.test.js} & State rollback, 2nd-best retry, SHA-256 chain tamper localisation.\\
+\texttt{ui/ui.test.js}, \texttt{viz/viz.test.js} & Screens, focus, captions, visualisations, module isolation rules.\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Knowledge graph: \texttt{node --test kg/tests} (54 passed)}}\\
+\texttt{load.test.js}, \texttt{cq.test.js} & 466/515 triples loaded; all 16 competency questions (canonical 0.94).\\
+\texttt{resolver.test.js}, \texttt{mirror.test.js} & Candidate scores (0.94/0.88/0.38), no-op rejection, live state mirror.\\
+\texttt{policy.test.js} & EXECUTE, CONFIRM, REJECT, CAREGIVER, and 18--30\,\textdegree C thermal rule.\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{In-page self-tests: \texttt{run\_node.js cases} (71 passed)}}\\
+\texttt{POC/js/selftest/cases/} & Full bus scenarios: navigation, decoding, rollback, AC 17\,\textdegree C approval, audit, speech.\\
+\end{xltabular}
+\endgroup

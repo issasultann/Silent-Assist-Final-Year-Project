@@ -1,0 +1,29 @@
+\chapter{Repository and Contribution Evidence}\label{app:repository}
+
+\paragraph{Repository.} All source code, experiment logs, design records, and report sources are hosted in Git at
+\begin{center}\url{https://github.com/issasultann/Silent-Assist-Final-Year-Project.git}\end{center}
+(superseding the mid-term mirror \url{https://github.com/HassiSiddiqui/FYP}). Panel inspection artefacts include timestamped pre-registrations (\texttt{docs/improving-results.md}), ADRs (\texttt{docs/adr/}), audit reports (\texttt{docs/replication.md}, \texttt{docs/errp.md}), viva study guide (\texttt{docs/STUDY-GUIDE.md}), and 8 December 2026 test outputs.
+
+\paragraph{Contribution evidence.} Module ownership follows Table~\ref{tab:responsibilities} (Abdul Haseeb Siddiqui: closed-loop evaluation \& report; Ali Farqaleet: ErrP, CogLign KG \& policy; Issa Sultan: browser prototype \& UI; motor-imagery decoder research shared across all three). Form~11 (Individual Contribution Adjustment) is left to the panel at defence if any multiplier adjustment is warranted.
+
+\paragraph{Reproducibility and report build.} Table~\ref{tab:commands} links each major result to its command (run from \texttt{research/}) and logged run folder. This LaTeX report builds via \texttt{docs/report/latex/build.ps1} (preferring portable TinyTeX in \texttt{tools/tex/} and falling back cleanly to \texttt{pdflatex}/\texttt{bibtex} on \texttt{PATH} such as MiKTeX).
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{Primary reproducibility commands (from \texttt{research/}) and run folders.}
+\label{tab:commands}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.0cm}Y@{}}
+\toprule
+\textbf{Result} & \textbf{Command} & \textbf{Run folder / output}\\
+\midrule
+Classic \& CPU pipeline & \texttt{improve\_results.py --kind classic}; \texttt{improve\_pipeline.sh} & \texttt{20261205-143254-improve-classic}, \texttt{*-improve-\{cv-select,sd-final,loso-final,sd-ablation\}}\\
+CPU pretrain+FT & \texttt{improve\_stage5.sh} & \texttt{20261206-\{030132,031547,115649\}-improve-ft*}\\
+Closed loop (CPU/GPU) & \texttt{closedloop\_eval.py} (\texttt{closedloop.yaml} / \texttt{closedloop\_gpu.yaml}) & \texttt{20261206-120900-closedloop-main}, \texttt{20261207-044120-closedloop-gpu}\\
+Post-hoc diagnostics & \texttt{closedloop\_diagnostics.py}; \texttt{loso\_boost.py} & \texttt{20261206-121304-*}, \texttt{20261207-044322-*}, \texttt{loso-boost*}\\
+GPU run 1 (657 jobs) & \texttt{cloud\_pipeline.sh}; \texttt{verify\_cloud\_runs.py --expect v1} & \texttt{runs/cloud-v1/runs/} (0 verification errors)\\
+GPU run 2 (540 jobs) & \texttt{cloud\_pipeline\_v2.sh}; \texttt{calibration\_v2.py} & \texttt{runs/cloud-v2/runs/}, \texttt{20261208-023433-calibration-v2}\\
+ErrP detector & \texttt{python -m errp.evaluate} & \texttt{errp-B-slda-20261014-160835-36b562d0}\\
+Figures \& tests & \texttt{make\_report\_figures.py --print}; \texttt{pytest}; \texttt{node --test} & \texttt{docs/report/figures/}; 320 pass, 1 xfail\\
+\bottomrule
+\end{tabularx}
+\end{table}
