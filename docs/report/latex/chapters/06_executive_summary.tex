@@ -1,0 +1,32 @@
+\chapter*{Executive Summary}
+\addcontentsline{toc}{chapter}{Executive Summary}
+\markboth{\MakeUppercase{Executive Summary}}{\MakeUppercase{Executive Summary}}
+
+People with advanced ALS, high spinal cord injury, or brainstem stroke often retain full cognition while losing speech, limb, and gaze control. Non-invasive motor-imagery (MI) BCIs remove muscular dependency, yet single-trial accuracies of 65--80\% still miss one command in four or five---turning open-loop actuation into a safety and frustration hazard. \textbf{SilentAssist} solves this with a closed-loop three-pillar architecture (Figure~\ref{fig:system}): (1) a \textbf{four-token MI vocabulary} (NEXT, PREVIOUS, SELECT, BACK); (2) \textbf{CogLign}, a SAREF/BOT smart-home knowledge graph and risk-tiered policy; and (3) single-trial \textbf{ErrP feedback} (0.2--0.7\,s) that undoes errors, retries the second-best token, and shields habit learning.
+
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=2pt]
+  \item \textbf{Honest replication \& recovery:} Paper-literal SFE-GAT scored \textbf{35.68\%} vs.\ \textbf{77.70\%} reported (fixed band-power ceiling). Learned FIR/spatial features, Euclidean Alignment, and GAE loss lifted CPU SFE-GAT+ to \textbf{66.42\%} (\textbf{71.75\%} hybrid), and pre-registered Kaggle GPU ATC-dual SFE-GAT+ reached \textbf{79.89\%} (5-seed ensemble) and \textbf{79.97\%} (hybrid; 6/9 subjects above paper, $p=0.250$, n.s.; single \textbf{75.24\%}).
+  \item \textbf{Closed-loop gains (simulation):} Pairing calibrated posteriors with CogLign and BNCI 013-2015 ErrPs (\textbf{0.710} BA, \textbf{0.780} AUC) lifts goal success from \textbf{85.02\% to 95.80\%} (CPU) and reaches \textbf{99.33--99.55\%} with low-FPR ErrP detectors (\texttt{S01}/\texttt{S03}) on GPU---proving two safety rules against un-gated priors and noisy detectors.
+  \item \textbf{New-user readiness \& offline POC:} $\sim$10\,min calibration ($k=20$/class) brings single-model ATCNet to \textbf{66.31\%} (matching 66.59\% LOSO). A six-screen offline prototype (\texttt{POC/index.html}) with caregiver gating and SHA-256 logging passes \textbf{320} tests (1 documented xfail).
+\end{itemize}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.05}
+\caption{SilentAssist at a glance (FYP-1 final).}
+\label{tab:glance}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}Y>{\raggedright\arraybackslash}p{2.3cm}@{}}
+\toprule
+\textbf{Objective} & \textbf{Measured Result} & \textbf{Status}\\
+\midrule
+Base-paper replication & 35.68\% vs.\ 77.70\% reported; feature bottleneck diagnosed & Done (not repro.)\\
+Decoder improvement & 79.97\% GPU hybrid (6/9 above paper, $p=0.250$); single 75.24\% & Done (n.s.)\\
+ErrP detection & Cross-session 0.710 $\pm$ 0.092 BA, 0.780 $\pm$ 0.099 AUC (target 0.645) & Done\\
+KG \& safety policy & 466 triples (515 inferred), 16/16 CQs (0.29\,ms), thermal guard & Done\\
+Closed loop (CL) & Goal success 85.02\% $\rightarrow$ 95.80\% CPU; 96.52\% $\rightarrow$ 98.35\% GPU (sim.) & Done (sim.)\\
+New-user calibration & $\sim$10\,min ($k=20$) $\rightarrow$ 66.31\% (paper LOSO: 66.59\%) & Partly (offline)\\
+Offline prototype & 6 patient screens, caregiver dashboard, hash-chained log; 320 checks & Done\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+FYP-2 transitions from replayed EEG and software devices to a live EEG bridge, smart plugs, and supervised trials (Ch.~\ref{ch:plan}).

@@ -1,0 +1,15 @@
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+People with severe paralysis from amyotrophic lateral sclerosis (ALS), spinal cord injury or brainstem stroke often remain fully aware, yet lose every reliable way of acting on their surroundings. A brain--computer interface (BCI) that decodes imagined movements from scalp EEG could give them back simple control of their home. In practice, however, such decoders get roughly one command in four or five wrong, and a wrong command that switches the wrong device is hard to undo for someone who cannot move.
+
+SilentAssist addresses this with three ideas. A vocabulary of only four imagined movements (right hand, left hand, both feet, tongue) navigates a structured interface. A smart-home knowledge graph records which actions make sense in the current room and state. And error-related potentials (ErrPs), the brain's automatic reaction to an unexpected outcome, let the system notice its own mistakes and undo them.
+
+In FYP-1 we first replicated the project's base paper, the graph-attention decoder SFE-GAT. It did not reproduce: 35.68\% against the reported 77.70\% on BCI Competition IV-2a. We traced the gap to its node features and built SFE-GAT+. Its GPU version, ATC-dual SFE-GAT+, reaches 79.89\% as a five-seed ensemble and 79.97\% when fused with a Riemannian model. That is above the paper on six of nine subjects, but not significantly, and a single model (75.24\%) remains below it.
+
+We then built SilentAssist-CL, a closed loop that combines the decoder with Bayesian intent inference over a knowledge-graph prior and with ErrP feedback. In a simulation driven by real decoder outputs and real ErrP error rates, it raises goal success from 85.02\% to 95.80\% with the laptop decoder. It also makes a brand-new user's first session workable: about ten minutes of calibration data bring single-trial accuracy level with the paper's calibration-free number.
+
+An offline browser prototype demonstrates the interface, the knowledge graph, the safety policy and the tamper-evident audit log; 320 automated checks pass. FYP-2 will replace replayed recordings with a live headset and evaluate the system with users.
+
+\vspace{6pt}
+\noindent\textbf{Keywords:} brain--computer interface, motor imagery, graph neural network, error-related potential, knowledge graph, assistive technology.
