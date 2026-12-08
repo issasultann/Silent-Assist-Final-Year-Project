@@ -1,0 +1,18 @@
+{
+  "variant": "eegnet_long_k10",
+  "kind": "fs",
+  "subject": 1,
+  "seed": 0,
+  "fold": null,
+  "params": 2164,
+  "seconds": 0.6,
+  "device": "cuda:0",
+  "accuracy": 0.7222222222222222,
+  "correct": 208,
+  "precision_macro": 0.7175260190283009,
+  "f1_macro": 0.6972700365772111,
+  "kappa": 0.6296296296296297,
+  "n": 288,
+  "train_acc_eval": 0.925,
+  "shots": 10
+}

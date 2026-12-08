@@ -1,0 +1,6 @@
+{"epoch": 1, "train_loss": 1.286431574821472, "train_acc": 0.475}
+{"epoch": 10, "train_loss": 1.236581802368164, "train_acc": 0.4}
+{"epoch": 20, "train_loss": 1.0976348876953126, "train_acc": 0.5875}
+{"epoch": 30, "train_loss": 1.184850811958313, "train_acc": 0.5125}
+{"epoch": 40, "train_loss": 1.1687964916229248, "train_acc": 0.5125}
+{"epoch": 50, "train_loss": 1.0704582452774047, "train_acc": 0.6125}

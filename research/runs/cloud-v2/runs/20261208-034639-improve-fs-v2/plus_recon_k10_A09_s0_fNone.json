@@ -1,0 +1,23 @@
+{
+  "variant": "plus_recon_k10",
+  "kind": "fs",
+  "subject": 9,
+  "seed": 0,
+  "fold": null,
+  "params": 256780,
+  "seconds": 3.9,
+  "device": "cuda:1",
+  "accuracy": 0.75,
+  "correct": 216,
+  "precision_macro": 0.7560644776813616,
+  "f1_macro": 0.7494487159298721,
+  "kappa": 0.6666666666666667,
+  "n": 288,
+  "train_acc_eval": 1.0,
+  "shots": 10,
+  "keep_fractions": [
+    0.9387305857894093,
+    0.8959276018099548,
+    0.8623782153193917
+  ]
+}
