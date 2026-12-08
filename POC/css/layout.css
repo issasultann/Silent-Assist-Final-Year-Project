@@ -110,3 +110,21 @@
 #sa-coglign { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); padding-bottom: 20px; }
 #cl-sparql-text:empty { display: none; }
 @media (min-width: 1800px) and (min-height: 900px) { #sa-coglign { -webkit-mask-image: none; mask-image: none; } }
+
+/* Graph zoom: the live view is lifted into a centred sheet over a dimmed page */
+#sa-kg-view.is-zoomable, #sa-brain-view.is-zoomable { cursor: zoom-in; transition: background-color 200ms var(--ease-apple); }
+#sa-kg-view.is-zoomable:hover, #sa-brain-view.is-zoomable:hover { background-color: var(--bg-raised); }
+#sa-graph-scrim {
+  position: fixed; inset: 0; z-index: 29; background: rgba(0, 0, 0, .62);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: sa-fade 240ms var(--ease-apple) backwards;
+}
+@keyframes sa-fade { from { opacity: 0; } }
+#sa-rail #sa-kg-view.is-zoomed, #sa-rail #sa-brain-view.is-zoomed {
+  position: fixed; inset: 7vh max(10vw, calc(50vw - 640px)); z-index: 30; width: auto; height: auto;
+  padding: 28px 32px; border: 0; border-radius: 28px; background: var(--bg-raised); visibility: visible; pointer-events: auto;
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9); cursor: zoom-out; animation: sa-sheet 380ms var(--ease-spring) backwards;
+}
+.is-zoomed .kv-card, .is-zoomed .bv-card { gap: 10px; font-size: 15px; }
+#sa-graphs .is-zoomed .kv-head, #sa-graphs .is-zoomed .bv-head { font-size: 22px; letter-spacing: var(--track-title); }
+#sa-graphs .is-zoomed .bv-chip { font-size: 14px; padding: 2px 10px; }
+#sa-graphs .is-zoomed .kv-notes, #sa-graphs .is-zoomed .bv-caption, #sa-graphs .is-zoomed .bv-status { font-size: 14px; -webkit-line-clamp: unset; display: block; max-width: 900px; }

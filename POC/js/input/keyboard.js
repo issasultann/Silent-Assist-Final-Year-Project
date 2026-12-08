@@ -40,6 +40,9 @@
     if (closest(e.target, 'input,select,textarea')) return { kind: 'native', reason: 'form-field' };
     if (e.repeat) return { kind: 'ignored', reason: 'repeat', prevent: !!PREVENT[key] };
     if (isDash) return { kind: 'dashboard' };
+    // A zoomed graph covers the patient screen: tokens pause until it closes (Esc closes it, see rail-tabs)
+    var de = root.document && root.document.documentElement;
+    if (de && de.hasAttribute && de.hasAttribute('data-graph-zoom')) return { kind: 'ignored', reason: 'graph-zoom', prevent: !!PREVENT[key] };
     if ((key === 'Enter' || key === ' ' || key === 'Spacebar') && dashboardOpen()) {
       var btn = closest(e.target, 'button');
       if (btn) return { kind: 'native', reason: 'dashboard-button' };
