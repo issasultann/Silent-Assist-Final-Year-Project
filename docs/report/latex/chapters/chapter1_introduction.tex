@@ -1,0 +1,127 @@
+\chapter{Introduction and Project Vision}\label{ch:intro}
+
+\section{Project Overview}
+
+\textbf{SilentAssist} is an offline-first, closed-loop assistive home-control system for individuals with severe motor impairment. Wearing a non-invasive scalp EEG cap, the user imagines four movements---right hand (\texttt{NEXT}), left hand (\texttt{PREVIOUS}), both feet (\texttt{SELECT}), or tongue (\texttt{BACK})---to operate lights, fans, air conditioning, and television. Rather than assuming a near-perfect EEG decoder, SilentAssist is engineered for real-world decoder fallibility by unifying three pillars: (1) a \textbf{four-token MI decoder} (SFE-GAT+ and ATC-dual SFE-GAT+); (2) \textbf{CogLign}, a SAREF/BOT smart-home knowledge graph with risk-tiered policy gating; and (3) single-trial \textbf{ErrP feedback} that catches errors within 0.2--0.7\,s, reverses state, retries the second-best token, and prevents corrupted habit learning---delivering 95.80--99.55\% simulated goal success from imperfect single-trial decoding.
+
+\section{Problem Statement}
+
+Advanced ALS, high spinal cord injury, and brainstem stroke leave cognition intact while severing speech and voluntary movement. Existing aids fail under progressive paralysis: mechanical switches require residual force, eye-gaze trackers cause ocular fatigue, and voice assistants fail when speech degrades while streaming private audio to the cloud. Non-invasive MI BCIs remove muscular dependency, yet three barriers block domestic adoption: one-class-per-device schemes do not scale, decoders ignore room and hazard context, and \textbf{open-loop} execution turns every 65--80\% error into an irreversible physical mistake.
+
+\begin{keybox}[Problem statement]
+Design and evaluate an assistive home-control system, driven solely by four imagined movements, that remains safe, context-aware, and recoverable even when its EEG decoder is frequently wrong.
+\end{keybox}
+
+\section{Problem Context and Motivation}
+
+Long-term care for paralysed patients rests heavily on family caregivers for routine adjustments; restoring independent appliance control preserves patient dignity and relieves caregiver strain. Unifying graph-attention decoding~\cite{GaoSFEGAT26}, single-trial ErrP correction~\cite{Chavarriaga14,Perrin12}, and formal home ontologies~\cite{SAREF,BOT} into one closed loop makes safe domestic BCI practical today.
+
+\section{Project Vision}
+
+SilentAssist delivers an assistive home controller that is \emph{safe} (hazardous commands pause for caregiver approval), \emph{forgiving} (errors auto-undo and stay out of habit memory), \emph{private} (100\% local execution), and \emph{scientifically honest} (pre-registered rules, explicit simulation/post-hoc tags, zero clinical overclaims).
+
+\section{Project Objectives}
+
+Objectives O1--O5 and O7 were established at the proposal stage and refined at mid-term; O6 and O8 were added in Iteration~2 after the replication audit proved that the base decoder alone could not carry safe home control (Table~\ref{tab:objectives}).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Project objectives and evaluation mapping.}
+\label{tab:objectives}
+\begin{tabularx}{\linewidth}{@{}l Y >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Objective (measurable target)} & \textbf{Evaluated in}\\
+\midrule
+O1 & Replicate SFE-GAT on BCI Competition IV-2a (subject-dependent protocol) and diagnose any gap. & Section~\ref{sec:replication}\\
+O2 & Build an improved decoder approaching or exceeding 77.70\% without tuning on test session E. & Sections~\ref{sec:sfegatplus}--\ref{sec:ablations}\\
+O3 & Detect ErrPs in single trials across sessions with balanced accuracy $\geq 0.645$. & Section~\ref{sec:errp-iter1}\\
+O4 & Build the CogLign SAREF/BOT knowledge graph and SPARQL engine passing all competency questions. & Section~\ref{sec:kg-iter1}\\
+O5 & Enforce a risk-tiered safety policy, caregiver approval queue, and tamper-evident audit log. & Sections~\ref{sec:kg-iter1}, \ref{sec:testing-results}\\
+O6 & Close the loop via Bayesian intent inference + KG prior + ErrP feedback and raise goal success over open loop. & Section~\ref{sec:closedloop}\\
+O7 & Deliver an offline single-file browser prototype backed by automated verification. & Sections~\ref{sec:poc-iter1}, \ref{sec:testing-results}\\
+O8 & Quantify brand-new-user performance without calibration and under short few-shot calibration. & Sections~\ref{sec:loso}--\ref{sec:calibration}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Project Scope}
+
+\begin{itemize}
+  \item \textbf{In scope (FYP-1):} the four-token MI menu interface; offline decoding on BCI Competition IV-2a~\cite{Brunner08} (replication, SFE-GAT+, baselines, ablations, LOSO, and few-shot calibration on CPU and Kaggle GPU); cross-session ErrP detection on BNCI 013-2015~\cite{Chavarriaga10}; the CogLign KG, SPARQL engine, and safety policy; the pre-registered closed-loop simulation (SilentAssist-CL); and the offline browser prototype with replayed EEG, caregiver dashboard, and SHA-256 audit log.
+  \item \textbf{Out of scope (FYP-1):} live headset acquisition, physical smart-plug actuation (all devices are software state models), invasive implants, and clinical validation with patients (deferred to FYP-2 under ethical approval).
+\end{itemize}
+
+\section{Project Modules}
+
+SilentAssist comprises six decoupled modules (Table~\ref{tab:modules}). In the browser prototype, modules communicate exclusively through an event bus (\texttt{SA.bus}) and central store (\texttt{SA.store}), enforcing strict separation of concerns verified by static isolation tests.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The six modules of SilentAssist.}
+\label{tab:modules}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.3cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Module} & \textbf{Input} & \textbf{Output} & \textbf{Responsibility}\\
+\midrule
+M1 & Neural decoding & 22-ch EEG trial (4--40\,Hz) & 4 token probabilities & Session alignment (EA), PLV brain graph, and SFE-GAT / SFE-GAT+ inference.\\
+M2 & ErrP detection & EEG 0.2--0.7\,s post-action & Error probability & Fronto-central shrinkage-LDA detection with cost-based threshold $t^*$.\\
+M3 & CogLign KG & Command, active room & Device scores, goal prior & SAREF/BOT triple store, in-browser SPARQL, recency-aware ranking.\\
+M4 & Safety policy & $n$, KG score $s$, risk tier & Execute / Confirm / Reject / Caregiver & Combines confidence $\times$ relevance; holds thermal commands outside 18--30\,\textdegree C.\\
+M5 & Rollback \& audit & ErrP decision, actions & Restored state, hash log & Undoes errors, offers 2nd-best alternative, maintains SHA-256 chain.\\
+M6 & UI \& caregiver dashboard & Application state & Cards, speech, approvals & High-contrast patient cards, Web Speech output, approval queue, log viewer.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Stakeholders and User Classes}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Stakeholders and user classes.}
+\label{tab:stakeholders}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.3cm}Y@{}}
+\toprule
+\textbf{User class} & \textbf{Role} & \textbf{Characteristics and needs}\\
+\midrule
+Patient (end user) & Primary user & Severe motor impairment (ALS, tetraplegia) with intact cognition; interacts strictly via 4 imagined movements; requires clear focus cues, speech, and error recovery.\\
+Caregiver / nurse & Safety supervisor & Usually a family member; monitors device states, approves/rejects high-risk requests, and audits the event chain.\\
+Operator / clinician & Configuration & Selects EEG mode (synthetic/replay), thresholds, and home model (played by demo harness in FYP-1).\\
+FYP panel \& supervisor & Evaluators & Require reproducible scripts, fair base-paper comparison, and explicit risk/limitation disclosure.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Success Criteria}
+
+Table~\ref{tab:success} summarises the eight measurable FYP-1 success criteria: Criteria 1--6 were locked at mid-term and 7--8 were added for Iteration~2.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Measurable success criteria at the end of FYP-1.}
+\label{tab:success}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}Y>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Criterion and target} & \textbf{Measured result} & \textbf{Status}\\
+\midrule
+1 & Browser decoder parity vs.\ PyTorch ($<10^{-4}$) & Max logit error $9.77\times10^{-15}$ over 20 trials & Met\\
+2 & Cross-session ErrP: BA $\geq 0.645$, AUC $\geq 0.70$ & $0.710 \pm 0.092$ BA, $0.780 \pm 0.099$ AUC (6 subjects) & Met\\
+3 & KG passes 16 competency questions quickly & 16/16 pass; resolver median 0.29\,ms (Node.js) & Met\\
+4 & ErrP triggers rollback and offers alternative & Rollback unit and in-page scenario tests pass & Met\\
+5 & AC outside 18--30\,\textdegree C held; log tamper detected & Policy and SHA-256 chain tests pass & Met\\
+6 & Automated test suites pass & 320 pass, 1 documented expected failure & Met\\
+7 & Decoder matches/beats 77.70\% under strict protocol & 79.89\% ensemble / 79.97\% hybrid (not sig.); single 75.24\% & Partly met\\
+8 & Closed loop beats open loop in pre-registered eval & Raises goal success for every tested decoder (simulation) & Met (sim.)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Constraints and Assumptions}
+
+\begin{itemize}
+  \item \textbf{Constraints:} Core development ran on an Intel i7-10510U laptop (CPU only), supplemented by two pre-registered Kaggle $2\times\text{T4}$ GPU runs uploading only code. The browser prototype must open offline via \texttt{file://} with zero build step. Only public SHA-256-verified datasets are used. Session~E of BCI IV-2a never selects hyperparameters or epochs; accuracies are floored to two decimals.
+  \item \textbf{Assumptions:} Paralysed users retain decodable MI rhythms and elicit detectable ErrPs during interactive control (noting BNCI 013-2015 comes from passive cursor monitoring~\cite{Ferrez08}); a caregiver responds to high-risk approvals within reasonable time; and the simulated user imagines the shortest-path token toward each goal.
+\end{itemize}
+
+\section{Ethical, Legal and DEI Considerations}
+
+Hazardous commands require caregiver approval and ErrP rollback is gated per user so noisy detectors never frustrate the patient. All processing is local, public datasets respect their licences (BNCI 013-2015 CC BY-NC-ND 4.0), synthetic/replayed EEG is always badged with zero clinical claims, and the UI follows WCAG~2.2 intent~\cite{WCAG22} via large high-contrast cards, speech output, and low-fatigue four-token control.

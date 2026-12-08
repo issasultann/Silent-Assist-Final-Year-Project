@@ -1,0 +1,67 @@
+\chapter{Research and Existing Solutions}\label{ch:research}
+
+\section{Research Method / Approach}
+
+Our investigation spanned four threads aligned to the system pillars: (1) \textbf{MI EEG decoding}, auditing classical and deep models on BCI Competition IV-2a and selecting SFE-GAT~\cite{GaoSFEGAT26} for replication while auditing protocol sensitivity; (2) \textbf{single-trial ErrPs} for online veto, second-best retry, and adaptive learning~\cite{Chavarriaga14,Yasemin23}; (3) \textbf{context priors and smart-home ontologies}, drawing on Bayesian speller language models, shared-control robotics~\cite{Millan10}, and SAREF/BOT/SOSA~\cite{SAREF,BOT,SOSA}; and (4) \textbf{assistive accessibility}~\cite{WCAG22}. All research notes track citations by DOI/URL and explicitly flag unverified details.
+
+\section{Existing Solutions / Products}
+
+\subsection{Assistive technologies in use today}
+Mechanical switches and sip-and-puff interfaces require residual movement that degenerative disease erodes; eye-gaze trackers demand sustained oculomotor control and cause fatigue; and voice assistants fail with dysarthria while routing home audio to external cloud servers.
+
+\subsection{Motor-imagery decoders}
+BCI Competition IV-2a~\cite{Brunner08} comprises 9 subjects, 22 EEG channels (250\,Hz), 4 MI classes, and two separate-day sessions (288 trials each: T train, E test). Classical pipelines use FBCSP~\cite{Ang12} or Riemannian tangent space~\cite{Barachant12}; deep models span EEGNet~\cite{Lawhern18}, EEG-TCNet~\cite{Ingolfsson20}, ATCNet~\cite{Altaheri22}, and EEG Conformer~\cite{Song23} (77--85\% reported SD accuracy). SFE-GAT~\cite{GaoSFEGAT26} builds per-trial phase-locking-value (PLV) graphs and reports 77.70\% SD and 66.59\% LOSO accuracy. Protocol choices strongly move scores: ATCNet's published 85.38\% selects checkpoints on session~E (vs.\ 81.10\% under a clean split~\cite{Altaheri22}), Conformer reports best-epoch test accuracy (78.66\%)~\cite{Song23}, and EEGNet reruns span 68.67--77.39\%~\cite{Altaheri22,Mane21,Zhao24}.
+
+\subsection{Error-related potentials and context priors}
+An ErrP is a fronto-central deflection 200--700\,ms post-feedback~\cite{Ferrez08,Chavarriaga14} (BNCI 013-2015~\cite{Chavarriaga10}). Single-trial ErrPs veto errors (+49\% speller speed~\cite{Schmidt12}, helping motor-impaired users~\cite{Spuler12a}), retry second-best targets~\cite{Perrin12}, cut MI errors from $\sim$30\% to 7\%~\cite{FerrezGraz08}, and drive adaptation~\cite{Llera11,Spuler12b,Iturrate15,Tao23} (with confidence caveats~\cite{Zeyl16a}). Bayesian priors boost spellers~\cite{Speier12,Orhan12,Perdikis14} and shared control~\cite{Vanacker07,Millan10}, while SAREF~\cite{SAREF} and BOT~\cite{BOT,Rasmussen21} standardise home semantics.
+
+\section{Comparison of Existing Solutions}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Design comparison of existing approaches against SilentAssist (FYP-1 prototype and simulation).}
+\label{tab:compare}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Approach} & \textbf{Muscle-free} & \textbf{Low visual load} & \textbf{Home context} & \textbf{Error undo} & \textbf{Offline}\\
+\midrule
+Switches / sip-and-puff & No & Yes & No & No & Yes\\
+Eye-gaze tracking & Partly & No & No & No & Yes\\
+Voice assistants & Partly & Yes & Partly & No & Usually not\\
+Open-loop MI BCI & Yes & Yes & No & No & Yes\\
+\textbf{SilentAssist} & Yes & Yes & Yes (CogLign KG) & Yes (ErrP, sim./replay) & Yes\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations and Gaps}
+
+Existing BCIs operate largely open-loop, ignore home-state context, rely on opaque evaluation protocols (our paper-literal SFE-GAT scored 35.68\% vs.\ 77.70\%), and fail on unseen users (LOSO). Based on our literature search (not a systematic review), no prior MI system turns a SAREF/BOT smart-home KG into a Bayesian goal prior with sequential intent inference and ErrP-gated habit updates, though individual ingredients exist~\cite{Tao23,Vanacker07,Speier12}.
+
+\section{Proposed Solution}
+
+\textbf{SilentAssist-CL} closes the loop around SFE-GAT+ / ATC-dual (Figure~\ref{fig:system}): it maintains a Bayesian belief over 37 home goals seeded by the CogLign KG prior, updates with calibrated decoder posteriors, enforces risk-tiered safety, and triggers ErrP rollback, second-best retry, belief revision, and habit gating.
+
+\section{Complex Computing Problem}
+
+SilentAssist resolves four conflicting engineering trade-offs:
+\begin{enumerate}[leftmargin=*, itemsep=0pt, topsep=1pt]
+  \item \textbf{Dual-graph fusion:} fusing noisy 22-channel EEG brain graphs with symbolic SAREF/BOT facts via Bayesian inference.
+  \item \textbf{Asymmetric error costs:} balancing missed-error frustration against false-rollback delay via cost thresholds and user gating.
+  \item \textbf{Small-data validation:} 288 trials/subject require pre-registered rules, session-T selection, multi-seed runs, and exact tests.
+  \item \textbf{Offline safety-critical runtime:} deterministic Python$\leftrightarrow$browser parity and caregiver gating with zero server dependence.
+\end{enumerate}
+
+\section{Technical Challenges}
+
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt]
+  \item \textbf{C1 Non-reproducing baseline:} paper-literal SFE-GAT scored 35.68\%, requiring root-cause audit before redesign (\S\ref{sec:replication}).
+  \item \textbf{C2 Cross-session shift:} EEG power shifts across days (e.g.\ A02 mean power 3.21 to 9.00\,$\mu$V$^2$, $\sim$2.8$\times$).
+  \item \textbf{C3 Compute limits:} laptop CPU capped epochs/seeds, resolved via two pre-registered Kaggle $2\times\text{T4}$ runs.
+  \item \textbf{C4 Single-trial ErrPs:} low-SNR cross-session responses require shrinkage LDA and asymmetric cost thresholding.
+  \item \textbf{C5 Serverless SPARQL \& ethical evaluation:} solved via an in-browser RDF/SPARQL engine and real-data simulation.
+\end{itemize}
+
+\section{Research Findings and Design Decisions}
+
+These findings fixed seven design rules: (1) four tokens to bound mental load; (2) learned FIR/spatial features + EA~\cite{HeWu20} to clear SFE-GAT's $\sim$52\% ceiling; (3) pre-registered session-T selection and last-epoch evaluation; (4) Bayesian intent inference over a KG prior; (5) ErrP-gated KG habit updates; (6) per-user ErrP rollback gating by FPR; and (7) offline JS parity.
