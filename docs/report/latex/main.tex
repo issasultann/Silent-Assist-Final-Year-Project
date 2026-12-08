@@ -74,3 +74,80 @@
     \tl_replace_all:Nnn \l__sa_tt_tl { \_ } { \_ \penalty 50 \scan_stop: }
     \tl_replace_all:Nnn \l__sa_tt_tl { - } { - \penalty 50 \scan_stop: }
     \tl_replace_all:Nnn \l__sa_tt_tl { . } { . \penalty 100 \scan_stop: }
+    \exp_args:NV \__sa_tt_orig:n \l__sa_tt_tl
+  }
+\RenewDocumentCommand \texttt { m } { \__sa_tt:n {#1} }
+\pdfstringdefDisableCommands { \cs_set_eq:NN \texttt \use:n }
+\ExplSyntaxOff
+
+\hypersetup{pdftitle={SilentAssist: FYP-1 Final Report}, pdfauthor={Abdul Haseeb Siddiqui, Ali Farqaleet, Issa Sultan}}
+
+% Information about the project (title page)
+\department{Department of Artificial Intelligence and Data Science\\[2pt]FAST School of Computing}
+\faculty{Computer Science}
+\degreeyear{2026}
+\degreemonth{December}
+\degreename{Artificial Intelligence}
+\campuscity{Islamabad}
+\authorone{Abdul Haseeb Siddiqui}{23i-2654}
+\authortwo{Ali Farqaleet}{22i-0579}
+\authorthree{Issa Sultan}{23i-2596}
+\supervisor{Dr. Adil Majeed}
+\sessionduration{2022--2026}
+\deanname{Dr. Dean Computing}
+\directorname{Dr. Director of the Campus}
+\hodname{Dr. Head of Department}
+\fypcoordinatorname{FYP Coordinator}
+\title{SilentAssist: Adaptive EEG-Based Assistive Home and Cognitive Support System}
+
+% Macros used by the front-matter pages of the template
+\newcommand{\projecttitle}{SilentAssist: Adaptive EEG-Based Assistive Home and Cognitive Support System}
+\newcommand{\studentone}{Abdul Haseeb Siddiqui (23i-2654)}
+\newcommand{\studenttwo}{Ali Farqaleet (22i-0579)}
+\newcommand{\studentthree}{Issa Sultan (23i-2596)}
+
+% Number formatting helpers
+\newcommand{\pp}{\,pp}
+\newcommand{\pct}{\,\%}
+
+\begin{document}
+
+\clearpage
+\pagenumbering{roman}
+\input{chapters/01_students_submission}
+\input{chapters/02_anti_plagiarism}
+\input{chapters/03_authors_declaration}
+\input{chapters/04_abstract}
+\input{chapters/05_acknowledgments}
+\input{chapters/06_executive_summary}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\begingroup\footnotesize\setlength{\parskip}{0pt}\listoftables\endgroup
+\input{chapters/07_abbreviations}
+
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/chapter1_introduction}
+\input{chapters/chapter2_research}
+\input{chapters/chapter3_iteration_plan}
+\input{chapters/chapter4_requirements}
+\input{chapters/chapter5_design}
+\input{chapters/chapter6_iteration1}
+\input{chapters/chapter7_iteration2}
+\input{chapters/chapter8_testing}
+\input{chapters/chapter9_development_evidence}
+\input{chapters/chapter10_fyp2_plan}
+\input{chapters/conclusion}
+
+\appendix
+\input{chapters/appendix_action_register}
+\input{chapters/appendix_requirements}
+\input{chapters/appendix_test_cases}
+\input{chapters/appendix_repository}
+\input{chapters/appendix_meetings}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references/references}
+\end{document}
