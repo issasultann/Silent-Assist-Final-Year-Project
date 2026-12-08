@@ -1,0 +1,23 @@
+{
+  "variant": "small_recon_mix_long_k10",
+  "kind": "fs",
+  "subject": 5,
+  "seed": 0,
+  "fold": null,
+  "params": 33676,
+  "seconds": 3.8,
+  "device": "cuda:0",
+  "accuracy": 0.3645833333333333,
+  "correct": 105,
+  "precision_macro": 0.34917729491418675,
+  "f1_macro": 0.29028261809980704,
+  "kappa": 0.1527777777777778,
+  "n": 288,
+  "train_acc_eval": 0.85,
+  "shots": 10,
+  "keep_fractions": [
+    0.959614328849849,
+    0.9490804282185012,
+    0.9446198188306341
+  ]
+}

@@ -1,0 +1,11 @@
+......................................x................................. [ 51%]
+...................................................................      [100%]
+============================== warnings summary ===============================
+tests/test_dense_equivalence.py: 458 warnings
+tests/test_export.py: 226 warnings
+  C:\Users\AK\Documents\FYP\research\.venv\Lib\site-packages\torch_geometric\inspector.py:433: DeprecationWarning: Failing to pass a value to the 'type_params' parameter of 'typing._eval_type' is deprecated, as it leads to incorrect behaviour when calling typing._eval_type on a stringified annotation that references a PEP 695 type parameter. It will be disallowed in Python 3.15.
+    return typing._eval_type(value, _globals, None)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+138 passed, 1 xfailed, 684 warnings in 85.25s (0:01:25)
+exit=0

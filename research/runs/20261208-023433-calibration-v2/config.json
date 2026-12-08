@@ -1,0 +1,61 @@
+{
+  "loso_run": "runs/cloud-v2/runs/20261207-204957-improve-loso-v2",
+  "fs_run": "runs/cloud-v2/runs/20261208-034639-improve-fs-v2",
+  "models": {
+    "plus_recon": "SFE-GAT+ (30 ep.)",
+    "small_recon_mix_long": "small SFE-GAT+ (60 ep., mixup)",
+    "eegnet_long": "EEGNet (200 ep.)",
+    "atcnet_long": "ATCNet (200 ep.)"
+  },
+  "levels": {
+    "loso": "LOSO, no calibration",
+    "adabn": "LOSO + AdaBN (label-free)",
+    "k5": "k = 5 per class",
+    "k10": "k = 10 per class",
+    "k20": "k = 20 per class",
+    "k72": "k = 72 per class (all of T)"
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "L3_L4_from_loso_boost_yaml": {
+    "eta": 0.05,
+    "lambda": 0.5,
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C5"
+    ],
+    "temperature": 1.0
+  },
+  "closedloop_sim": {
+    "n_goals": 200,
+    "max_trials": 30,
+    "eps": 0.2,
+    "alpha": 1.0,
+    "zipf": 1.0,
+    "lambdas": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "primary_lambda": 0.5,
+    "t_mi": 4.5,
+    "t_errp": 1.0,
+    "conditions": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "sec_per_trial": [
+    7.5,
+    8.0
+  ]
+}
