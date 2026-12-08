@@ -1,0 +1,72 @@
+\chapter{Testing and Early Validation}\label{ch:testing}
+
+SilentAssist validates both \emph{software claims} (automated tests, numerical parity, safety enforcement) and \emph{research claims} (pre-registered rules, local re-scoring of cloud runs, and independent recomputation).
+
+\section{Testing Strategy}
+Our strategy targets silent failures first (filter invariants, tensor shapes, parameter counts, Python$\leftrightarrow$JS parity), tests every prototype module both in isolation (Node.js) and end-to-end (in-page self-tests), and builds all report tables programmatically from logged run folders.
+
+\section{Test Levels and Techniques}
+Verification spans five layers: (1) \textbf{Python unit/integration} (\texttt{pytest research/tests}) covering preprocessing, PLV, SFE-GAT/SFE-GAT+, ErrP, closed loop, few-shot/AdaBN, and JS export; (2) \textbf{Python$\leftrightarrow$JS parity} comparing intermediate arrays and logits; (3) \textbf{Node.js unit tests} (\texttt{research/tests/js}); (4) \textbf{KG \& policy tests} (\texttt{kg/tests}); and (5) \textbf{71 in-page scenario self-tests} plus static isolation checks across all 83 prototype files.
+
+\section{Test Cases}
+Table~\ref{tab:suites} summarises the automated suites run on 8 December 2026; detailed test files are catalogued in Appendix~\ref{app:tests}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Automated test suites (8 December 2026, team laptop).}
+\label{tab:suites}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.5cm}rY@{}}
+\toprule
+\textbf{Suite} & \textbf{Command} & \textbf{Tests} & \textbf{Result}\\
+\midrule
+Python (research) & \texttt{pytest research/tests} & 139 & 138 passed, 1 expected failure (documented)\\
+Node.js unit tests & \texttt{node --test research/tests/js} & 57 & all passed\\
+KG \& policy & \texttt{node --test kg/tests} & 54 & all passed\\
+In-page self-tests & \texttt{run\_node.js cases} & 71 & all passed\\
+Static checks & \texttt{run\_node.js lint} & 83 files & 0 issues\\
+\midrule
+\textbf{Total} & & \textbf{321} & \textbf{320 passed, 1 expected failure}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Test Results}\label{sec:testing-results}
+All \textbf{320} active tests pass. The single expected failure (\texttt{xfail}) documents a known causal-filter start-up transient difference ($>0.05\,\mu\text{V}$) between short-segment and continuous ErrP filtering (\texttt{docs/errp.md}). Confirmed invariants include:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Parity:} Browser SFE-GAT matches PyTorch across 20 replayed trials (max logit error $9.77\times10^{-15}$, probability error $3.3\times10^{-16}$, identical edges and classes).
+  \item \textbf{KG \& policy:} 466/515 triples load cleanly; 16/16 CQs pass (0.94/0.88/0.38 scores); thermal guard holds AC $17\,^{\circ}\text{C}$ pending approval; ErrP triggers rollback + alternative; SHA-256 chain tampering is localised accurately.
+\end{itemize}
+
+\section{Acceptance Testing / Validation}
+All seven software acceptance criteria (AC-1 to AC-7, Chapter~\ref{ch:requirements}) pass. Research results were validated by timestamped pre-registration (\texttt{docs/improving-results.md}), local label re-scoring of every Kaggle job (\texttt{verify\_cloud\_runs.py}: 657/657 and 540/540 exact matches), independent recomputation of new-user statistics, and mechanical code assertions for universal claims.
+
+\section{Edge and Failure Cases}
+Automated tests verify no-op rejection, low-confidence rejection ($n<0.40$ or $c<0.50$), thermal caregiver holds ($<18$ or $>30\,^{\circ}\text{C}$), EXECUTE$\rightarrow$CONFIRM downgrades after recent ErrPs, audit tampering detection, and graceful handling of missing optional SFE-GAT+ exports. A second rollback in one episode returns to home by design (dedicated automated test planned for FYP-2).
+
+\section{Defects and Corrective Actions}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Defects discovered during Iteration 2 and corrective actions.}
+\label{tab:defects}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}Y@{}}
+\toprule
+\textbf{\#} & \textbf{Defect} & \textbf{Root cause and fix}\\
+\midrule
+1 & Pooled accuracy printed 75.23\% vs.\ 75.24\% & Seed means truncated before pooling; fixed to pool total correct / total trials.\\
+2 & Cross-subject script missed cloud subfolder & Truncated nested path; preserved full relative path.\\
+3 & Cloud verifier flagged few-shot job count & Updated expected 16-variant $\times$ 3-seed layout (432 jobs intact).\\
+4 & Report builder served stale PDF URL & Switched to absolute paths and verified PDF overwrite.\\
+5 & Figure label overflow \& mis-cited caption & Fixed in figure script and verified visually.\\
+6 & Imprecise claims/timestamps in early draft & Caught by independent fact-check pass; all corrected and logged.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Current Validation Status}\label{sec:validity}
+
+Software subsystems are verified at prototype level and all research metrics trace to logged runs. Key threats to validity remain explicitly scoped:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Simulation \& synthetic pairing:} SilentAssist-CL assumes a shortest-path user, synthetic goal mixes, 4.5\,s cue-paced trials, and cross-dataset pairing of IV-2a MI trials with passive monitoring ErrPs from BNCI 013-2015.
+  \item \textbf{Sample size \& protocol limits:} Nine MI subjects yield low statistical power (uncorrected Wilcoxon); the paper does not specify single-run vs.\ ensemble reporting for 77.70\%; GPU kernels are non-deterministic (single seeds span 2.73\,pp); S02/S04 session-2 ErrP data were viewed during design; few-shot calibration used full-session EA prior to sampling; and \textbf{no patients have been tested (no clinical claims)}.
+\end{itemize}

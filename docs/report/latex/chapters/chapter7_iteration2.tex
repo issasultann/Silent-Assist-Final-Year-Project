@@ -1,0 +1,186 @@
+\chapter{Iteration 2: A Better Decoder and a Closed Loop}\label{ch:iter2}
+
+Iteration~2 (October--December 2026) pursued two coupled goals: closing the decoder gap to SFE-GAT without compromising evaluation integrity, and demonstrating that a knowledge-guided, ErrP-aware closed loop outperforms open-loop decoding at the system level.
+
+\begin{keybox}[Why SilentAssist Matters --- Key Results]
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt]
+  \item \textbf{Decoder recovery:} SFE-GAT+ lifts accuracy from 35.68\% to \textbf{66.42\%} CPU (\textbf{71.75\%} hybrid). On Kaggle GPUs, pre-registered selection chose ATC-dual SFE-GAT+: \textbf{79.89\%} (5-seed ensemble) and \textbf{79.97\%} (hybrid), beating the paper on 6/9 subjects ($p=0.250$, n.s.; single \textbf{75.24\%}).
+  \item \textbf{Ablation honesty:} Alignment ($-$9.27\pp), temporal attention, and ensembling drive gains; the graph branch adds no measurable accuracy over ATCNet alone.
+  \item \textbf{New users \& closed loop:} Uncalibrated LOSO stays $\leq$56.79\%, while $\sim$10\,min of calibration ($k=20$) brings ATCNet to \textbf{66.31\%}. In simulation, SilentAssist-CL lifts goal success from \textbf{85.02\% to 95.80\%} (CPU) and hits \textbf{99.33--99.55\%} with low-FPR ErrP detectors (\texttt{S01}/\texttt{S03}) on GPU---yielding two safety rules against un-gated priors and noisy detectors.
+\end{itemize}
+\end{keybox}
+
+\section{Iteration Objectives}\label{sec:iter2-obj}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item Redesign the decoder (SFE-GAT+) around the replication diagnosis under a strict zero-leakage protocol.
+  \item Scale training to multi-seed and dual-branch models via pre-registered Kaggle GPU runs.
+  \item Build and evaluate SilentAssist-CL (Bayesian goal inference + KG prior + ErrP rollback/adaptation).
+  \item Quantify uncalibrated cross-subject (LOSO) and few-shot new-user calibration performance.
+\end{enumerate}
+
+\section{Evaluation Protocol and Pre-Registration}\label{sec:rules}
+To prevent protocol-driven inflation on BCI IV-2a, all selection, fusion, and closed-loop rules were committed to scripts/configs with timestamps before running target experiments (unplanned analyses are labelled \emph{post-hoc}):
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Splits \& selection:} Subject-dependent (SD) trains on T, tests once on E; LOSO trains on 8 subjects (T+E), tests on held-out E. Session~E selects nothing; hyperparameters/models use session-T 4-fold CV and always keep the last epoch.
+  \item \textbf{Statistics \& rounding:} Accuracies are floored to 2 decimals. Post-hoc comparisons against the paper's 9 per-subject values use exact two-sided Wilcoxon signed-rank tests (uncorrected, $p$ rounded up) plus Wilson 95\% CIs.
+  \item \textbf{Cloud audit:} All Kaggle predictions were locally re-scored against our labels (657/657 and 540/540 jobs matched exactly).
+\end{itemize}
+
+\section{Decoder Design and Implementation (SFE-GAT+ and ATC-dual)}\label{sec:sfegatplus}
+
+Retaining the SFE-GAT backbone (PLV graph, stem GATv2, 3 evolution blocks, final GATv2), \textbf{SFE-GAT+} removes the replication bottlenecks via five changes (Table~\ref{tab:deviations}): (1) 8 learned FIR filters + a learned signed PLV-graph spatial filter~\cite{SongDGCNN18} + 1\,s-window log power (64 features/node), recovering cross-channel covariance; (2) unsupervised Euclidean Alignment (EA)~\cite{HeWu20} per session; (3) $\text{CE} + 0.1\times\text{GAE reconstruction loss}$ so evolution blocks train ($+5.55$\pp\ in T-CV); (4) AdamW + cosine schedule + 4\,s random crops + flatten readout (preserving C3/C4 laterality); and (5) optional LOSO pretraining + fine-tuning selected by T-CV.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Deviations of SFE-GAT+ / GPU models from the base paper.}
+\label{tab:deviations}
+\input{tables/condensed_deviations}
+\end{table}
+
+\paragraph{Laptop (CPU) results.} SFE-GAT+ (pretrain+FT, chosen on T-CV) lifts accuracy from 35.68\% to \textbf{66.42\%} (3-seed mean) and \textbf{71.75\%} when fused equally with Riemannian FB-TS (Table~\ref{tab:cpu-sd}). Our EEGNet+EA baseline reaches \textbf{74.65\%} (above the paper's 72.22\% EEGNet reference), confirming pipeline integrity. Subject A05 collapses on CPU (266/288 trials predicted as SELECT).
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Subject-dependent accuracy (\%) on BCI IV-2a session E, laptop (CPU) models.}
+\label{tab:cpu-sd}
+\input{tables/md_2}
+\end{table}
+
+\subsection{Cloud GPU run and ATC-dual SFE-GAT+}\label{sec:gpu-run}
+
+To overcome laptop epoch/seed limits, Kaggle $2\times\text{T4}$ GPUs ran a pre-registered 9\,h\,24\,min pipeline (6--7 Dec 2026; 55\,KB code-only upload): \textbf{R1} 4-fold T-CV selection among 5 graph candidates (100 ep.\ for pure-graph, 300 ep.\ for dual-branch/baselines); \textbf{R2} 5-seed SD; \textbf{R3} LOSO; \textbf{R4} pretrain+FT vs.\ scratch on T-CV; \textbf{R5} 3-seed ablations.
+
+Under R1, \textbf{ATC-dual SFE-GAT+} (Figure~\ref{fig:decoder}, 146,364 parameters, joining SFE-GAT+ with our 125\,Hz PyTorch port of ATCNet~\cite{Altaheri22}) won T-CV with \textbf{76.58\%} (1985/2592), ahead of \texttt{small\_recon\_mix} (70.02\%), \texttt{dual\_recon} (68.13\%), \texttt{plus\_recon} (68.01\%), and \texttt{small\_recon} (64.85\%), alongside non-selectable baselines ATCNet (76.31\%) and EEGNet (72.26\%). Under R4, training from scratch beat pretrain+FT on T-CV (76.58\% vs.\ 75.50\%).
+
+\begin{figure}[htbp]
+\centering
+\input{figures/tikz_decoder}
+\caption{ATC-dual SFE-GAT+, selected on GPU T-CV (146,364 parameters), followed by FB-TS fusion and temperature calibration.}
+\label{fig:decoder}
+\end{figure}
+
+\section{Experimental Results and Ablations}\label{sec:ablations}
+
+Tables~\ref{tab:gpu-sd}--\ref{tab:gpu-stats} and Figure~\ref{fig:sd} report GPU session-E performance. ATC-dual SFE-GAT+ achieves \textbf{75.24\%} (5-seed mean, range 73.61--76.35\%), \textbf{79.89\%} (pre-registered 5-seed ensemble), and \textbf{79.97\%} when fused with FB-TS ($+2.27$\pp\ vs.\ paper's 77.70\%, ahead on 6/9 subjects, Wilcoxon $p=0.250$, not statistically significant). Subject A05 recovers from 35.41\% (CPU) to 71.52\%. Crucially, the ATCNet baseline matches the 5-seed ensemble (\textbf{79.89\%}) and reaches \textbf{80.28\%} with fusion (not pre-registered).
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Subject-dependent accuracy (\%) of GPU decoders on session E. \emph{Hybrid} uses the 5 Dec equal-weight FB-TS fusion rule.}
+\label{tab:gpu-sd}
+\input{tables/md_2b}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{fig2_sd_accuracy_print.pdf}
+\caption{Per-subject subject-dependent accuracy: paper vs.\ laptop hybrid, GPU single model (5-seed mean), and GPU hybrid.}
+\label{fig:sd}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{GPU decoders vs.\ paper (77.70\%). \textbf{Post-hoc} statistics: floored differences, Wilson 95\% CI (trial sampling), exact two-sided Wilcoxon $p$ (9 subjects, uncorrected).}
+\label{tab:gpu-stats}
+\input{tables/md_2c}
+\end{table}
+
+\paragraph{Pre-registered ablations (R5).} Table~\ref{tab:abl-gpu} isolates each component across 3 seeds (7,776 trials each). Euclidean Alignment is essential ($-$9.27\pp\ without it; on CPU without EA, accuracy dropped to 43.05\%). Permuting PLV nodes hurts by $-$2.86\pp, confirming the graph branch reads topology; however, removing graph edges entirely ($+$0.78\pp), removing evolution blocks ($-$0.28\pp), or swapping to mean pooling ($+$0.71\pp) stays within seed noise. Thus, in the dual model, ATCNet + EA + ensembling carry the accuracy, whereas on CPU without ATCNet the trainable GAE evolution improved T-CV by $+$5.55\pp.
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Pre-registered ablations of ATC-dual SFE-GAT+ (rule R5; seeds 0--2, 7,776 trials each).}
+\label{tab:abl-gpu}
+\input{tables/md_4b}
+\end{table}
+
+\section{Cross-Subject and Few-Shot Calibration}\label{sec:loso}
+
+Without target-user data (LOSO), accuracy drops sharply: our best GPU model reaches \textbf{53.51\%} vs.\ the paper's \textbf{66.59\%} (1/9 subjects above, $p=0.008$ post-hoc; Table~\ref{tab:loso}). Pre-registered boosters (\texttt{loso\_boost.yaml})---cross-subject Riemannian models (51.85\%, 44.09\%), hybrid fusion (48.41\%), and ErrP adaptation (55.27\%)---did not close the single-trial gap, though SilentAssist-CL still raised CPU LOSO goal success from 33.77--58.37\% to 78.10--90.41\% and GPU LOSO from 44.70--48.21\% to 85.47--89.34\% (simulation).
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Cross-subject (LOSO) accuracy (\%): trained on 8 subjects, tested on held-out session E.}
+\label{tab:loso}
+\input{tables/md_3}
+\end{table}
+
+\subsection{Few-shot calibration}\label{sec:calibration}
+
+A second pre-registered GPU run (7--8 Dec 2026, 7\,h\,19\,min, 540 jobs) evaluated unlabelled AdaBN~\cite{Li18} and 50-epoch fine-tuning on $k \in \{5, 10, 20, 72\}$ labelled trials/class from session~T (noting session~T was EA-whitened on all 288 unlabelled trials beforehand, and 3-seed ensembles at $k<72$ saw distinct random subsets averaging 13.94, 25.89, and 43.81 trials/class). Tables~\ref{tab:calib}--\ref{tab:calib-cl} and Figure~\ref{fig:calib} show:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Calibration-free limits:} AdaBN lifts every model by 2.95--3.51\pp\ without labels, peaking at \textbf{56.79\%} (EEGNet ensemble), still $-$9.80\pp\ below the paper's 66.59\% LOSO (3/9 above, $p=0.055$ post-hoc).
+  \item \textbf{Ten-minute recovery:} With $k=20$ trials/class ($\sim$10\,min), single models gain 7.60--15.34\pp\ and ATCNet reaches \textbf{66.31\%} (4/9 above paper's 66.59\% LOSO, $p=1.000$ post-hoc---not a like-for-like comparison since the paper uses zero target labels). At full session T ($k=72$), ATCNet ensemble reaches \textbf{77.70\%} (6/9 above paper SD, $p=0.653$), below from-scratch ATCNet (79.89\%).
+  \item \textbf{Closed-loop rescue:} Across all 24 calibration variants, SilentAssist-CL lifts uncalibrated goal success from 33.41--50.83\% to 79.38--88.60\% and full-session success from 83.22--89.65\% to 93.43--97.81\%.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{New-user session-E accuracy (\%) after $k$ labelled calibration trials/class (single model / 3-seed ensemble).}
+\label{tab:calib}
+\input{tables/md_13}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{fig5_calibration_print.pdf}
+\caption{New-user calibration. (a) Accuracy vs.\ $k$ trials/class (single models, seed range bars; open markers = unlabelled AdaBN). (b) Closed-loop goal success (\textbf{simulation}; solid: SilentAssist-CL, dashed: open loop).}
+\label{fig:calib}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Closed loop with new-user decoders (\textbf{simulation}; $\lambda=0.5$; goal success \% open$\rightarrow$full; wrong actions/100 open$\rightarrow$full). Few-shot rows are post-hoc.}
+\label{tab:calib-cl}
+\input{tables/md_15}
+\end{table}
+
+\section{Closed-Loop Intent Inference and ErrP Adaptation (SilentAssist-CL)}\label{sec:closedloop}
+
+\subsection{Knowledge-guided intent inference}\label{sec:intent}
+The interface spans 59 (screen, focus) states and 37 executable goals; a unit-tested shortest-path map $\mathrm{opt}(s,g)$ gives the next optimal token. SilentAssist-CL maintains a Bayesian belief $b(g)$ initialised from the CogLign prior $P_{\mathrm{KG}}(g) \propto \mathrm{gate}(g)(0.35 + 0.30 f_S(g) + 0.20)(n_g + 1)$ (or uniform without KG), turns it into token prior $p(k\mid s) = (1-\varepsilon)\sum_g b(g)[\mathrm{opt}(s,g)=k] + \varepsilon/4$ ($\varepsilon=0.2$), executes $\arg\max_k p_{\mathrm{MI}}(k\mid x)\,p(k\mid s)$, and updates $b(g) \leftarrow b(g)\,p_{\mathrm{MI}}(\mathrm{opt}(s,g)\mid x)$.
+
+\subsection{ErrP-aware execution}\label{sec:errp-loop}
+After every applied token, an ErrP detection (1) undoes the step and tries the second-best token once~\cite{Perrin12}, (2) reweights $b(g)$ by $\mathrm{FPR}$ / $\mathrm{TPR}$ (or $1-\mathrm{FPR}$ / $1-\mathrm{TPR}$ when absent), and (3) blocks failed actions from entering the KG habit history $n_g$.
+
+\subsection{Pre-registered simulation and results}
+Fixed in \texttt{research/configs/closedloop.yaml} (6 Dec 2026), the simulation pairs every IV-2a subject with all 6 BNCI 013-2015 ErrP detectors (200 goals/session; 4.5\,s/MI trial, 1\,s/ErrP check; 30-trial timeout; goal novelty mix $\lambda=0.5$). Table~\ref{tab:cl} and Figure~\ref{fig:cl} compare conditions C0--C5 across CPU and GPU hybrids:
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Consistent goal-success gains:} On the laptop hybrid, C5 lifts goal success from \textbf{85.02\% to 95.80\%} (A05 jumps from 31.75\% to 79.50\%), cuts committed token errors from 32.87\% to 13.84\%, and narrows inter-subject SD from 22.31 to 6.23\,pp. Across all 8 CPU/GPU decoders tested, C5 raises success over C0; results remain stable across $\lambda \in \{0, 0.5, 1\}$ (95.72\%, 95.80\%, 96.11\% on CPU hybrid).
+  \item \textbf{Safety Rule 1 --- Never deploy a KG prior without ErrP feedback:} Adding the KG prior alone (C2) \emph{increases} wrong actions (16.39$\rightarrow$25.58/100 on CPU; 6.83$\rightarrow$8.86/100 on GPU; up to 564.60/100 on uncalibrated LOSO) because errors corrupt the habit prior. ErrP feedback (C5) restores safety.
+  \item \textbf{Safety Rule 2 --- Gate rollback by per-user ErrP FPR:} In post-hoc detector stratification on the GPU hybrid, low-FPR detectors (\texttt{S01} FPR 0.114, \texttt{S03} FPR 0.109) achieve \textbf{99.55\%} and \textbf{99.33\%} goal success, halve wrong actions to \textbf{2.22--3.38/100} (vs.\ 6.84 open-loop), and keep full speed (\textbf{1.67} and \textbf{1.63} goals/min vs.\ 1.61). Conversely, high-FPR \texttt{S06} (FPR 0.469) causes 78.11 false rollbacks/100 and halves speed to 0.79 goals/min (vs.\ oracle 100.00\%, 0 wrong, 2.08 goals/min; frozen-KG C2 99.39\%).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Closed-loop ablation C0--C5 (\textbf{simulation}, $\lambda=0.5$; mean over $9\times 6$ pairings). Merges laptop hybrid and GPU hybrid.}
+\label{tab:cl}
+\input{tables/condensed_cl_ablation}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{fig4_closed_loop_print.pdf}
+\caption{Closed-loop condition ablation (\textbf{simulation}, $\lambda=0.5$) for laptop and GPU hybrids.}
+\label{fig:cl}
+\end{figure}
+
+\subsection{ErrP-gated decoder adaptation}\label{sec:adapt}
+Updating a log-probability bias vector ($\eta=0.05$) online from simulated ErrP outcomes in session-E trial order lifts the laptop hybrid from \textbf{71.75\% to 73.92\%} (matching true-label oracle 73.95\% mainly by fixing A05), whereas self-training on the decoder's own predictions degrades accuracy (70.52\% post-hoc) and already-calibrated GPU decoders stay flat (79.97\%$\rightarrow$79.97\%; Table~\ref{tab:adapt}, Figure~\ref{fig:adapt}).
+
+\begin{table}[htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Prequential session-E accuracy (\%) with ErrP-gated bias adaptation ($\eta=0.05$; mean over 6 ErrP pairings, simulated ErrP outcomes).}
+\label{tab:adapt}
+\input{tables/md_6}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{fig3_adaptation_print.pdf}
+\caption{ErrP-gated bias adaptation (simulated ErrP outcomes). Dashed paper reference uses a different open-loop protocol.}
+\label{fig:adapt}
+\end{figure}
+
+\section{Iteration Outcome}
+
+Iteration~2 delivered: (1) decoder recovery from 35.68\% to \textbf{79.89\%} (ensemble) and \textbf{79.97\%} (hybrid)---ahead of SFE-GAT's 77.70\% on 6/9 subjects ($p=0.250$, n.s.; single 75.24\%); (2) quantified $\sim$10\,min calibration (66.31\%); (3) SilentAssist-CL simulation gains (85.02\%$\rightarrow$95.80\% CPU; 99.33--99.55\% low-FPR GPU); and (4) three honest negative findings (graph redundancy, un-gated KG harm, noisy-ErrP slowdown) anchoring FYP-2.
