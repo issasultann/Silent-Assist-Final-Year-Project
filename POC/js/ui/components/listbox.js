@@ -10,8 +10,39 @@
 
   function sig(model) {
     return model.screenId + '|' + model.items.map(function (it) {
-      return [it.id, it.title, it.subtitle, it.badge || '', it.bracketed ? 1 : 0, it.disabled ? 1 : 0].join('~');
+      return [it.id, it.title, it.subtitle, it.badge || '', it.bracketed ? 1 : 0, it.disabled ? 1 : 0, JSON.stringify(meta(it.id))].join('~');
     }).join('|');
+  }
+
+  /* Live micro-telemetry for the card's meter: {state:'on'|'off'|'idle', level:0..1|null}. Reads SA.store only. */
+  function meta(id) {
+    var dv = (SA.store && SA.store.get('devices')) || {}, lv = SA.config.devices || {};
+    var lights = ['BedroomCeilingLight', 'BedsideLamp', 'LivingRoomLight'], d, m;
+    function lamp(x) { x = dv[x]; return x && x.power === 'on' ? x.brightness / 100 : null; }
+    if (id === 'lights') { var on = lights.map(lamp).filter(function (v) { return v != null; }); return on.length ? { state: 'on', level: Math.max.apply(null, on) } : { state: 'off', level: 0 }; }
+    if (dv[id] && dv[id].kind === 'light') { d = lamp(id); return d == null ? { state: 'off', level: 0 } : { state: 'on', level: d }; }
+    if (id === 'fans' || id === 'CeilingFan') { d = dv.CeilingFan; return d && d.power === 'on' ? { state: 'on', level: { low: 0.34, medium: 0.67, high: 1 }[d.speed] || 0.34 } : { state: 'off', level: 0 }; }
+    if (id === 'ac' || id === 'AirConditioner') { d = dv.AirConditioner; return d && d.power === 'on' ? { state: 'on', level: (d.setpoint - 16) / 16 } : { state: 'off', level: 0 }; }
+    if (id === 'tv' || id === 'SmartTV') { d = dv.SmartTV; return { state: d && d.power === 'on' ? 'on' : 'off', level: d && d.power === 'on' ? d.volume / 100 : 0 }; }
+    m = /^b(\d+)$/.exec(id);
+    if (m) return { state: 'idle', level: parseInt(m[1], 10) / 100 };
+    return { state: 'idle', level: null };
+  }
+
+  function decorate(doc, card, it) {
+    if (!SA.ui.icons) return;
+    var m = meta(it.id);
+    card.setAttribute('data-state', m.state);
+    var tile = doc.createElement('span');
+    tile.className = 'sa-card-icon'; tile.setAttribute('aria-hidden', 'true');
+    tile.appendChild(SA.ui.icons.render(doc, it.id, m.state));
+    card.appendChild(tile);
+    if (m.level != null) {
+      var bar = doc.createElement('span'), fill = doc.createElement('span');
+      bar.className = 'sa-card-meter'; bar.setAttribute('aria-hidden', 'true');
+      fill.className = 'sa-card-meter-fill'; fill.style.width = Math.round(Math.max(0, Math.min(1, m.level)) * 100) + '%';
+      bar.appendChild(fill); card.appendChild(bar);
+    }
   }
 
   function buildCard(doc, model, it, i) {
@@ -53,6 +84,7 @@
       badge.textContent = it.badge;
       sub.appendChild(badge);
     }
+    decorate(doc, card, it);
     return card;
   }
 

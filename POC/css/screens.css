@@ -29,3 +29,6 @@
 .sa-result-note { order: 3; }
 #sa-result-alt strong { color: var(--focus-ring); }
 #sa-app.is-locked #sa-listbox .sa-card:not(.is-focused) { opacity: .8; }
+/* ErrP oscilloscope card: S5 only */
+#sa-errp-scope { display: none; }
+#sa-app[data-screen="S5"] #sa-errp-scope { display: block; }

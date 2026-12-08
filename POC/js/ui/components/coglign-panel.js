@@ -47,6 +47,17 @@
     tele.appendChild(mk(doc, 'span', 'cl-group-label', P.telemetry));
     TELE.forEach(function (r) { row(doc, tele, P[r[0]], r[1]); });
     el.appendChild(tele);
+    var fu = mk(doc, 'div', 'cl-fusion'); fu.id = 'cl-fusion'; fu.setAttribute('aria-hidden', 'true');
+    var P2 = SA.config.policy || {};
+    [['n', 'cl-fu-n'], ['s', 'cl-fu-s'], ['c', 'cl-fu-c']].forEach(function (b) {
+      var tr = mk(doc, 'div', 'cl-fu-row'); tr.appendChild(mk(doc, 'span', 'cl-fu-k', b[0]));
+      var t = mk(doc, 'span', 'cl-fu-track'), f = mk(doc, 'span', 'cl-fu-fill'); f.id = b[1]; t.appendChild(f);
+      if (b[0] === 'c') [[(P2.reject || {}).cMin, 'reject'], [(P2.execute || {}).low, 'low'], [(P2.execute || {}).medium, 'medium']].forEach(function (tk) {
+        if (tk[0] == null) return; var m = mk(doc, 'span', 'cl-fu-tick'); m.style.left = (tk[0] * 100) + '%'; m.setAttribute('data-tick', tk[1]); t.appendChild(m);
+      });
+      tr.appendChild(t); fu.appendChild(tr);
+    });
+    el.appendChild(fu);
     var dr = mk(doc, 'div', 'cl-row cl-row-decision');
     dr.appendChild(mk(doc, 'span', 'cl-label', P.decision));
     var dv = mk(doc, 'span', 'cl-value cl-chip', '—'); dv.id = 'cl-decision';
@@ -90,6 +101,10 @@
     if (dv) dv.setAttribute('data-kind', d ? chipClass(d.decision) : 'none');
     var pv = doc.getElementById('cl-preview');
     if (pv) pv.hidden = !model.preview;
+    var fn = d ? d.n : sl.neural, fs = d ? d.s : (sl.semanticOverride ? sl.semantic : (r ? r.semanticConfidence : null));
+    [['cl-fu-n', fn], ['cl-fu-s', fs], ['cl-fu-c', typeof fn === 'number' && typeof fs === 'number' ? fn * fs : null]].forEach(function (b) {
+      var fe = doc.getElementById(b[0]); if (fe) fe.style.width = (typeof b[1] === 'number' ? Math.round(Math.max(0, Math.min(1, b[1])) * 100) : 0) + '%';
+    });
 
     var kg = '';
     if (r && r.kgTop && acted) {

@@ -23,18 +23,20 @@
   </header>
   <main id="sa-main">
     <section id="sa-stage" aria-label="Patient screen">
+      <div id="sa-home-twin"></div>
       <h1 id="sa-screen-title"></h1>
       <div id="sa-alert" role="alert"></div>
       <div id="sa-observation" hidden></div>
       <div id="sa-listbox" role="listbox" tabindex="0" aria-orientation="horizontal"></div>
       <div id="sa-position"></div>
       <div id="sa-result" hidden></div>
+      <div id="sa-errp-scope" class="sa-scope"></div>
       <div id="sa-dialog" role="dialog" aria-modal="true" hidden></div>
       <div id="sa-status" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
     <aside id="sa-rail" aria-label="CogLign context reasoning">
       <section id="sa-coglign"></section>
-      <section id="sa-graphs"><div id="sa-kg-view"></div><div id="sa-brain-view"></div></section>
+      <section id="sa-graphs"><div id="sa-kg-view"></div><div id="sa-brain-view"></div><div id="sa-scope-view" class="sa-scope"></div></section>
     </aside>
     <section id="sa-caregiver" hidden aria-label="Caregiver Supervision Dashboard"></section>
   </main>
@@ -96,6 +98,7 @@
 <script src="js/kg/kg-view.js"></script>
 <script src="js/brain/montage.js"></script>
 <script src="js/brain/brain-graph-view.js"></script>
+<script src="js/brain/oscilloscope.js"></script>
 <script src="js/policy/risk.js"></script>
 <script src="js/policy/policy.js"></script>
 <script src="js/safety/audit.js"></script>
@@ -109,10 +112,13 @@
 <script src="js/ui/screens.js"></script>
 <script src="js/ui/render.js"></script>
 <script src="js/ui/navigator.js"></script>
+<script src="js/ui/components/icons.js"></script>
 <script src="js/ui/components/pills.js"></script>
 <script src="js/ui/components/listbox.js"></script>
 <script src="js/ui/components/coglign-panel.js"></script>
 <script src="js/ui/components/caption.js"></script>
+<script src="js/ui/components/home-twin.js"></script>
+<script src="js/ui/components/rail-tabs.js"></script>
 <script src="js/ui/components/observation.js"></script>
 <script src="js/ui/harness.js"></script>
 <script src="js/ui/caregiver/dashboard.js"></script>
