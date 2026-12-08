@@ -1,0 +1,22 @@
+% Condensed closed-loop ablation table merging laptop hybrid (md_7.tex) and GPU hybrid (md_7b.tex)
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccccc@{}}
+\toprule
+\textbf{Condition ($\lambda = 0.5$)} & \textbf{Success \%} & \textbf{Tok.\ err.\ \%} & \textbf{MI / goal} & \textbf{Goals / min} & \textbf{Wrong / 100} & \textbf{False RB / 100}\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Laptop hybrid (SFE-GAT+ FT $\oplus$ FB-TS, 71.75\% single-trial; pre-registered)}}\\
+C0 Decoder only (open loop) & 85.02 & 32.87 & 12.24 & 1.19 & 18.33 & 0.00\\
+C1 + Bayesian intent (uniform) & 89.08 & 25.89 & 9.64 & 1.67 & 16.39 & 0.00\\
+C2 + CogLign KG prior & 89.78 & 23.85 & 8.80 & \textbf{1.77} & 25.58 & 0.00\\
+C3 Decoder + ErrP rollback & 88.11 & \textbf{10.82} & 12.72 & 0.91 & \textbf{9.41} & 29.93\\
+C4 + ErrP rollback + 2nd-best & 92.58 & 17.82 & 11.16 & 0.96 & 14.21 & 30.45\\
+\textbf{C5 Full SilentAssist-CL} & \textbf{95.80} & 13.84 & 9.26 & 1.18 & 13.47 & 33.19\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{GPU hybrid (ATC-dual SFE-GAT+ $\oplus$ FB-TS, 79.97\% single-trial; post-hoc decoder input)}}\\
+C0 Decoder only (open loop) & 96.52 & 19.74 & 8.97 & 1.61 & 6.84 & 0.00\\
+C1 + Bayesian intent (uniform) & \textbf{99.23} & 13.19 & 6.79 & 2.03 & 6.83 & 0.00\\
+C2 + CogLign KG prior & 98.93 & 11.64 & 6.50 & \textbf{2.09} & 8.86 & 0.00\\
+C3 Decoder + ErrP rollback & 97.22 & \textbf{6.61} & 10.24 & 1.14 & \textbf{2.50} & 34.38\\
+C4 + ErrP rollback + 2nd-best & 96.04 & 14.55 & 10.15 & 1.07 & 6.66 & 32.49\\
+\textbf{C5 Full SilentAssist-CL} & 98.35 & 10.93 & 8.53 & 1.28 & 5.91 & 34.09\\
+\bottomrule
+\end{tabularx}

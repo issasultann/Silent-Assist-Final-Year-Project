@@ -1,0 +1,16 @@
+% Condensed portrait deviations table (derived from tables/md_1.tex without altering generated files)
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{\#} & \textbf{Paper (SFE-GAT)} & \textbf{SFE-GAT+ / GPU model} & \textbf{Rationale}\\
+\midrule
+D-1 & Fixed Butterworth + Welch PSD & Learned FIR bank + PLV spatial filter + log power & Removes $\sim$52\% feature ceiling (\S\ref{sec:replication})\\
+D-2 & No alignment & Euclidean Alignment per session & Fixes session shift ($-$9.27\pp\ without it, Table~\ref{tab:abl-gpu})\\
+D-3 & 2--6\,s at 250\,Hz & 1.5--6\,s, 4\,s crops at 125\,Hz & Crop augmentation and CPU budget\\
+D-4 & SGD lr 0.01, 500 epochs & AdamW, cosine, label smoothing, 100/300 ep. & Standard conv-front-end schedule\\
+D-5 & Mean pool readout & Flatten readout & Mean pool cannot separate C3 from C4\\
+D-6 & GATv2 without root weight & PyG \texttt{residual=True} & Mitigates over-smoothing\\
+D-7 & CE loss only (GAE inert) & CE + $0.1\times$ GAE reconstruction loss & Makes evolution blocks trainable ($+$5.55\pp\ T-CV)\\
+D-8 & Train on own T only & LOSO pretrain + FT on T (CPU); scratch (GPU) & Decided by pre-registered T-CV rule\\
+D-9 & Graph network only & Graph + ATCNet temporal-attention branch~\cite{Altaheri22} & Selected by pre-registered rule R1 on T-CV\\
+\bottomrule
+\end{tabularx}

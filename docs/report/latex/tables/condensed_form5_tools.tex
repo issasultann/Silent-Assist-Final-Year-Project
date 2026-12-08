@@ -1,0 +1,12 @@
+% Compact portrait Form 5 / Form 13 external-tool and GenAI disclosure table (FYP Handbook p. 40)
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tool / Resource} & \textbf{Used for} & \textbf{Role} & \textbf{Student contribution beyond tool} & \textbf{Validation / risk control}\\
+\midrule
+Anthropic Claude (Claude Code agent) & Code scaffolding in \texttt{research/} and \texttt{POC/}; drafting ADRs, study notes, and report text & Core-replacement (code/drafting); Core-assist (lit.\ checks) & Authored system specs (\texttt{README.md}), chose base paper, diagnosed 35.68\% gap, defined SFE-GAT+ \& SilentAssist-CL rules, ran all experiments, edited and verified all code & 320 automated tests (invariants, shapes, JS$\leftrightarrow$Py parity); pre-registered rules; independent fact-check; DOIs/URLs checked\\
+Google Antigravity & Mid-term LaTeX structuring, Mermaid diagrams, CI syntax checks & Support & Supplied all project content, figures, and verification of rendered PDF & Visual PDF inspection; compilation checks against template\\
+Open-source ML/DSP libraries & PyTorch, PyG, NumPy, SciPy, sklearn, MNE, pyRiemann, matplotlib & Support & Pipeline configuration, custom layers, parity testing & Exact versions logged in every run (\texttt{env.json}); unit tests\\
+Kaggle Notebooks (2 $\times$ T4 GPU) & Pre-registered GPU runs (\texttt{cloud-v1}, \texttt{cloud-v2}) & Support & Prepared 55/59\,KB code bundles, ran notebooks, audited outputs & Code-only upload; SHA-256 data checks; local re-scoring (657 + 540 jobs)\\
+Public datasets \& ontologies & BCI IV-2a, BNCI 013-2015, SAREF, BOT, SOSA, SFE-GAT repo & Support & Ontology mapping, competency questions, deviation audit & Licences respected; SHA-256 verified; deviations in Table~\ref{tab:deviations}\\
+\bottomrule
+\end{tabularx}
