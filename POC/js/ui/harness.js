@@ -232,6 +232,14 @@
     SA.bus.on('decoder:modeChanged', sync);
     SA.bus.on('demo:reset', function () { var e = $('hz-decode-strip'); if (e) e.textContent = SA.config.ui.strings.scriptedStrip; sync(); });
     sync();
+    // Operator shortcuts for the ErrP window: N = no ErrP, E = simulate ErrP (same events as the buttons)
+    doc.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+      var k = (e.key || '').toLowerCase(), t = e.target;
+      if (k !== 'n' && k !== 'e') return;
+      if (t && typeof t.closest === 'function' && t.closest('input,select,textarea')) return;
+      SA.bus.emit('errp:inject', { kind: k === 'n' ? 'correct' : 'error', source: 'operator' });
+    });
   }
 
   SA.ui.harness = { init: init, sync: sync, setExpanded: setExpanded };

@@ -1,33 +1,31 @@
 /* SilentAssist — Operator Harness: instrument dock (ADR 0005 D26). In flow, never overlays. Not patient-facing. Owner: UI.
  * DOM order of #hz-next #hz-prev #hz-select #hz-back is fixed by tests; layout and keycap hints are CSS only. */
 #sa-harness {
-  margin: 0 var(--sp-4) var(--sp-3); padding: var(--sp-2) var(--sp-3) var(--sp-2);
+  margin: 0; padding: 10px 22px 10px;
   display: flex; flex-direction: column; gap: 6px;
-  background: var(--glass-regular); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--rim-hairline); border-radius: var(--r-panel); box-shadow: var(--rim-specular), var(--shadow-bento);
+  background: var(--bg-harness); border-top: 1px solid var(--hairline);
   color: var(--text); font-size: var(--fs-harness); min-width: 0;
 }
-.hz-label { font-size: 11px; line-height: 1.2; text-transform: uppercase; letter-spacing: var(--track-eyebrow); color: var(--text-subtle); font-weight: 600; }
+.hz-label { font-size: 12px; line-height: 1.2; color: var(--text-subtle); font-weight: 500; }
 .hz-label::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--warn); }
 .hz-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; }
 
 /* Token pads: opaque keycaps on the glass dock */
 .hz-btn {
   position: relative; display: inline-flex; align-items: center; gap: 8px;
-  min-height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .09);
-  background: linear-gradient(180deg, #222C39 0%, #19212C 100%); color: var(--text);
-  font-size: var(--fs-harness); font-weight: 600; letter-spacing: var(--track-body); cursor: pointer; white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 1px 0 rgba(0, 0, 0, .55), 0 2px 6px -2px rgba(0, 0, 0, .5);
-  transition: transform 120ms var(--ease-spring), border-color var(--dur-focus) var(--ease-spring), background-color var(--dur-focus) ease;
+  min-height: 34px; padding: 0 14px; border-radius: var(--r-pill); border: 0;
+  background: var(--bg-control); color: var(--text);
+  font-size: var(--fs-harness); font-weight: 500; letter-spacing: var(--track-body); cursor: pointer; white-space: nowrap;
+  transition: transform 140ms var(--ease-apple), background-color 200ms var(--ease-apple), box-shadow 200ms var(--ease-apple);
 }
-.hz-btn:hover { border-color: rgba(255, 201, 77, .55); }
-.hz-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.hz-btn:hover { background: var(--bg-control-hi); }
+.hz-btn:active { transform: scale(.96); }
 .hz-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .hz-btn:disabled { opacity: .5; cursor: not-allowed; }
 /* keyboard hints (same mapping as js/input/keyboard.js) */
 #hz-next::after, #hz-prev::after, #hz-select::after, #hz-back::after {
-  font-size: 11px; font-weight: 600; line-height: 1; padding: 3px 6px; border-radius: 6px; color: var(--text-muted);
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10); font-variant-numeric: tabular-nums; letter-spacing: 0;
+  font-size: 11px; font-weight: 500; line-height: 1; padding: 3px 6px; border-radius: 5px; color: var(--text-subtle);
+  background: rgba(0, 0, 0, .35); font-variant-numeric: tabular-nums; letter-spacing: 0;
 }
 #hz-next::after { content: "\2192  D"; }
 #hz-prev::after { content: "\2190  A"; }
@@ -36,38 +34,40 @@
 .hz-row-main > .hz-btn:nth-child(-n+4) { min-height: 38px; }
 
 /* ErrP injection group: distinct semantic pads */
-.hz-sep { width: 1px; align-self: stretch; margin: 4px 6px; background: rgba(255, 255, 255, .12); }
+.hz-sep { width: 1px; align-self: stretch; margin: 6px 6px; background: var(--hairline); }
 #hz-noerrp, #hz-simerrp { padding-left: 10px; }
 #hz-noerrp::before, #hz-simerrp::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 #hz-simerrp::before { background: var(--danger); border-radius: 2px; transform: rotate(45deg); }
-#hz-noerrp.is-live { border-color: var(--ok); background: linear-gradient(180deg, #1C3326 0%, #16241C 100%); }
-#hz-simerrp.is-live { border-color: var(--danger); background: linear-gradient(180deg, #3A2224 0%, #261A1C 100%); }
-#hz-reset { border-color: rgba(255, 179, 107, .55); }
+#hz-noerrp.is-live { background: var(--ok-soft); box-shadow: inset 0 0 0 1.5px var(--ok); animation: hz-live 1.4s var(--ease-apple) infinite; }
+#hz-simerrp.is-live { background: var(--danger-soft); box-shadow: inset 0 0 0 1.5px var(--danger); animation: hz-live 1.4s var(--ease-apple) infinite; }
+@keyframes hz-live { 50% { opacity: .72; } }
+#hz-noerrp::after { content: "N"; } #hz-simerrp::after { content: "E"; }
+#hz-noerrp::after, #hz-simerrp::after { font-size: 11px; font-weight: 500; line-height: 1; padding: 3px 6px; border-radius: 5px; color: var(--text-subtle); background: rgba(0, 0, 0, .35); }
+#hz-reset { color: var(--warn); }
 #hz-more { margin-left: auto; color: var(--text-muted); }
 
 /* Fields: custom select, slider, toggle */
 .hz-field, .hz-toggle, .hz-slider { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); white-space: nowrap; font-size: 13px; }
 .hz-field select {
-  -webkit-appearance: none; appearance: none; min-height: 34px; max-width: 220px; padding: 0 32px 0 12px; text-overflow: ellipsis; border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, .10); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
-  background-color: #19212C;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%), linear-gradient(180deg, #222C39, #19212C);
-  background-position: calc(100% - 16px) 15px, calc(100% - 11px) 15px, 0 0; background-size: 5px 5px, 5px 5px, 100% 100%; background-repeat: no-repeat;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  -webkit-appearance: none; appearance: none; min-height: 34px; max-width: 220px; padding: 0 32px 0 14px; text-overflow: ellipsis; border-radius: var(--r-pill);
+  border: 0; color: var(--text); font-size: 13px; font-weight: 500; cursor: pointer;
+  background-color: var(--bg-control);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 15px, calc(100% - 13px) 15px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
 }
-.hz-field select:hover { border-color: rgba(255, 201, 77, .55); }
+.hz-field select:hover { background-color: var(--bg-control-hi); }
 .hz-field select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-.hz-field option { background: #19212C; color: var(--text); }
+.hz-field option { background: var(--bg-raised); color: var(--text); }
 .hz-slider input[type=range] { -webkit-appearance: none; appearance: none; width: 128px; height: 20px; background: transparent; cursor: pointer; }
 .hz-slider input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
 .hz-slider input[type=range]::-moz-range-track { height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .16); }
-.hz-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #F5F7FA; box-shadow: 0 1px 4px rgba(0, 0, 0, .6), 0 0 0 3px rgba(255, 201, 77, .35); }
-.hz-slider input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #F5F7FA; box-shadow: 0 1px 4px rgba(0, 0, 0, .6), 0 0 0 3px rgba(255, 201, 77, .35); }
+.hz-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+.hz-slider input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
 .hz-val { min-width: 3.2em; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .hz-cap { color: var(--text-subtle); font-size: 12px; }
 .hz-toggle input { -webkit-appearance: none; appearance: none; position: relative; width: 30px; height: 18px; margin: 0; border-radius: 999px; cursor: pointer;
   background: rgba(255, 255, 255, .16); transition: background-color var(--dur-focus) var(--ease-spring); }
-.hz-toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #F5F7FA;
+.hz-toggle input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF;
   box-shadow: 0 1px 3px rgba(0, 0, 0, .5); transition: transform var(--dur-focus) var(--ease-spring); }
 .hz-toggle input:checked { background: var(--ok); }
 .hz-toggle input:checked::after { transform: translateX(12px); }
@@ -75,13 +75,13 @@
 
 /* Meta row: decode strip + data attribution */
 .hz-row-meta { justify-content: space-between; font-size: 12px; gap: var(--sp-3); }
-.hz-strip { color: var(--text); font-family: var(--font-mono); font-size: 12px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, .04); }
+.hz-strip { color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; padding: 2px 0; background: none; }
 .hz-strip[data-kind="ok"] { color: var(--ok); }
 .hz-strip[data-kind="warn"] { color: var(--warn); }
 .hz-dataline { color: var(--text-subtle); min-width: 0; flex: 1 1 320px; text-align: right; line-height: 1.35; }
-.hz-expanded { padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); gap: var(--sp-2) var(--sp-4); }
+.hz-expanded { padding-top: 8px; border-top: 1px solid var(--hairline); gap: var(--sp-2) var(--sp-4); }
 @media (max-width: 1499px) {
-  #hz-next::after, #hz-prev::after, #hz-select::after, #hz-back::after { display: none; }
+  #hz-next::after, #hz-prev::after, #hz-select::after, #hz-back::after, #hz-noerrp::after, #hz-simerrp::after { display: none; }
   .hz-field select { max-width: 200px; }
 }
 @media (max-width: 1359px) {

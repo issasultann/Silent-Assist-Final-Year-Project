@@ -1,76 +1,80 @@
-/* SilentAssist - design tokens (ADR 0005 D31-D34). Obsidian + Liquid Glass. All colours/spacing live here. Owner: UI.
+/* SilentAssist - design tokens (ADR 0005 D31-D34). Neutral true-black system, after Apple's dark product pages. Owner: UI.
  * The 8 base tokens (--bg-page/--bg-surface/--bg-raised/--surface-focus/--text/--text-muted/--border/--focus-ring)
- * MUST stay 6-digit #RRGGBB (selftest ui/contrast-tokens parses them). Translucency lives in the --glass-* layer. */
+ * MUST stay 6-digit #RRGGBB (selftest ui/contrast-tokens parses them). No tinted greys, no gradients, no glow. */
 :root {
-  /* Surfaces (WCAG AAA solid fallbacks) */
-  --bg-page: #0B0F14;
-  --bg-surface: #141B24;
-  --bg-raised: #1B2430;
-  --bg-rail: #10161E;
-  --bg-harness: #11161D;
-  --surface-focus: #1F1D14;
-  /* Text */
-  --text: #F5F7FA;
-  --text-muted: #B5C0CE;
-  --text-subtle: #8A97A8;
+  /* Surfaces: black canvas, graphite tiles */
+  --bg-page: #000000;
+  --bg-surface: #161617;
+  --bg-raised: #1D1D1F;
+  --bg-rail: #161617;
+  --bg-harness: #0E0E0F;
+  --bg-control: #2C2C2E;
+  --bg-control-hi: #3A3A3C;
+  --surface-focus: #2A2A2C;
+  /* Text (muted kept at AAA 7:1 on every surface) */
+  --text: #F5F5F7;
+  --text-muted: #B8B8BD;
+  --text-subtle: #86868B;
   /* Lines */
-  --border: #68778A;
+  --border: #6E6E73;
+  --hairline: rgba(255, 255, 255, .08);
   --focus-ring: #FFC94D;
-  --on-focus: #0B0F14;
-  --harness-edge: #4A5668;
-  /* Semantic (always with glyph + text) */
-  --ok: #5CE085;
-  --warn: #FFB36B;
-  --danger: #FF8A8A;
-  --info: #6CD4FF;
-  --care: #CBB2FF;
-  --ok-soft: rgba(92, 224, 133, .14);
-  --warn-soft: rgba(255, 179, 107, .14);
-  --danger-soft: rgba(255, 138, 138, .14);
-  --info-soft: rgba(108, 212, 255, .14);
-  --care-soft: rgba(203, 178, 255, .15);
+  --on-focus: #000000;
+  --harness-edge: #3A3A3C;
+  /* Semantic: Apple system colours, increased-contrast dark variants (always paired with glyph + text) */
+  --ok: #30D158;
+  --warn: #FFB340;
+  --danger: #FF6961;
+  --info: #64D2FF;
+  --care: #DA8FFF;
+  --ok-soft: rgba(48, 209, 88, .14);
+  --warn-soft: rgba(255, 179, 64, .14);
+  --danger-soft: rgba(255, 105, 97, .14);
+  --info-soft: rgba(100, 210, 255, .14);
+  --care-soft: rgba(218, 143, 255, .14);
 
-  /* Liquid Glass optical materials (additive; never used for the 8 locked tokens) */
-  --glass-regular: linear-gradient(180deg, rgba(32, 42, 56, .72) 0%, rgba(20, 27, 36, .82) 100%);
-  --glass-thick: linear-gradient(180deg, rgba(28, 37, 49, .86) 0%, rgba(15, 21, 29, .93) 100%);
-  --glass-pill: linear-gradient(180deg, rgba(255, 255, 255, .085) 0%, rgba(255, 255, 255, .035) 100%);
-  --glass-card: linear-gradient(165deg, #1F2937 0%, #141B24 100%);
-  --glass-card-focus: linear-gradient(165deg, #342D18 0%, #1B1911 100%);
-  --glass-blur: blur(28px) saturate(175%);
-  --glass-blur-thick: blur(42px) saturate(190%);
-  --rim-hairline: rgba(255, 255, 255, .10);
-  --rim-specular: inset 0 1px 0 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .05);
-  --rim-focus-glow: 0 14px 30px -14px rgba(0, 0, 0, .7), inset 0 1px 0 0 rgba(255, 232, 170, .30);
-  --shadow-bento: 0 12px 32px -8px rgba(0, 0, 0, .50), 0 2px 6px rgba(0, 0, 0, .30);
-  --shadow-card: 0 6px 18px -4px rgba(0, 0, 0, .42);
-  --ambient-warm: rgba(255, 196, 112, .11);
-  --ambient-cool: rgba(108, 212, 255, .09);
+  /* Materials. Only the top bar is translucent; everything else is a solid tile. */
+  --glass-regular: #161617;
+  --glass-thick: #1D1D1F;
+  --glass-pill: transparent;
+  --glass-card: none;
+  --glass-card-focus: none;
+  --glass-nav: rgba(22, 22, 23, .78);
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-blur-thick: saturate(180%) blur(30px);
+  --rim-hairline: rgba(255, 255, 255, .08);
+  --rim-specular: none;
+  --rim-focus-glow: 0 24px 48px -18px rgba(0, 0, 0, .9);
+  --shadow-bento: none;
+  --shadow-card: none;
+  --ambient-warm: transparent;
+  --ambient-cool: transparent;
 
-  /* Typography (system stacks only - no web fonts; SF Pro on Apple, Segoe UI Variable on Windows) */
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  /* Typography: system stacks only (SF Pro on Apple, Segoe UI Variable on Windows) */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  --track-display: -0.028em;
-  --track-title: -0.018em;
-  --track-body: -0.006em;
-  --track-eyebrow: 0.065em;
-  --fs-screen-title: 34px;
+  --track-display: -0.022em;
+  --track-title: -0.016em;
+  --track-body: -0.011em;
+  --track-eyebrow: 0;
+  --fs-screen-title: 40px;
   --fs-card-title: 28px;
-  --fs-card-sub: 20px;
-  --fs-body: 20px;
-  --fs-marker: 20px;
-  --fs-caption: 22px;
-  --fs-hero-transition: 36px;
-  --fs-pill-readme: 20px;
-  --fs-pill-meta: 16px;
-  --fs-panel: 16px;
-  --fs-panel-value: 18px;
+  --fs-card-sub: 19px;
+  --fs-body: 19px;
+  --fs-marker: 15px;
+  --fs-caption: 21px;
+  --fs-hero-transition: 40px;
+  --fs-pill-readme: 15px;
+  --fs-pill-meta: 14px;
+  --fs-panel: 15px;
+  --fs-panel-value: 16px;
   --fs-dashboard: 16px;
-  --fs-harness: 14px;
-  --fs-code: 14px;
-  --lh-title: 1.15;
-  --lh-body: 1.4;
+  --fs-harness: 13px;
+  --fs-code: 13px;
+  --lh-title: 1.1;
+  --lh-body: 1.42;
 
-  /* Spacing */
+  /* Spacing (8-pt) */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -78,38 +82,36 @@
   --sp-5: 24px;
   --sp-6: 32px;
   --sp-7: 48px;
-  /* Shape (continuous-corner feel) */
+  /* Shape */
   --r-card: 22px;
   --r-panel: 18px;
   --r-inner: 12px;
-  --r-pill: 999px;
+  --r-pill: 980px;
   /* Focus */
   --focus-width: 6px;
   --focus-offset: 4px;
-  --focus-scale: 1.028;
+  --focus-scale: 1.025;
   /* Layout */
-  --card-gap: 20px;
+  --card-gap: 16px;
   --listbox-pad: 16px;
   --target-min: 44px;
-  --topbar-h: 56px;
+  --topbar-h: 52px;
   --rail-w: 480px;
   --rail-w-large: 440px;
   --card-min-h: 148px;
   --graph-w: 232px;
   --graph-h: 220px;
   --harness-compact-h: 76px;
-  /* Motion (spring-like) */
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-focus: 210ms;
+  /* Motion: Apple's ease-out curve and a soft spring for focus */
+  --ease-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --dur-focus: 260ms;
+  --dur-enter: 420ms;
   --dur-evo-step: 700ms;
   --radar-period: 2000ms;
 }
 @media (max-height: 700px) { :root { --card-min-h: 128px; } }
-@media (min-width: 1800px) and (min-height: 900px) { :root { --card-min-h: 180px; } }
-/* Apple HIG: Reduce Transparency falls back to opaque AAA surfaces */
+@media (min-width: 1800px) and (min-height: 900px) { :root { --card-min-h: 180px; --fs-screen-title: 48px; } }
 @media (prefers-reduced-transparency: reduce) {
-  :root {
-    --glass-regular: var(--bg-rail); --glass-thick: var(--bg-raised); --glass-pill: var(--bg-surface);
-    --glass-blur: none; --glass-blur-thick: none;
-  }
+  :root { --glass-nav: #161617; --glass-blur: none; --glass-blur-thick: none; }
 }

@@ -6,7 +6,7 @@ body {
   background: var(--bg-page); color: var(--text);
   font-family: var(--font-ui); font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: var(--track-body);
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1;
+  font-feature-settings: "kern" 1; font-optical-sizing: auto;
 }
 h1, h2, h3 { margin: 0; font-weight: 600; line-height: var(--lh-title); letter-spacing: var(--track-title); }
 h1 { letter-spacing: var(--track-display); }
@@ -17,20 +17,20 @@ output, .tnum { font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
 ::selection { background: rgba(255, 201, 77, .32); color: var(--text); }
 
-/* README bracketed labels: the bracket stays in the rendered text, but reads as quiet typography */
+/* README bracketed labels: the bracket stays in the generated content (tests read it) but is not drawn */
 .sa-bracketed::before { content: "["; }
 .sa-bracketed::after { content: "]"; }
-.sa-bracketed::before, .sa-bracketed::after { opacity: .42; font-weight: 400; }
+.sa-bracketed::before, .sa-bracketed::after { display: inline-block; width: 0; overflow: hidden; color: transparent; font-size: 0; }
 
 /* Thin, quiet scrollbars */
-* { scrollbar-width: thin; scrollbar-color: rgba(181, 192, 206, .28) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(181, 192, 206, .24); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
-::-webkit-scrollbar-thumb:hover { background-color: rgba(181, 192, 206, .42); }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, .34); }
 
 /* Micro-eyebrow (uppercase label above a value or panel) */
-.sa-eyebrow { font-size: 11px; line-height: 1.2; font-weight: 600; text-transform: uppercase; letter-spacing: var(--track-eyebrow); color: var(--text-subtle); }
+.sa-eyebrow { font-size: 12px; line-height: 1.2; font-weight: 600; color: var(--text-subtle); }
 
 /* Reduced motion: the in-app toggle and the OS setting both freeze motion */
 html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, html[data-reduced-motion="true"] *::after {
