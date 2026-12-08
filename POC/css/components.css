@@ -193,6 +193,6 @@ html[data-reduced-motion="true"] .sa-radar-dot { animation: none; }
   flex: 1 1 0; min-height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted);
   font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color var(--dur-focus) var(--ease-spring), color var(--dur-focus) ease;
 }
-.sa-seg-btn:hover { color: var(--text); }
-.sa-seg-btn.is-on { background: #2A3442; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.sa-seg-btn:hover:not(.is-on) { color: var(--text); background: rgba(255, 255, 255, .04); }
+.sa-seg-btn.is-on { background: #3B4859; color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .08); }
 .sa-seg-btn:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }

@@ -59,7 +59,7 @@
 #sa-coglign { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--sp-3); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 #sa-graphs { display: flex; flex: 0 0 auto; min-height: 0; }
 #sa-kg-view, #sa-brain-view {
-  width: 100%; height: clamp(220px, 36vh, 300px); flex: 1 1 100%; min-width: 0;
+  width: 100%; height: clamp(200px, 30vh, 280px); flex: 1 1 100%; min-width: 0;
   padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--rim-hairline); border-radius: var(--r-panel); position: relative; overflow: hidden;
 }
 
