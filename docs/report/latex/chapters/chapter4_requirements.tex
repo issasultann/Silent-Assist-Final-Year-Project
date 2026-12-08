@@ -1,0 +1,134 @@
+\chapter{Software Requirements}\label{ch:requirements}
+
+\section{User Interactions / Use Cases}
+
+SilentAssist supports seven use cases spanning three actors: UC1--UC5 from mid-term plus UC6--UC7 formalising caregiver auditing and operator setup:
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{UC1 Navigate rooms and devices:} patient moves focus (\texttt{NEXT}/\texttt{PREVIOUS}) and enters/exits menus (\texttt{SELECT}/\texttt{BACK}).
+  \item \textbf{UC2 Carry out a context-aware action:} patient triggers an action; KG + safety policy verify context and risk before execution.
+  \item \textbf{UC3 Undo an action after an ErrP:} post-action ErrP triggers rollback, offers second-best alternative, and blocks habit update.
+  \item \textbf{UC4 Resolve intent with the KG:} every request is grounded in room, device state, and risk tier.
+  \item \textbf{UC5 Approve or deny high-risk request:} caregiver reviews held commands (e.g.\ AC outside 18--30\,\textdegree C).
+  \item \textbf{UC6 Review audit log:} caregiver verifies the SHA-256 chain for tampering.
+  \item \textbf{UC7 Configure system:} operator selects EEG mode (synthetic/replay), thresholds, and home model.
+\end{itemize}
+
+\section{Use Case Diagram}
+
+Figure~\ref{fig:usecase} illustrates actor boundaries: UC2 always \emph{includes} KG resolution (UC4) and is \emph{extended} by ErrP rollback (UC3) or caregiver approval (UC5).
+
+\begin{figure}[H]
+\centering
+\input{figures/tikz_usecase}
+\caption{Use-case diagram. Patient acts solely via four imagined movements; caregiver supervises hazardous requests and audits; operator configures.}
+\label{fig:usecase}
+\end{figure}
+
+\section{Detailed Use Cases}
+
+\paragraph{UC2: Context-aware action (main flow).} Patient is in Master Bedroom with Bedroom Ceiling Light OFF. (1) Imagining both feet yields \texttt{SELECT} ($n=0.92$). (2) CogLign scores candidate lights: Bedroom Ceiling Light $0.94$, Bedside Lamp $0.88$, Living Room Light $0.38$ (already ON). (3) Policy multiplies $c = n\times s = 0.92\times 0.89 = 0.8188 \geq 0.75$ (low-risk bar) $\rightarrow$ \texttt{EXECUTE}. (4) Light turns ON, speech confirms, and audit log appends a chained entry.
+
+\paragraph{UC3: ErrP undo (extension of UC2).} Within 0.2--0.7\,s post-action, fronto-central ErrP probability exceeds light threshold $t^* = 0.5507$. System restores light OFF, logs \texttt{ROLLBACK}, excludes it from habit history, and offers Bedside Lamp.
+
+\paragraph{UC5: High-risk caregiver approval.} Requesting AC $17\,^{\circ}\text{C}$ triggers the thermal guard ($<18\,^{\circ}\text{C}$), queuing a pending request on the caregiver dashboard until explicitly approved or rejected.
+
+\section{Functional Requirements}
+
+Tables~\ref{tab:fr-m12}--\ref{tab:fr-m6} specify all 16 functional requirements grouped by module track (combined label \texttt{tab:fr} in traceability).
+
+\subsection{Neural Decoding and ErrP Detection (M1--M2)}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.02}
+\caption{Functional requirements for neural decoding and ErrP detection (M1--M2).}\label{tab:fr-m12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.5cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implementation $\cdot$ verification}\\
+\midrule
+FR-01 & Map 4 MI classes to NEXT/PREVIOUS/SELECT/BACK for menu navigation. & \texttt{POC/js/input/tokenbus.js}, \texttt{ui/navigator.js} $\cdot$ UI/core tests\\
+FR-02 & Band-pass EEG, build per-trial PLV graph, extract node features. & \texttt{POC/js/dsp/}, \texttt{eeg/plv.js} $\cdot$ \texttt{test\_preprocess.py}, parity tests\\
+FR-03 & Run browser decoder matching PyTorch outputs within $10^{-4}$. & \texttt{POC/js/eeg/sfegat.js} $\cdot$ \texttt{test\_sfegat\_parity.py} ($9.77\times10^{-15}$)\\
+FR-08 & Detect post-action ErrP in 0.2--0.7\,s window across sessions. & \texttt{POC/js/errp/}, \texttt{research/errp/} $\cdot$ \texttt{test\_errp\_pipeline.py}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Knowledge Graph, Safety Policy, and Rollback (M3--M5)}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.02}
+\caption{Functional requirements for CogLign KG, safety policy, and rollback (M3--M5).}\label{tab:fr-m35}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.5cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implementation $\cdot$ verification}\\
+\midrule
+FR-04 & Load and maintain SAREF/BOT/SOSA triples in browser. & \texttt{kg/silentassist.ttl}, \texttt{POC/js/kg/} $\cdot$ \texttt{load.test.js} (466 / 515 triples)\\
+FR-05 & Execute SPARQL queries and score candidate devices. & \texttt{POC/js/kg/sparql.js}, \texttt{resolver.js} $\cdot$ \texttt{cq.test.js} (16/16 CQs)\\
+FR-06 & Compute $c = n\times s$ and decide EXECUTE/CONFIRM/REJECT/CAREGIVER. & \texttt{POC/js/policy/policy.js} $\cdot$ \texttt{policy.test.js}\\
+FR-07 & Hold AC commands outside 18--30\,\textdegree C for caregiver approval. & \texttt{POC/js/policy/risk.js} $\cdot$ policy \& safety self-tests\\
+FR-09 & Roll back last action immediately on ErrP detection. & \texttt{POC/js/safety/rollback.js} $\cdot$ \texttt{rollback.test.js}\\
+FR-10 & Offer 2nd-best alternative and block rolled-back habit recording. & \texttt{resolver.js}, \texttt{rollback.js} $\cdot$ rollback tests, CQ15\\
+FR-11 & Support caregiver approval/denial with patient feedback. & \texttt{approvals.js}, \texttt{caregiver/queue.js} $\cdot$ \texttt{episode.test.js}\\
+FR-12 & Append all events to SHA-256 hash-chained log; detect edits. & \texttt{POC/js/safety/audit.js} $\cdot$ \texttt{audit.test.js}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interface, Replay, and Closed-Loop Simulation (M6 and Research)}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.02}
+\caption{Functional requirements for interface, replay, and research closed loop.}\label{tab:fr-m6}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{5.5cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Implementation $\cdot$ verification}\\
+\midrule
+FR-13 & Speak focused item and action outcomes via Web Speech API. & \texttt{POC/js/voice/speech.js} $\cdot$ core/UI tests\\
+FR-14 & Replay exported IV-2a / BNCI 013-2015 or synthetic EEG with clear badge. & \texttt{POC/js/eeg/decoder.js}, \texttt{synth.js} $\cdot$ EEG tests\\
+FR-15 & (Research) Infer user goal via Bayesian belief + KG prior + ErrP gating. & \texttt{research/closedloop/} $\cdot$ \texttt{test\_closedloop.py}\\
+FR-16 & (Research) Temperature-scale decoder posteriors on session T only. & \texttt{closedloop/posteriors.py} $\cdot$ closed-loop tests\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Non-Functional Requirements}
+
+Table~\ref{tab:nfr} summarises NFR-01 to NFR-08 across all four quality attributes.
+
+\subsection{Reliability}
+Offline \texttt{file://} operation (NFR-02), $10^{-4}$ Python$\leftrightarrow$JS parity (achieved $9.77\times10^{-15}$, NFR-07), and explicit replay/synthetic badging (NFR-08).
+
+\subsection{Usability}
+WCAG~2.2-inspired high-contrast cards, focus outlines, and speech output (NFR-05; user audit in FYP-2) with zero-install browser execution (NFR-06).
+
+\subsection{Performance}
+KG resolution $<5$\,ms (NFR-01; achieved 0.29\,ms median, 1.56\,ms max over 500 Node.js runs; browser decoder timing deferred to FYP-2).
+
+\subsection{Security}
+SHA-256 tamper-evident audit chain (NFR-03; keyed HMAC in FYP-2) and fail-safe caregiver gating for hazardous commands (NFR-04).
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{0.98}
+\caption{Non-functional requirements summary and FYP-1 verification status.}
+\label{tab:nfr}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.0cm}Y>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Category} & \textbf{Requirement} & \textbf{Status}\\
+\midrule
+NFR-01 & Performance & KG resolution latency $<5$\,ms & Met: 0.29\,ms median, 1.56\,ms max (Node.js)\\
+NFR-02 & Reliability & Runs fully offline from local files & Met (\texttt{file://}, zero network calls)\\
+NFR-03 & Security & Tamper-evident audit log & Met (SHA-256 chain; HMAC in FYP-2)\\
+NFR-04 & Security & Hazardous commands fail safe to pending & Met (policy \& approval tests)\\
+NFR-05 & Usability & High-contrast cards, focus ring, speech & Designed to WCAG~2.2 intent\\
+NFR-06 & Usability & Zero-install execution in Chrome/Edge & Met\\
+NFR-07 & Reliability & Browser logits match PyTorch within $10^{-4}$ & Met ($9.77\times10^{-15}$)\\
+NFR-08 & Reliability & Explicit synthetic/replay badge; no clinical claims & Met\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Acceptance Criteria}
+All seven checks pass: \textbf{AC-1} Parity ($9.77\times10^{-15}<10^{-4}$); \textbf{AC-2} ErrP BA $0.710\geq0.645$; \textbf{AC-3} 16/16 CQs; \textbf{AC-4} Thermal guard (18--30\,\textdegree C); \textbf{AC-5} ErrP rollback; \textbf{AC-6} Audit tamper check; \textbf{AC-7} Offline \texttt{file://}.
+
+\section{Requirements Traceability}
+Tables~\ref{tab:fr-m12}--\ref{tab:fr-m6} link every FR to code and tests; Appendix~\ref{app:requirements} and~\ref{app:tests} map objectives and test suites.

@@ -1,0 +1,122 @@
+\chapter{Proposal Feedback and Iteration Plan}\label{ch:iteration}
+
+\section{Proposal Feedback Summary}
+
+At the FYP-1 proposal defence (11 September 2026), the panel approved the scope with five directives: (1) eliminate open-loop actuation errors; (2) keep the MI vocabulary minimal; (3) ground devices in a formal home ontology; (4) gate hazardous commands (e.g.\ HVAC extremes); and (5) verify the published baseline and test automatically. At the mid-term evaluation (15 October 2026), the supervisor and panel added Form~10 actions A1--A4: align report/code/paper deviations, close the accuracy gap, display room/light/state in the UI, and contact the SFE-GAT authors.
+
+\section{Proposal Action Register}
+
+Tables~\ref{tab:proposal-register} and~\ref{tab:midterm-actions} summarise actions taken across proposal and mid-term reviews; the full Form~10 register is in Appendix~\ref{app:action}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Proposal action register (status at FYP-1 completion).}
+\label{tab:proposal-register}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.7cm}Y>{\raggedright\arraybackslash}p{3.6cm}l@{}}
+\toprule
+\textbf{\#} & \textbf{Directive} & \textbf{Action taken} & \textbf{Evidence} & \textbf{Status}\\
+\midrule
+1 & Prevent open-loop errors & Cross-session ErrP rollback + retry in POC; SilentAssist-CL evaluated in simulation. & \texttt{research/errp/}, \texttt{POC/js/safety/}, \texttt{research/closedloop/} & Done\\
+2 & Small command vocabulary & Four universal tokens (NEXT, PREVIOUS, SELECT, BACK) navigate menus. & \texttt{POC/js/input/tokenbus.js} & Done\\
+3 & Formal home model & CogLign SAREF/BOT graph + in-browser SPARQL (16/16 CQs pass). & \texttt{kg/silentassist.ttl}, \texttt{kg/tests/} (54 tests) & Done\\
+4 & Safety rules & Risk-tiered policy ($n\times s$), 18--30\,\textdegree C AC rule, caregiver queue, SHA-256 log. & \texttt{POC/js/policy/}, \texttt{POC/js/safety/} & Done\\
+5 & Baseline \& test rigour & Paper-literal audit; pre-registered protocols; 320 automated tests. & \texttt{docs/replication.md}, \texttt{research/tests/} & Done\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Mid-term Form 10 actions summary (full register: Appendix~\ref{app:action}).}
+\label{tab:midterm-actions}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}Y>{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Action} & \textbf{What we did} & \textbf{Status}\\
+\midrule
+A1 & Report/code alignment & Aligned methods, deviations (Table~\ref{tab:deviations}), and scripted run-folder tables. & Done\\
+A2 & Close decoder gap & SD: 79.89\% ens.\ / 79.97\% hybrid vs.\ 77.70\% ($p=0.250$); single 75.24\%. LOSO closed to 66.31\% with $\sim$10\,min calibration (\S\ref{sec:calibration}). & Done (SD); calib.\ for LOSO\\
+A3 & Room/light/state UI & Light cards show ON/OFF; hub shows active count; room selector visible. & Done\\
+A4 & Email SFE-GAT authors & Emailed 16 Oct 2026; no reply by 8 Dec 2026; ambiguities logged. & Done (no reply)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Iteration Strategy}
+
+FYP-1 executed two evidence-gated iterations, with FYP-2 planned as Iterations~3--4 (Chapter~\ref{ch:plan}). Pre-registered selection, fusion, and simulation rules were committed to scripts/configs with timestamps before running target experiments; unplanned analyses are tagged \emph{post-hoc}.
+
+\section{Iteration 1 Plan}
+
+Iteration~1 (September--15 October 2026) planned and delivered five milestones by mid-term: (1) SFE-GAT replication harness across all 9 IV-2a subjects, (2) cross-session ErrP pipeline on BNCI 013-2015, (3) in-browser CogLign KG and SPARQL engine, (4) six-screen offline prototype with caregiver dashboard and audit chain, and (5) automated Python/Node test suites (Chapter~\ref{ch:iter1}).
+
+\section{Iteration 2 Plan}
+
+Table~\ref{tab:iter2} contrasts the mid-term Iteration~2 plan with actual deliverables and scope additions (October--8 December 2026).
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Iteration 2: mid-term plan versus delivered outcome.}
+\label{tab:iter2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.8cm}Y>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Planned at mid-term} & \textbf{Delivered} & \textbf{Status}\\
+\midrule
+Normalise spectral node features & Upgraded to SFE-GAT+ (learned FIR + graph spatial filter + EA); log power alone had failed in replication. & Done (upgraded)\\
+Add GAE reconstruction loss & Added ($\text{CE} + 0.1\times\text{recon}$); made evolution trainable ($+5.55$\pp\ T-CV). & Done\\
+LOSO on all 9 subjects & Completed on CPU (1 seed) and two GPU runs (1 \& 3 seeds) with AdaBN and few-shot calibration. & Done\\
+Expand KG to more rooms & Deferred to FYP-2 to prioritise decoder and closed-loop validation. & Moved to FYP-2\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Added during Iteration 2}}\\
+Kaggle GPU runs (\texttt{cloud-v1/v2}) & Pre-registered model selection, 5-seed SD, ablations, LOSO, and few-shot calibration. & Done\\
+SilentAssist-CL & Bayesian intent inference + KG prior + ErrP rollback \& adaptation (simulation). & Done (sim.)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Work Breakdown and Responsibilities}
+
+Motor-imagery decoder research was shared across all three members; module ownership followed Table~\ref{tab:responsibilities}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Team responsibilities by module (aligned with Contribution Evidence in Appendix~\ref{app:repository}).}
+\label{tab:responsibilities}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}Y@{}}
+\toprule
+\textbf{Team member} & \textbf{Owned modules and artefacts}\\
+\midrule
+Ali Farqaleet (22i-0579) & MI decoder research (shared); ErrP pipeline \& detector; CogLign KG and safety policy.\\
+Abdul Haseeb Siddiqui (23i-2654) & MI decoder research (shared); closed-loop evaluation and technical/final report.\\
+Issa Sultan (23i-2596) & MI decoder research (shared); browser prototype (\texttt{POC/}) and user interface.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Progress Against Plan}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{FYP-1 milestone timeline (2026).}
+\label{tab:milestones}
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}Y>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{Date (2026)} & \textbf{Milestone} & \textbf{Evidence}\\
+\midrule
+11 Sep & Proposal defence approved (5 directives) & Table~\ref{tab:proposal-register}\\
+14 Oct & SFE-GAT replication (35.68\%) \& ErrP cross-session (0.710 BA) & \texttt{docs/replication.md}, \texttt{docs/errp.md}\\
+15 Oct & Mid-term evaluation; actions A1--A4 issued & Form~10 (Appendix~\ref{app:action})\\
+5--6 Dec & Laptop SFE-GAT+ (66.42\% / 71.75\% hybrid) \& Closed-loop config & \texttt{research/runs/*-improve-*}, \texttt{closedloop.yaml}\\
+6--7 Dec & GPU run 1: selection, SD, LOSO, ablations (657 jobs) & \texttt{research/runs/cloud-v1/}\\
+7--8 Dec & GPU run 2: new-user calibration (540 jobs) \& Final report & \texttt{research/runs/cloud-v2/}, this document\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Delays, Deviations and Recovery Plan}
+
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Replication failure (35.68\%):} Rather than tuning on session~E, we diagnosed the feature ceiling and built SFE-GAT+ with explicit deviation logging (Table~\ref{tab:deviations}).
+  \item \textbf{CPU compute bottleneck:} Solved via two supervisor-approved, code-only Kaggle GPU runs locally re-scored on return.
+  \item \textbf{Low uncalibrated LOSO ($\leq$56.79\%):} Characterised 10-minute few-shot recovery and showed closed-loop support rescues uncalibrated sessions.
+  \item \textbf{KG prior without ErrP hurt safety:} Formalised as a strict pairing rule and per-user ErrP rollback gate; multi-room KG expansion moved to FYP-2.
+\end{itemize}
