@@ -1,0 +1,63 @@
+\chapter{Remaining FYP Plan}\label{ch:plan}
+
+\section{Remaining Scope}
+FYP-2 transitions from offline replay and simulation to real-time human-in-the-loop operation: (1) live EEG acquisition with short calibration; (2) online ErrP detection with per-user FPR gating; (3) in-browser Bayesian intent inference; (4) physical smart-plug actuation behind safety policy; and (5) supervised user evaluation under ethical approval.
+
+\section{Remaining Modules and Features}
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=0pt]
+  \item \textbf{Live EEG bridge:} compact local streaming bridge (documented by ADR before modifying the ``no server'' rule).
+  \item \textbf{Deployable calibration:} run EA/AdaBN strictly on calibration trials and export ATC-dual / ATCNet to JS with parity tests.
+  \item \textbf{In-browser loop \& ErrP:} port the 37-goal Bayesian loop (\S\ref{sec:closedloop}) to \texttt{POC/} and test xDAWN/CNN ErrP models (FPR $<0.10$).
+  \item \textbf{Graph \& home scale:} test learned graphs against the no-graph baseline (Table~\ref{tab:abl-gpu}), expand CogLign rooms, and add HMAC logs.
+\end{itemize}
+
+\section{Remaining Iterations}
+\textbf{Iteration~3 (FYP-2 Mid-term, Feb 2027):} live EEG bridge, online calibrated decoding, online ErrP detection, and intent inference in \texttt{POC/}. \textbf{Iteration~4 (FYP-2 Final, May 2027):} smart-plug integration, expanded KG, supervised user study, and final thesis.
+
+\section{Implementation Plan}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{FYP-2 implementation plan (owners follow Table~\ref{tab:responsibilities}; target dates).}
+\label{tab:fyp2-plan}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}Y>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{When} & \textbf{Work item} & \textbf{Completion evidence}\\
+\midrule
+Jan 2027 & Live EEG bridge ADR, headset setup, replay fallback & ADR; recorded live session\\
+Jan--Feb 2027 & Online MI decoding with 5--10\,min calibration (calib-only EA/AdaBN) & Online accuracy per session\\
+Feb 2027 & Online ErrP + mode gate; Bayesian intent inference in \texttt{POC/} & Parity/unit tests; live demo\\
+Mar 2027 & Stronger browser decoder export; xDAWN/CNN ErrP ($<0.10$ FPR) & Parity tests; cross-session ErrP\\
+Mar--Apr 2027 & Smart plugs behind policy; multi-room KG; HMAC audit log & Integration tests; hardware demo\\
+Apr 2027 & Supervised user evaluation (with ethical approval) & Goal success, wrong actions, speed\\
+May 2027 & Final thesis and defence & Thesis; release archive\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Testing and Validation Plan}
+Maintain all 320 existing tests, add JS parity tests for newly exported decoders and intent inference, pre-register the online protocol, measure end-to-end latency, and report goal success, wrong actions/100 goals, goals/min, and false rollbacks per participant.
+
+\section{Deployment Plan}
+The patient station stays a local browser communicating over home LAN with the local EEG bridge and smart plugs---zero cloud dependency, with caregiver approval and audit oversight on the shared dashboard.
+
+\section{Tentative Timeline}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Overall FYP-1 and FYP-2 timeline.}
+\label{tab:timeline}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.2cm}Y@{}}
+\toprule
+\textbf{Date} & \textbf{Checkpoint} & \textbf{Deliverables}\\
+\midrule
+Oct 2026 & FYP-1 mid-term & Replication, ErrP, CogLign KG, offline POC (delivered)\\
+Dec 2026 & FYP-1 final & SFE-GAT+/ATC-dual, SilentAssist-CL, calibration study, report (delivered)\\
+Feb 2027 & FYP-2 mid-term & Live EEG bridge, online calibrated MI, online ErrP\\
+May 2027 & FYP-2 final & Smart plugs, supervised user study, final thesis\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Expected Final Deliverables}
+(1) A live-EEG assistive home controller with short calibration, Bayesian intent inference, ErrP rollback, and caregiver gating; (2) a pre-registered online user evaluation reported honestly; and (3) reproducible thesis, code, and run logs.

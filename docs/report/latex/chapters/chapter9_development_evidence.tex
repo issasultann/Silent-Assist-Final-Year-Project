@@ -1,0 +1,81 @@
+\chapter{Project Management and Development Evidence}\label{ch:pm}
+
+\section{Work Completed}
+FYP-1 delivered every planned subsystem plus Iteration~2's closed-loop and calibration studies: (1) SFE-GAT replication audit (35.68\%, \S\ref{sec:replication}); (2) SFE-GAT+ (66.42\% CPU / 71.75\% hybrid) and GPU ATC-dual SFE-GAT+ (79.89\% ensemble / 79.97\% hybrid, \S\ref{sec:sfegatplus}--\ref{sec:ablations}); (3) cross-session ErrP detector (0.710 BA, \S\ref{sec:errp-iter1}); (4) CogLign KG, SPARQL engine, and policy (\S\ref{sec:kg-iter1}); (5) SilentAssist-CL simulation and few-shot calibration (\S\ref{sec:loso}--\ref{sec:closedloop}); (6) six-screen offline browser prototype (\S\ref{sec:poc-iter1}); and (7) 320 passing automated checks (Ch.~\ref{ch:testing}).
+
+\section{Work Remaining}
+Remaining FYP-2 work transitions from offline replay and simulation to live EEG streaming, deployable calibration, smart-plug actuation, in-browser Bayesian intent inference, stronger ErrP detectors, and supervised user evaluation (Chapter~\ref{ch:plan}).
+
+\section{Individual Responsibilities}
+Module ownership follows Table~\ref{tab:responsibilities} (Chapter~\ref{ch:iteration}) and the contribution evidence log in Appendix~\ref{app:repository}, where panel defence verification is recorded.
+
+\section{Contribution of Each Team Member}
+All three members co-developed the shared motor-imagery decoder research track and are prepared to defend every subsystem: \textbf{Ali Farqaleet (22i-0579)} owned the ErrP track, CogLign KG, and safety policy; \textbf{Abdul Haseeb Siddiqui (23i-2654)} owned the closed-loop evaluation and technical/final report; and \textbf{Issa Sultan (23i-2596)} owned the browser prototype (\texttt{POC/}) and user interface.
+
+\section{Repository and Version Control Evidence}
+The project source, experiment runs, and documentation are maintained in Git at
+\begin{center}\url{https://github.com/issasultann/Silent-Assist-Final-Year-Project.git}\end{center}
+(superseding the mid-term mirror \url{https://github.com/HassiSiddiqui/FYP}). Top-level directories separate the browser prototype (\texttt{POC/}, 83 scripts), Python research package (\texttt{research/}), timestamped run folders (\texttt{research/runs/}, including \texttt{cloud-v1/} and \texttt{cloud-v2/}), knowledge graph (\texttt{kg/}), and design/experiment logs (\texttt{docs/}). Every result table traces to a run folder listed in Appendix~\ref{app:repository}.
+
+\section{Milestones and Commit Evidence}
+Key FYP-1 milestones are logged in Table~\ref{tab:milestones} (Chapter~\ref{ch:iteration}), backed by timestamped pre-registration scripts (\texttt{docs/improving-results.md}), design records (\texttt{docs/adr/}), and verification logs (Appendix~\ref{app:repository}).
+
+\section{Tools and Tool-Assisted Development}\label{sec:tools}
+In accordance with FYP Handbook Form~5 (p.~40), Table~\ref{tab:tools} discloses every external tool, AI coding/writing assistant, cloud compute service, and dataset used, explicitly distinguishing \emph{Support}, \emph{Core-assist}, and \emph{Core-replacement} usage alongside student contributions beyond the tool and validation controls.
+
+\begin{table}[H]
+\centering\scriptsize
+\caption{External tool, API, GenAI, and dataset disclosure (FYP Handbook Form 5).}
+\label{tab:tools}
+\input{tables/condensed_form5_tools}
+\end{table}
+
+\paragraph{AI risk controls.} Every AI-assisted artefact was governed by: (1) 320 automated tests including JS$\leftrightarrow$PyTorch numerical parity; (2) scripted result tables pulled directly from logged run folders with floored metrics; (3) pre-registered selection scripts excluding session~E; and (4) an independent fact-check pass verifying citations, timestamps, and simulation/post-hoc labels.
+
+\section{External Components and Dependencies}\label{sec:deps}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.01}
+\caption{Third-party software, datasets, and ontologies (versions from run logs).}
+\label{tab:deps}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.0cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Version} & \textbf{Licence} & \textbf{Used for}\\
+\midrule
+Python / PyTorch & 3.14.7 (CPU), 3.13.16 (GPU) / 2.14.1, 2.11.0 & PSF / BSD-3 & Research pipeline, training, GPU runs\\
+PyTorch Geometric & 2.8.0.post1 & MIT & Graph attention layers (GATv2, GCN)\\
+NumPy, SciPy, sklearn & 2.5.4, 1.18.1, 1.9.1 & BSD-3 & DSP filters, Hilbert, shrinkage LDA, CV\\
+pyRiemann, MNE, matplotlib & 0.12, 1.13.2, 3.11.2 & BSD-3 / PSF & FB-TS baseline, EEG utilities, print plots\\
+Node.js \& Browser APIs & 24.21.0; Web Crypto / Speech & MIT / W3C & Headless tests; SHA-256 chain \& speech\\
+BCI IV-2a \& BNCI 013-2015 & BNCI 001-2014 / CC BY-NC-ND 4.0 & Public & MI and ErrP EEG recordings (non-redistributed)\\
+SAREF, BOT, SOSA & SAREF v4.1.1 & Open standards & Smart-home knowledge-graph vocabulary\\
+TinyTeX / MiKTeX & TeX Live 2026 / MiKTeX 25.12 & Free & Typesetting report (\texttt{build.ps1} auto-fallback)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Risks and Mitigation}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.01}
+\caption{Project risks and mitigation strategies.}
+\label{tab:risks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{3.5cm}ccY@{}}
+\toprule
+\textbf{ID} & \textbf{Risk} & \textbf{L} & \textbf{I} & \textbf{Mitigation}\\
+\midrule
+R-1 & Live EEG noisier than public data & H & H & Short calibration, closed-loop error recovery, offline replay fallback.\\
+R-2 & Low cross-subject accuracy & H & M & $\sim$10\,min few-shot calibration (\S\ref{sec:calibration}), AdaBN, SilentAssist-CL.\\
+R-3 & Noisy ErrP causes false rollbacks & M & M & Per-user FPR mode gate (disable rollback if FPR high); better FYP-2 ErrP.\\
+R-4 & Hazardous command execution & L & H & Risk tiers, 18--30\,\textdegree C guard, caregiver approval, no-op rejection.\\
+R-5 & Overclaiming in reports/demos & M & H & Scripted metrics, simulation/post-hoc labels, no clinical claims.\\
+R-6/7 & FYP-2 hardware or GPU quota delays & M & L--M & Early ordering, 55\,KB resumable bundles, laptop fallback.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Security and Privacy Considerations}\label{sec:security}
+Zero personal data were collected; public datasets remain un-redistributed. Runtime executes locally via \texttt{file://} (only 55--59\,KB code-only bundles touched Kaggle) with caregiver gating, per-user ErrP rollback gating, and a SHA-256 audit chain (keyed HMAC in FYP-2).
+
+\section{Current Limitations}
+FYP-1 runs on replayed public EEG and software device models; SilentAssist-CL is validated in simulation; the browser runs SFE-GAT rather than ATC-dual SFE-GAT+; the graph branch adds no gain in ATC-dual; CogLign models two rooms; and no clinical testing has occurred.
