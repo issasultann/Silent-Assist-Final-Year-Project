@@ -1,0 +1,105 @@
+\chapter{Iteration 1: Design and Implementation}\label{ch:iter1}
+
+Iteration~1 spanned proposal defence to mid-term evaluation (September--October 2026), establishing the baseline replication, ErrP detector, knowledge graph, and tested offline prototype.
+
+\section{Iteration Objectives}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item Replicate SFE-GAT across all 9 subjects of BCI Competition IV-2a and diagnose any accuracy gap.
+  \item Build a cross-session single-trial ErrP detector on BNCI 013-2015.
+  \item Implement the CogLign KG, SPARQL engine, and risk-tiered policy in the browser.
+  \item Deliver the six-screen offline prototype with caregiver dashboard, audit log, and Python$\leftrightarrow$JS parity tests.
+\end{enumerate}
+
+\section{Selected Use Cases / Features}
+Iteration~1 delivered UC1--UC7 (Chapter~\ref{ch:requirements}) with synthetic or replayed EEG: 4--40\,Hz filtering, PLV brain graph, SFE-GAT forward pass, ErrP thresholding, Turtle/SPARQL reasoning, safety gating, spoken UI, and SHA-256 logging.
+
+\section{Design}
+Following Chapter~\ref{ch:design}, browser modules register on \texttt{SA} and interact strictly via \texttt{SA.bus} and \texttt{SA.store}; static checks enforce module boundaries (UI cannot import decoder internals).
+
+\section{Implementation}
+
+\subsection{Replicating the base paper (SFE-GAT)}\label{sec:replication}
+
+\paragraph{Method and protocol.} SFE-GAT~\cite{GaoSFEGAT26} models 22 channels as graph nodes linked when z-scored $\mathrm{PLV}_{ij} > \tau=0.3$ (authors' code), with 8-band Welch PSD node features. A stem GATv2~\cite{Brody22} feeds three evolution blocks (GATv2$\rightarrow$ReLU$\rightarrow$BN$\rightarrow$GAE mask $P=\sigma(EE^\top)>0.5$) and a linear classifier (149,796 params), trained on session~T and tested on session~E (SGD, lr 0.01, 500 epochs, 2--6\,s).
+
+\paragraph{Result and root-cause diagnosis.} Paper-literal replication achieved \textbf{35.68\%} (925/2592 trials) vs.\ \textbf{77.70\%}, despite 91--99\% train accuracy (Table~\ref{tab:replication}). Rather than tuning on E, we diagnosed four bottlenecks: (1) \textbf{Feature ceiling:} per-channel PSD caps linear decoding at 51.23--52.01\% (vs.\ 66.98\% Riemannian covariance) by discarding spatial covariance; (2) \textbf{Memorisation:} held-out T stays 28--35\%; (3) \textbf{Inert evolution:} hard masks block GAE gradients; and (4) \textbf{Session shift:} e.g.\ A02 power jumps $2.8\times$ (3.21$\rightarrow$9.00\,$\mu$V$^2$). Even best-epoch E selection yields only 39.66\%. We emailed the authors (Action~A4; no reply by 8 Dec 2026).
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.02}
+\caption{Paper-literal replication of SFE-GAT on BCI IV-2a (subject-dependent, 1 seed; \texttt{docs/replication.md}). Correct test trials / 288 in brackets.}
+\label{tab:replication}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Subject} & \textbf{Ours (paper-literal)} & \textbf{Training accuracy} & \textbf{Paper (reported)}\\
+\midrule
+A01 & 34.37 (99) & 98.26 & 80.21\\
+A02 & 29.51 (85) & 93.75 & 61.46\\
+A03 & 37.15 (107) & 98.95 & 89.24\\
+A04 & 38.54 (111) & 96.87 & 70.49\\
+A05 & 26.38 (76) & 91.31 & 72.92\\
+A06 & 30.20 (87) & 98.26 & 71.88\\
+A07 & 39.23 (113) & 95.83 & 86.11\\
+A08 & 34.02 (98) & 95.48 & 85.07\\
+A09 & 51.73 (149) & 99.30 & 81.94\\
+\midrule
+\textbf{Mean} & \textbf{35.68} (925/2592) & --- & \textbf{77.70}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{ErrP detector}\label{sec:errp-iter1}
+
+Eight fronto-central channels (Fz, FC1, FCz, FC2, C1, Cz, C2, CPz) over 0.2--0.7\,s post-feedback are CAR-referenced, causally band-passed (1--10\,Hz), baseline-corrected, and averaged in 9 windows (72 features). A shrinkage LDA classifier with Platt scaling~\cite{Platt99} and prior adjustment~\cite{Saerens02} is fitted on session~1 and tested once on session~2 across all 6 BNCI 013-2015 subjects (Table~\ref{tab:errp}). Mean balanced accuracy is \textbf{0.710} $\pm$ 0.092 (target $\geq 0.645$) with AUC \textbf{0.780} $\pm$ 0.099 (dataset authors: 69.5\%~\cite{Chavarriaga10}). False-positive rate varies sharply across users ($\sim$0.11 for S01/S03 vs.\ 0.30--0.47 for S05/S06). Transparency note: session-2 data of S02 and S04 were viewed during design and are retained with daggers, not excluded. Asymmetric costs (5 false rollback, 7 missed error, 2.92 correct-rollback benefit) set the light-selection threshold to
+\[
+t^* = \frac{C_{FP}}{C_{FP} + C_{FN} - C_{TP}} = \frac{5}{5 + 7 - 2.92} = 0.5507.
+\]
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Cross-session ErrP detector (fitted on session 1, scored once on session 2). Daggers mark S02/S04 whose session-2 data were viewed during design.}
+\label{tab:errp}
+\begin{minipage}{0.58\linewidth}\input{tables/md_5}\end{minipage}
+\end{table}
+
+\subsection{CogLign knowledge graph and safety policy}\label{sec:kg-iter1}
+
+The Turtle home model holds 466 asserted triples (515 after RDFS inference) using SAREF, BOT, and SOSA. Our in-browser Turtle parser, indexed store, and SPARQL subset pass all 16 pre-written competency questions (0.29\,ms median resolver latency; canonical score 0.94). The policy computes $c = n \times s$: rejecting no-ops or $n<0.40$ / $c<0.50$, executing low-risk actions at $c \geq 0.75$ and medium-risk at $c \geq 0.85$, confirming below threshold (or when recent ErrPs indicate decoder struggle), and routing high-risk actions (e.g.\ AC outside 18--30\,\textdegree C) to the caregiver.
+
+\subsection{Browser prototype}\label{sec:poc-iter1}
+
+Opening \texttt{POC/index.html} launches six patient screens (mode, hub, fixtures, action/context, result+ErrP, presets) plus the caregiver dashboard (device states, approval queue, SHA-256 audit log), always badging EEG as synthetic or replayed. Exported SFE-GAT weights run in JS with PyTorch logit parity within $9.77\times10^{-15}$ over 20 trials.
+
+\section{Completed Features / Module}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.02}
+\caption{Iteration 1 deliverables and verification evidence.}
+\label{tab:iter1-deliverables}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.8cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Deliverable} & \textbf{Evidence}\\
+\midrule
+D-01 & SFE-GAT replication (9 subjects) & 35.68\% vs.\ 77.70\%; root-cause audit (\texttt{docs/replication.md})\\
+D-02 & Cross-session ErrP detector & 0.710 BA, 0.780 AUC on BNCI 013-2015 (\texttt{docs/errp.md})\\
+D-03 & Browser SFE-GAT forward pass & Parity $9.77\times10^{-15}$ over 20 trials\\
+D-04/05 & CogLign KG, SPARQL, resolver & 466/515 triples, 16/16 CQs, 0.29\,ms median latency\\
+D-06/07 & Safety policy \& 6-screen offline POC & \texttt{POC/index.html}, thermal rule, caregiver queue, SHA-256 log\\
+D-08 & Automated test suites & Python, Node.js, KG, and in-page checks (Chapter~\ref{ch:testing})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Technical Implementation Details}
+\texttt{research/} organises training, ErrP, and export via YAML configs and logged run folders (\texttt{research/runs/<id>/}); \texttt{POC/js/} isolates settings in \texttt{SA.config} and tokens in \texttt{css/tokens.css}, verified end-to-end by Python$\leftrightarrow$Node.js parity tests.
+
+\section{Algorithms and Technical Decisions}
+PLV/SFE-GAT, shrinkage-LDA ErrP with Platt scaling and $t^*$, and KG/policy scoring follow Table~\ref{tab:decisions}.
+
+\section{Tools, Frameworks and Technologies}
+Python runs use PyTorch, PyTorch Geometric, NumPy, SciPy, scikit-learn, and MNE-Python; the browser POC uses dependency-free vanilla JS (versions/licences in Section~\ref{sec:deps}).
+
+\section{Demonstration Evidence}
+Offline walk-throughs use \texttt{A}/\texttt{D}, \texttt{Enter}/\texttt{Space}, \texttt{Esc}, and \texttt{C} to toggle lights, simulate ErrP rollback + Bedside Lamp retry, and queue AC $17\,^{\circ}\text{C}$ for caregiver approval.
+
+\section{Iteration Outcome}
+Iteration~1 delivered a tested offline prototype and an honest negative replication (35.68\% from fixed node features and session shift), motivating SFE-GAT+ and SilentAssist-CL in Iteration~2.

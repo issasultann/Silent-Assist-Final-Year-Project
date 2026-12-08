@@ -1,0 +1,152 @@
+\chapter{System Design}\label{ch:design}
+
+\section{System Architecture}\label{sec:architecture}
+
+Figure~\ref{fig:system} presents the end-to-end architecture across one imagined movement (top row), its consulting services (middle row), and post-action ErrP verification (bottom row). Blue dots mark modules running today in the offline browser prototype (replayed EEG); purple dots mark the Python research closed loop (simulation driven by real decoder posteriors and measured ErrP error rates).
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\input{figures/tikz_system}
+\captionsetup{skip=2pt}
+\caption[System architecture of SilentAssist]{System architecture of SilentAssist: one imagined movement from brain to home (top row), consulting services (middle row), and post-action ErrP verification (bottom).}
+\label{fig:system}
+\end{figure}
+\end{landscape}
+
+\subsection{Walk-through of Figure~\ref{fig:system}}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item \textbf{Think:} User imagines right hand (\texttt{NEXT}), left hand (\texttt{PREVIOUS}), both feet (\texttt{SELECT}), or tongue (\texttt{BACK}) over a $\sim$4.5\,s trial.
+  \item \textbf{Record \& clean:} 22-channel EEG is band-passed (4--40\,Hz) and session-aligned via unsupervised Euclidean Alignment (EA)~\cite{HeWu20}.
+  \item \textbf{Decode:} An SFE-GAT family decoder outputs calibrated probabilities over the four tokens (Figure~\ref{fig:decoder}).
+  \item \textbf{Infer the goal:} Rather than executing the argmax token blindly, the browser KG ranks room-valid devices while SilentAssist-CL maintains a Bayesian belief over all 37 interface goals (\S\ref{sec:closedloop}).
+  \item \textbf{Check safety:} Policy computes $c = n \times s$, executing low-risk confident actions, requesting confirmation if unsure, rejecting no-ops, and routing high-risk commands to the caregiver.
+  \item \textbf{Act:} Device/UI state updates, Web Speech announces the result, and the event enters the hash-chained audit log.
+  \item \textbf{Verify:} Within 0.2--0.7\,s, the ErrP detector inspects fronto-central EEG. A detected error (a) undoes the step and tries the second-best token, (b) lowers belief in contradicting goals, and (c) blocks the action from entering the KG habit history.
+\end{enumerate}
+
+\section{Architectural Components}
+
+The browser prototype (\texttt{POC/js/}) loads plain JavaScript modules onto the \texttt{SA} namespace in deterministic order from \texttt{POC/index.html}, requiring zero build tools or servers; \texttt{research/} mirrors the same modular split in Python (Table~\ref{tab:components}).
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Components of the browser prototype (\texttt{POC/js/}) and research package (\texttt{research/}).}
+\label{tab:components}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Files} & \textbf{Responsibility}\\
+\midrule
+Core & \texttt{core/bus.js}, \texttt{store.js}, \texttt{clock.js} & Event bus, single state store, clock, demo reset.\\
+Input \& Voice & \texttt{input/tokenbus.js}, \texttt{voice/speech.js} & Token dispatch (decoder/keyboard) and Web Speech output.\\
+DSP \& Decoder & \texttt{dsp/}, \texttt{eeg/} (PLV, GATv2, SFE-GAT) & Butterworth/FFT/Hilbert/Welch, PLV graph, JS forward pass.\\
+ErrP & \texttt{errp/} (features, LDA, detector, memory) & Post-action scoring and per-user recent ErrP gating.\\
+KG \& Policy & \texttt{kg/}, \texttt{policy/policy.js}, \texttt{risk.js} & Turtle parser, triple store, SPARQL, resolver, risk tiers.\\
+Safety \& UI & \texttt{safety/} (episode, rollback, approvals, audit), \texttt{ui/} & Rollback, caregiver queue, SHA-256 chain, 6 patient screens.\\
+\midrule
+Research package & \texttt{research/sfegat/}, \texttt{errp/}, \texttt{closedloop/}, \texttt{export/}, \texttt{tests/} & Preprocessing, SFE-GAT+/ATC-dual training, ErrP pipeline, SilentAssist-CL simulation, JS weight export, parity tests.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Interfaces and Dependencies}
+
+Modules interact solely via named events on \texttt{SA.bus} (Table~\ref{tab:events}), isolating UI, KG, policy, and EEG decoders for independent testing. Python scripts (\texttt{research/export/}, \texttt{research/errp/}) export weights and real trial bundles as static JS files under \texttt{POC/js/data/}. At runtime, the prototype uses only browser-native Web Crypto (SHA-256) and Web Speech APIs; Python dependencies are listed in Section~\ref{sec:deps}.
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Ordered event-bus flow for one action episode (\texttt{docs/architecture.md}).}
+\label{tab:events}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.2cm}Y@{}}
+\toprule
+\textbf{Event} & \textbf{Emitter} & \textbf{Meaning}\\
+\midrule
+\texttt{input:token} / \texttt{eeg:decoded} & input / decoder & Token, confidence $n$, and true class (in replay mode).\\
+\texttt{ui:actionRequested} & interface & User selected a device or preset action.\\
+\texttt{kg:resolved} & knowledge graph & Target device, semantic score $s$, and ranked alternatives.\\
+\texttt{policy:decided} & policy & \texttt{EXECUTE}, \texttt{CONFIRM}, \texttt{REJECT}, or \texttt{CAREGIVER}.\\
+\texttt{action:executed} / \texttt{errp:observed} & rollback / ErrP & State diff recorded; post-action ErrP score evaluated.\\
+\texttt{action:confirmed} / \texttt{rolledBack} & safety & Action kept in habits, or undone with 2nd-best offered.\\
+\texttt{approval:*} / \texttt{audit:appended} & approvals / audit & Caregiver queue update and SHA-256 chain entry.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architecture Decisions and Rationale}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Key architecture decisions.}
+\label{tab:decisions}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.8cm}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Decision} & \textbf{Alternative} & \textbf{Rationale}\\
+\midrule
+AD-1 & 4 universal tokens & 1 class per device & Limits cognitive load; scalp EEG separates 4 MI classes.\\
+AD-2 & Offline browser (\texttt{file://}) & Python web server & Zero network latency; brain/home data stays local.\\
+AD-3 & Custom browser SPARQL & External triple store & Serverless; compact tested subset meets all 16 CQs.\\
+AD-4 & Shrinkage LDA for ErrPs & Deep neural network & Generalises across sessions from small per-user samples.\\
+AD-5 & Cost-based ErrP threshold & Fixed 0.5 threshold & Balances false-rollback vs.\ missed-error costs ($t^*=0.5507$).\\
+AD-6 & Plain JS on an event bus & Bundled SPA framework & Opens on double-click; enforces module isolation.\\
+AD-7 & SHA-256 hash-chained log & Plain log file & Makes any historical tampering immediately detectable.\\
+AD-8 & Euclidean Alignment (EA) & Unaligned sessions & Removing EA drops GPU decoder by 9.27\pp\ (Table~\ref{tab:abl-gpu}).\\
+AD-9 & Bayesian intent + KG prior & Argmax token actuation & Uses full episode evidence and smart-home context.\\
+AD-10 & ErrP-gated habits \& rollback & Learn all / always undo & Prevents error reinforcement and noisy-detector slowdowns.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Design Evolution}
+
+Four shifts shaped the final FYP-1 architecture: (1) adding ErrP rollback, 2nd-best retry, and caregiver approvals after proposal defence; (2) introducing recency-weighted habit scoring and rollback penalties in CogLign at mid-term; (3) replacing paper-literal SFE-GAT with SFE-GAT+ and ATC-dual SFE-GAT+ after diagnosing the replication feature ceiling; and (4) upgrading token-by-token actuation to full 37-goal Bayesian intent inference (SilentAssist-CL).
+
+\section{Domain Model}
+
+\begin{table}[H]
+\centering\scriptsize\renewcommand{\arraystretch}{1.04}
+\caption{Core domain entities and storage locations.}
+\label{tab:domain}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}Y>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{Entity} & \textbf{Description and relations} & \textbf{Location}\\
+\midrule
+Room \& Device & Spaces (\texttt{bot:Space}) housing devices (\texttt{saref:Device}) with functions, commands, current state, and risk tier. & CogLign KG (\texttt{kg/silentassist.ttl})\\
+Preset & Multi-step routines (Night Mode, All Lights Off, Cooling Mode, Watch TV). & KG (\texttt{sa:Preset})\\
+Episode \& Decision & Attempt lifecycle (\texttt{EXECUTE}/\texttt{CONFIRM}/\texttt{REJECT}/\texttt{CAREGIVER} with $n, s, c$). & \texttt{safety/episode.js}, \texttt{policy.js}\\
+Approval \& Action & Held high-risk requests; confirmed vs.\ rolled-back actions (habits). & \texttt{approvals.js}, KG (\texttt{sa:ActionExecution})\\
+Audit entry & Sequence, timestamp, actor, payload, previous hash, own SHA-256 hash. & \texttt{safety/audit.js}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Data Design}
+
+\paragraph{Knowledge graph.} \texttt{kg/silentassist.ttl} encodes 466 asserted triples (515 after RDFS closure) in SAREF, BOT, and SOSA. Candidate devices $d$ are scored by
+\[
+S(d) = \mathrm{gate}(d)\cdot\big(0.35\,f_T + 0.30\,f_S + 0.20\,f_X + 0.15\,f_R\big),
+\]
+requiring command support ($\mathrm{gate}$), device type match ($f_T$), active room ($f_S$), state change ($f_X$), and recent confirmed history ($f_R$).
+
+\paragraph{Audit log and experiment runs.} Every audit entry links via SHA-256 to its predecessor; verification recomputes the chain to localise tampering. Raw EEG datasets are SHA-256-checked, and every experiment logs config, versions, and predictions to \texttt{research/runs/} (Appendix~\ref{app:repository}).
+
+\section{Process / Behavior Design}
+
+\subsection{Prototype episode and closed-loop execution}
+In the prototype, resolved requests pause briefly before \texttt{EXECUTE} so the user sees the pending target, then enter ErrP observation where confirmation updates habit history and rollback restores state while proposing the second-best device. A second rollback in the same episode returns to the home screen. Figure~\ref{fig:loop} details the corresponding 37-goal Bayesian episode in SilentAssist-CL (up to 30 trials).
+
+\begin{figure}[H]
+\centering
+\input{figures/tikz_loop}
+\caption{One goal episode of SilentAssist-CL (condition C5, Chapter~\ref{ch:iter2}). Goal belief updates from decoder evidence after every trial and ErrP evidence after every applied token.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{Deployment}
+Figure~\ref{fig:deploy} shows deployment boundaries: runtime execution needs only a browser on the patient's PC/tablet; the laptop workstation runs experiments and exports JS bundles; Kaggle GPUs train models offline from code-only bundles before local re-scoring.
+
+\begin{figure}[H]
+\centering
+\input{figures/tikz_deploy}
+\caption{Deployment view. Zero runtime server dependency; cloud GPUs are used strictly offline.}
+\label{fig:deploy}
+\end{figure}
