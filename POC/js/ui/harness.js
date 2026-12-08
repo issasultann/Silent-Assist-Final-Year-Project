@@ -72,6 +72,8 @@
     modeWrap.appendChild(mode);
     row1.appendChild(modeWrap);
     row1.appendChild(button('hz-more', S.btnMore, false, function () { setExpanded(!expanded); }));
+    row1.appendChild(button('hz-help', '?', false, toggleHelp));
+    el.appendChild(helpSheet());
     el.appendChild(row1);
 
     var row2 = mk('div', { className: 'hz-row hz-row-meta' });
@@ -215,6 +217,17 @@
     el.setAttribute('data-kind', p.decoded ? (p.correct ? 'ok' : 'warn') : 'scripted');
   }
 
+  // Key sheet for whoever is at the keyboard (H or ?). Operator-facing; mirrors js/input/keyboard.js.
+  var KEYS = [['D / A', 'Move focus'], ['Space', 'Select'], ['Esc', 'Back'], ['N / E', 'ErrP check: no error / error'],
+    ['C', 'Caregiver dashboard'], ['Click a graph', 'Zoom in'], ['H', 'Show or hide keys']];
+  function helpSheet() {
+    var d = mk('div', { id: 'hz-help-sheet', className: 'hz-help-sheet', role: 'note' });
+    d.hidden = true;
+    KEYS.forEach(function (k) { var r = mk('div', { className: 'hz-help-row' }); r.appendChild(mk('kbd', null, k[0])); r.appendChild(mk('span', null, k[1])); d.appendChild(r); });
+    return d;
+  }
+  function toggleHelp() { var d = $('hz-help-sheet'), b = $('hz-help'); if (!d) return; d.hidden = !d.hidden; if (b) b.setAttribute('aria-pressed', d.hidden ? 'false' : 'true'); }
+
   function init() {
     if (inited || typeof document === 'undefined') return;
     doc = document;
@@ -236,8 +249,9 @@
     doc.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
       var k = (e.key || '').toLowerCase(), t = e.target;
-      if (k !== 'n' && k !== 'e') return;
+      if (k !== 'n' && k !== 'e' && k !== 'h') return;
       if (t && typeof t.closest === 'function' && t.closest('input,select,textarea')) return;
+      if (k === 'h') { toggleHelp(); return; }
       SA.bus.emit('errp:inject', { kind: k === 'n' ? 'correct' : 'error', source: 'operator' });
     });
   }
