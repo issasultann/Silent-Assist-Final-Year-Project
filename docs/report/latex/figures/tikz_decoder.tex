@@ -1,0 +1,49 @@
+% Decoder architecture: ATC-dual SFE-GAT+ (graph branch = the CPU model SFE-GAT+), fusion with FB-TS.
+% Portrait, text width 15 cm. Real-size fonts. Two explicit columns at x = -3.55 and x = +3.55.
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  >={Stealth[length=2.8mm, width=2.2mm]},
+  blk/.style={draw=#1!75!black, fill=#1!7, rounded corners=3pt, line width=0.8pt, align=center,
+              text width=6.2cm, inner sep=4pt, font=\sffamily\footnotesize, anchor=north},
+  wide/.style={draw=#1!75!black, fill=#1!7, rounded corners=3pt, line width=0.8pt, align=center,
+               text width=13.6cm, inner sep=4pt, font=\sffamily\footnotesize, anchor=north},
+  flow/.style={->, line width=1.1pt, draw=saGrey!85!black},
+  tag/.style={font=\sffamily\scriptsize\bfseries, text=#1!75!black, anchor=south},
+]
+\def\cx{3.55}
+% input and pre-processing
+\node[wide=saGrey] (in) at (0,0) {\textbf{\small One EEG trial}: 22 channels, 1.5--6\,s after the cue (250\,Hz)};
+\node[wide=saBlue] (pre) at ($(in.south)+(0,-0.5)$) {\textbf{\small Pre-processing} (no labels used)\\[1pt]
+  band-pass 4--40\,Hz $\cdot$ down-sample to 125\,Hz $\cdot$ \textbf{Euclidean Alignment} of each session $\cdot$ random 4\,s crops in training, average of 3 crops in testing};
+\draw[flow] (in) -- (pre);
+% graph branch (left column)
+\coordinate (top) at ($(pre.south)+(0,-1.05)$);
+\node[blk=saBlue] (g1) at ($(top)+(-\cx,0)$) {\textbf{PLV brain graph} of the trial\\(which channels oscillate in step)};
+\node[blk=saBlue] (g2) at ($(g1.south)+(0,-0.42)$) {\textbf{8 learned filters} (31-tap FIR), shared by all channels};
+\node[blk=saBlue] (g3) at ($(g2.south)+(0,-0.42)$) {\textbf{Graph spatial filter}: each channel is mixed with its PLV neighbours using learned, signed weights};
+\node[blk=saBlue] (g4) at ($(g3.south)+(0,-0.42)$) {\textbf{Log power} in four 1-second segments\\$\rightarrow$ 64 numbers per channel (the node features)};
+\node[blk=saBlue] (g5) at ($(g4.south)+(0,-0.42)$) {\textbf{SFE-GAT body}: stem GATv2; 3 evolution blocks [GATv2 $\rightarrow$ BN $\rightarrow$ graph auto-encoder $\rightarrow$ edge mask]; GATv2 $\rightarrow$ BN $\rightarrow$ flatten};
+% temporal-attention branch (right column)
+\node[blk=saOrange] (a1) at ($(top)+(\cx,0)$) {\textbf{Temporal and spatial convolution}\\(ATCNet front end, kernel 32)};
+\node[blk=saOrange] (a2) at ($(a1.south)+(0,-0.42)$) {\textbf{5 sliding windows} over time};
+\node[blk=saOrange] (a3) at ($(a2.south)+(0,-0.42)$) {in each window: \textbf{multi-head attention} (2 heads), then a \textbf{temporal convolutional network} (2 layers, 32 filters)};
+\node[blk=saOrange] (a4) at ($(a3.south)+(0,-0.42)$) {average over the windows\\$\rightarrow$ a 32-number summary of the trial};
+\foreach \a/\b in {g1/g2, g2/g3, g3/g4, g4/g5, a1/a2, a2/a3, a3/a4} \draw[flow] (\a) -- (\b);
+\draw[flow] ($(pre.south)+(-\cx,0)$) -- (g1.north);
+\draw[flow] ($(pre.south)+(\cx,0)$) -- (a1.north);
+\node[tag=saBlue]   at ($(g1.north)+(0,0.08)$) {};
+\node[tag=saBlue, fill=white, inner sep=1pt]   at ($(g1.north)+(0,0.45)$) {GRAPH BRANCH (= SFE-GAT+, the laptop model)};
+\node[tag=saOrange, fill=white, inner sep=1pt] at ($(a1.north)+(0,0.45)$) {TEMPORAL-ATTENTION BRANCH (ATCNet)};
+% head, fusion, output
+\coordinate (hd) at ($(g5.south)+(0,-0.9)$);
+\node[wide=saPurple] (head) at (pre.south |- hd) {\textbf{\small Join and classify}: the two summaries are joined and one linear layer gives a score for each of the 4 tokens\\[1pt]
+  training loss = cross-entropy (label smoothing 0.1) + 0.1 $\times$ graph auto-encoder reconstruction $\cdot$ AdamW, cosine schedule, 300 epochs, last epoch kept};
+\draw[flow] (g5.south) -- (g5.south |- head.north);
+\draw[flow] (a4.south) -- (a4.south |- head.north);
+\node[wide=saGreen] (fuse) at ($(head.south)+(0,-0.5)$) {\textbf{\small Fusion and calibration}: $p = \tfrac{1}{2}\,\mathrm{softmax}(\text{mean logits of 5 seeds}) + \tfrac{1}{2}\,p_{\text{FB-TS}}$, then one temperature fitted on session-T cross-validation (never on session E)\\[1pt]
+  FB-TS = filter-bank Riemannian tangent space + logistic regression (8 bands, aligned)};
+\draw[flow] (head) -- (fuse);
+\node[wide=saGrey] (out) at ($(fuse.south)+(0,-0.5)$) {\textbf{\small Output}: p(token\,$|$\,EEG) for NEXT, PREVIOUS, SELECT and BACK};
+\draw[flow] (fuse) -- (out);
+\end{tikzpicture}

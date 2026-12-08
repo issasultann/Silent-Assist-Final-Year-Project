@@ -1,0 +1,43 @@
+% Deployment view: what runs where (FYP-1 final). Portrait, 15 cm wide.
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  >={Stealth[length=2.8mm, width=2.2mm]},
+  devnode/.style={draw=#1!75!black, fill=#1!5, rounded corners=4pt, line width=0.9pt, align=left,
+                  inner sep=5pt, font=\sffamily\footnotesize},
+  chip/.style={draw=#1!60!black, fill=white, rounded corners=2pt, line width=0.6pt, align=center,
+               text width=2.75cm, inner sep=3pt, font=\sffamily\scriptsize, minimum height=0.85cm},
+  flow/.style={->, line width=1.1pt, draw=saGrey!85!black},
+  lab/.style={font=\sffamily\scriptsize, text=saGrey!90!black, inner sep=1pt, align=center},
+]
+% patient device with browser and modules (left column, 7.0 cm wide)
+\node[devnode=saBlue, minimum width=7.0cm, minimum height=8.6cm, anchor=north west] (tab) at (0,0) {};
+\node[anchor=north west, font=\sffamily\small\bfseries, align=left] at ($(tab.north west)+(0.15,-0.1)$)
+  {{\large\faDesktop}\ \ Patient's tablet or PC\\[-1pt]{\footnotesize\mdseries web browser, offline (file://), no server}};
+\foreach \t/\x/\y/\c in {{EEG filters, PLV graph, SFE-GAT forward pass}/0/0/saBlue, {ErrP detector (shrinkage LDA)}/1/0/saGreen,
+    {Knowledge graph + SPARQL (CogLign)}/0/1/saOrange, {Policy engine and caregiver approvals}/1/1/saOrange,
+    {Rollback and SHA-256 audit log}/0/2/saGrey, {Screens, caregiver dashboard, voice}/1/2/saGrey}
+  \node[chip=\c] at ($(tab.north west)+(1.8+3.3*\x,-2.0-1.22*\y)$) {\t};
+\node[chip=saPurple, text width=6.05cm] (data) at ($(tab.north west)+(3.5,-5.95)$) {\textbf{Generated data files} (JavaScript): model weights, replayed EEG and ErrP trials, the home model (Turtle)};
+\node[font=\sffamily\scriptsize, align=left, text width=6.4cm, anchor=north west, text=saGrey!90!black] at ($(tab.north west)+(0.25,-6.85)$)
+  {Modules talk only through an event bus (SA.bus) and a central store (SA.store); 83 script files, loaded in order by index.html.};
+% right column (x = 8.75, 5.45 cm text width), stacked with relative spacing
+\node[devnode=saGrey, text width=5.45cm, anchor=north west] (eeg) at (8.75,0) {{\large\faWaveSquare}\ \ \textbf{\small EEG source}\\[2pt]
+  \textbf{Now:} recorded trials from BCI IV-2a and BNCI 013-2015, replayed in the browser.\\[1pt]
+  \textbf{FYP-2:} a live headset streaming to the same modules.};
+\node[devnode=saPurple, text width=5.45cm, below=6mm of eeg] (ws) {{\large\faLaptopCode}\ \ \textbf{\small Research workstation}\\[-1pt]
+  {\scriptsize(laptop CPU)}\\[2pt]
+  Python package \texttt{research/}: data, pre-processing, SFE-GAT and SFE-GAT+, ErrP, closed-loop simulation, tests; exports weights and replay data for the browser.};
+\node[devnode=saGrey, text width=5.45cm, below=12mm of ws] (gpu) {{\large\faCloud}\ \ \textbf{\small Kaggle GPU}\\[-1pt]
+  {\scriptsize(2 $\times$ T4, training only)}\\[2pt]
+  The team uploads a small code bundle (55--60\,KB); the public data are downloaded there; results are downloaded and re-scored locally.};
+\node[devnode=saGrey, text width=5.45cm, below=10mm of gpu] (ds) {{\large\faDatabase}\ \ \textbf{\small Public datasets} (BNCI mirror)\\[1pt]
+  BCI IV-2a and BNCI 013-2015, checked by SHA-256.};
+% arrows into the browser (horizontal, labels above)
+\draw[flow] (eeg.west |- {$(eeg.north)+(0,-0.9)$}) -- node[lab, above] {EEG\\trials} (tab.east |- {$(eeg.north)+(0,-0.9)$});
+\draw[flow] (ws.west |- {$(ws.north)+(0,-1.0)$}) -- node[lab, above] {weights,\\replay data} (tab.east |- {$(ws.north)+(0,-1.0)$});
+% workstation <-> Kaggle, datasets -> Kaggle, datasets -> workstation
+\draw[flow, <->] ($(ws.south)+(-1.4,0)$) -- node[lab, right=2pt] {code bundle up,\\results down} ($(gpu.north)+(-1.4,0)$);
+\draw[flow] ($(ds.north)+(-1.4,0)$) -- node[lab, right=2pt] {download} ($(gpu.south)+(-1.4,0)$);
+\draw[flow] (ds.east) -- ++(0.35,0) |- node[lab, pos=0.25, rotate=90, above=1pt] {download, SHA-256 checked} (ws.east);
+\end{tikzpicture}

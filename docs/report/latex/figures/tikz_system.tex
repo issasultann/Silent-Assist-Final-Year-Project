@@ -1,0 +1,87 @@
+% System architecture of SilentAssist (FYP-1 final). Drawn for a landscape page (text area ~23.6 x 15 cm).
+% Light theme, real-size fonts (no scaling), so every label stays readable in print.
+% Rows are pinned by their top edge (anchor=north) and fixed heights, so the boxes line up.
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  >={Stealth[length=3.2mm, width=2.4mm]},
+  stage/.style={draw=#1!75!black, fill=#1!7, rounded corners=4pt, line width=0.9pt, anchor=north,
+                minimum width=3.4cm, text width=3.1cm, minimum height=4.3cm, align=center, inner sep=4pt},
+  svc/.style={draw=#1!75!black, fill=#1!7, rounded corners=4pt, line width=0.9pt, anchor=north,
+              minimum width=3.4cm, text width=3.1cm, minimum height=3.2cm, align=center, inner sep=4pt},
+  flow/.style={->, line width=1.3pt, draw=saGrey!85!black},
+  fb/.style={->, line width=1.2pt, draw=saGreen!80!black, dash pattern=on 5pt off 3pt},
+  lab/.style={font=\sffamily\footnotesize, text=saGrey!90!black, inner sep=1.5pt, align=left},
+  num/.style={circle, fill=#1!75!black, text=white, font=\sffamily\bfseries\small, inner sep=1.2pt, minimum size=5.2mm},
+  dotP/.style={circle, fill=saBlue, minimum size=2.6mm, inner sep=0pt},
+  dotS/.style={circle, fill=saPurple, minimum size=2.6mm, inner sep=0pt},
+]
+\def\gap{3.8}
+% ---------------------------------------------------------------- row 1: forward path (top y = 2.15, bottom y = -2.15)
+\node[stage=saGrey]   (s1) at (0,2.15)        {{\Large\faBrain}\\[3pt]\textbf{Think}\\[4pt]
+  {\footnotesize The user imagines one of four movements (see the key below)}};
+\node[stage=saBlue]   (s2) at (\gap,2.15)     {{\Large\faWaveSquare}\\[3pt]\textbf{Record \& clean}\\[4pt]
+  {\footnotesize 22-channel EEG,\\ filtered to 4--40\,Hz;\\ each session aligned (EA)}};
+\node[stage=saBlue]   (s3) at (2*\gap,2.15)   {{\Large\faProjectDiagram}\\[3pt]\textbf{Decode}\\[4pt]
+  {\footnotesize graph-attention decoder of the SFE-GAT family\\[3pt] $\rightarrow$ probability of each token}};
+\node[stage=saOrange] (s4) at (3*\gap,2.15)   {{\Large\faBullseye}\\[3pt]\textbf{Infer the goal}\\[4pt]
+  {\footnotesize combine the decoder's evidence with the home's context\\[3pt] $\rightarrow$ most likely next step}};
+\node[stage=saOrange] (s5) at (4*\gap,2.15)   {{\Large\faShield*}\\[3pt]\textbf{Check safety}\\[4pt]
+  {\footnotesize confidence $\times$ relevance\\[3pt] $\rightarrow$ execute, confirm, reject, or ask the caregiver}};
+\node[stage=saOrange] (s6) at (5*\gap,2.15)   {{\Large\faHome}\\[3pt]\textbf{Act}\\[4pt]
+  {\footnotesize move the focus or switch the device, and say what happened}};
+\foreach \i/\c in {1/saGrey,2/saBlue,3/saBlue,4/saOrange,5/saOrange,6/saOrange}
+  \node[num=\c] at ([xshift=4mm, yshift=-4mm]s\i.north west) {\i};
+\foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/s6} \draw[flow] (\a) -- (\b);
+\node[lab, above=1.2mm of $(s1.north)!0.5!(s2.north)$, align=center] {EEG};
+\node[lab, above=1.2mm of $(s3.north)!0.5!(s4.north)$, align=center] {p(token\,$|$\,EEG)};
+\node[lab, above=1.2mm of $(s4.north)!0.5!(s5.north)$, align=center] {proposed action};
+\node[lab, above=1.2mm of $(s5.north)!0.5!(s6.north)$, align=center] {approved action};
+% ---------------------------------------------------------------- row 2: services (top y = -3.35, bottom y = -6.35)
+\node[svc=saOrange] (kg)  at (3*\gap,-3.35) {{\large\faDatabase}\\[2pt]{\small\textbf{Knowledge graph}}\\[3pt]
+  {\footnotesize CogLign: rooms, devices, states and habits (SAREF\,/\,BOT)}};
+\node[svc=saOrange] (cg)  at (4*\gap,-3.35) {{\large\faUserNurse}\\[2pt]\textbf{Caregiver}\\[3pt]
+  {\footnotesize approves high-risk commands, e.g.\ AC set outside 18--30\,\textdegree C}};
+\node[svc=saGrey]   (log) at (5*\gap,-3.35) {{\large\faLock}\\[2pt]\textbf{Audit log}\\[3pt]
+  {\footnotesize every event, hash-chained so that tampering shows}};
+\draw[flow] ([xshift=6mm]kg.north) -- node[lab, right=1pt, pos=0.5] {goal prior,\\ device scores} ([xshift=6mm]s4.south);
+\draw[flow, <->] (cg) -- node[lab, right=1pt, pos=0.5] {approve\\ or deny} (s5);
+\draw[flow] (s6) -- node[lab, right=1pt, pos=0.5] {every\\ event} (log);
+% ---------------------------------------------------------------- row 3: error loop (top y = -7.4)
+\node[draw=saGreen!75!black, fill=saGreen!7, rounded corners=4pt, line width=0.9pt, minimum width=11.6cm,
+      text width=11.2cm, minimum height=2.6cm, align=left, inner sep=5pt, anchor=north] (v) at (15.0,-7.6) {%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+    \hspace*{6mm}{\Large\faCheckCircle}\ \textbf{Verify}\par\vspace{2pt}
+    {\footnotesize \textbf{ErrP detector}: reads the user's automatic error reaction 0.2--0.7\,s after the feedback} &
+    {\footnotesize If it detects an error:\newline
+     \textbf{(a)} undo the step and try the second-best token;\newline
+     \textbf{(b)} lower the belief in goals the step contradicts;\newline
+     \textbf{(c)} keep the action out of the habit history.}
+  \end{tabular}};
+\node[num=saGreen] at ([xshift=4mm, yshift=-4mm]v.north west) {7};
+% the user sees the result: s6 -> right margin -> v
+\draw[flow] (s6.east) -- ++(0.5,0) |- (v.east);
+\node[lab, rotate=90, align=center] at ($(s6.east)+(0.77,-4.4)$) {the user sees the result};
+% ErrP feedback (dashed green), routed through the free channels between the service boxes
+\coordinate (xc) at (12.2,0);
+\draw[fb] (12.2,-7.6) -- node[lab, right=2pt, pos=0.5] {(c)} (kg.south -| xc);
+\draw[fb] (9.45,-7.6) -- (9.45,-2.75) -- node[lab, below=1pt, pos=0.5] {(b)} (10.35,-2.75) -- (10.35,-2.15);
+\draw[fb] (17.1,-7.6) -- (17.1,-2.75) -- node[lab, below=1pt, pos=0.5] {(a)} (17.8,-2.75) -- (17.8,-2.15);
+% ---------------------------------------------------------------- legend
+\node[draw=saGrey!60, rounded corners=3pt, fill=white, inner sep=5pt, font=\sffamily\footnotesize,
+      anchor=north west] (leg) at (-1.7,-3.35) {%
+  \begin{tabular}{@{}l@{\hspace{2mm}}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+    \multicolumn{2}{@{}l}{\small\textbf{How to read this figure}}\\[3pt]
+    \multicolumn{2}{@{}l}{\textbf{The four tokens:} right hand = NEXT, left hand = PREVIOUS,}\\
+    \multicolumn{2}{@{}l}{both feet = SELECT, tongue = BACK.}\\[3pt]
+    \tikz[baseline=-0.6ex]\draw[flow] (0,0)--(0.55,0); & one imagined movement (about 4.5\,s)\\
+    \tikz[baseline=-0.6ex]\draw[fb] (0,0)--(0.55,0); & what a detected ErrP changes\\[3pt]
+    \tikz[baseline=-0.6ex]\node[dotP]{}; & built in the \textbf{browser prototype} (offline JavaScript, replayed EEG)\\[2pt]
+    \tikz[baseline=-0.6ex]\node[dotS]{}; & evaluated in the \textbf{research closed loop} (Python simulation driven by real decoder outputs and real ErrP error rates)
+  \end{tabular}};
+% where each step is implemented (P = prototype, S = research simulation)
+\foreach \n/\p/\s in {s2/1/1, s3/1/1, s4/1/1, s5/1/0, s6/1/1, kg/1/1, cg/1/0, log/1/0, v/1/1} {
+  \ifnum\p=1 \node[dotP] at ([xshift=-7mm, yshift=-3.6mm]\n.north east) {}; \fi
+  \ifnum\s=1 \node[dotS] at ([xshift=-3.4mm, yshift=-3.6mm]\n.north east) {}; \fi
+}
+\end{tikzpicture}

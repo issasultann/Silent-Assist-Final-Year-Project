@@ -1,0 +1,46 @@
+% UML use-case diagram of SilentAssist (UC1-UC7). Portrait, 15 cm wide.
+% Extend arrows point from the extending use case to the base use case (UML 2.5).
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  >={Stealth[length=2.6mm, width=2.0mm]},
+  uc/.style={draw=#1!75!black, fill=#1!7, ellipse, line width=0.8pt, align=center, text width=3.4cm,
+             inner sep=1pt, minimum height=1.25cm, font=\sffamily\footnotesize},
+  assoc/.style={line width=0.9pt, draw=saGrey!85!black},
+  dep/.style={->, line width=0.9pt, draw=saGrey!85!black, dash pattern=on 4pt off 2.5pt},
+  stereo/.style={font=\sffamily\scriptsize, text=saGrey!90!black, fill=saGrey!3, inner sep=1.5pt, align=center},
+  actor/.pic={
+    \draw[line width=1pt, draw=saGrey!90!black] (0,0.62) circle (0.17);
+    \draw[line width=1pt, draw=saGrey!90!black] (0,0.45) -- (0,0.02) (-0.28,0.32) -- (0.28,0.32)
+      (0,0.02) -- (-0.2,-0.34) (0,0.02) -- (0.2,-0.34);
+  },
+]
+% system boundary
+\draw[line width=1pt, draw=saGrey!80!black, rounded corners=4pt, fill=saGrey!3] (-4.75,-1.05) rectangle (4.7,11.3);
+\node[font=\sffamily\bfseries] at (0,10.95) {SilentAssist};
+% use cases
+\node[uc=saBlue]   (u1) at (-2.2,9.7) {\textbf{UC1} Navigate rooms and devices};
+\node[uc=saBlue]   (u2) at (-2.2,6.9) {\textbf{UC2} Carry out a context-aware action};
+\node[uc=saOrange] (u4) at (2.2,8.6)  {\textbf{UC4} Resolve the intent with the knowledge graph};
+\node[uc=saGreen]  (u3) at (2.2,5.6)  {\textbf{UC3} Undo an action after an ErrP};
+\node[uc=saOrange] (u5) at (2.2,3.1)  {\textbf{UC5} Approve or deny a high-risk request};
+\node[uc=saGrey]   (u6) at (2.35,0.25)  {\textbf{UC6} Review the tamper-evident audit log};
+\node[uc=saGrey]   (u7) at (-2.35,1.75) {\textbf{UC7} Configure the system (EEG mode, thresholds, home model)};
+% actors
+\pic at (-6.35,8.4) {actor};
+\node[font=\sffamily\small\bfseries, align=center] at (-6.35,7.5) {Patient\\[-1pt]{\footnotesize\mdseries (end user)}};
+\pic at (6.35,1.9) {actor};
+\node[font=\sffamily\small\bfseries, align=center] at (6.35,1.0) {Caregiver};
+\pic at (-6.35,1.75) {actor};
+\node[font=\sffamily\small\bfseries, align=center] at (-6.35,0.85) {Operator /\\[-1pt]clinician};
+% associations
+\draw[assoc] (-6.0,8.6) -- (u1.west);
+\draw[assoc] (-6.0,8.4) -- (u2.west);
+\draw[assoc] (6.0,2.1) -- (u5.east);
+\draw[assoc] (6.0,1.9) -- (u6.east);
+\draw[assoc] (-6.0,1.75) -- (u7.west);
+% include / extend
+\draw[dep] (u2) -- node[stereo, pos=0.5, above=1pt] {$\ll$include$\gg$} (u4);
+\draw[dep] (u3) -- node[stereo, pos=0.5, below=2pt] {$\ll$extend$\gg$\\[-1pt]ErrP detected} (u2);
+\draw[dep] (u5) -- node[stereo, pos=0.45, left=4pt] {$\ll$extend$\gg$\\[-1pt]high-risk command} (u2);
+\end{tikzpicture}

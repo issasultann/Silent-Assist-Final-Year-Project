@@ -1,0 +1,44 @@
+% One goal episode of SilentAssist-CL (the research closed loop, condition C5). Portrait, 15 cm wide.
+\begin{tikzpicture}[
+  font=\sffamily,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  >={Stealth[length=2.8mm, width=2.2mm]},
+  box/.style={draw=#1!75!black, fill=#1!7, rounded corners=3pt, line width=0.8pt, align=center,
+              text width=7.4cm, inner sep=4pt, font=\sffamily\footnotesize},
+  side/.style={draw=#1!75!black, fill=#1!7, rounded corners=3pt, line width=0.8pt, align=left,
+               text width=4.1cm, inner sep=4pt, font=\sffamily\footnotesize},
+  dec/.style={draw=#1!75!black, fill=#1!10, diamond, aspect=2.4, line width=0.8pt, align=center,
+              inner sep=1pt, font=\sffamily\footnotesize},
+  flow/.style={->, line width=1.1pt, draw=saGrey!85!black},
+  lab/.style={font=\sffamily\footnotesize\bfseries, text=saGrey!90!black, fill=white, inner sep=1pt},
+]
+\node[box=saGrey] (start) at (0,0) {\textbf{\small A new goal begins} (e.g.\ ``turn the bedroom lamp on'')\\[1pt]
+  the belief over the 37 possible goals starts from the \textbf{knowledge-graph prior}: what is possible now, in this room, and often done before};
+\node[box=saGrey, below=6mm of start] (think) {\textbf{\small The user imagines the next movement}\\one trial, about 4.5\,s};
+\node[box=saBlue, below=6mm of think] (dec) {\textbf{\small Decoder} gives p(token\,$|$\,EEG) for the 4 tokens};
+\node[box=saOrange, below=6mm of dec] (infer) {\textbf{\small Intent inference}: which token does the current belief expect next? Multiply that by the decoder's probabilities, take the best token, and update the belief with the decoder's evidence};
+\node[box=saOrange, below=6mm of infer] (apply) {\textbf{\small Apply the token} and show the result;\\if it completes a home action, switch the device};
+\node[dec=saGreen, below=16mm of apply] (errp) {ErrP\\detected?};
+\node[side=saGreen, right=8mm of errp] (yes) {\textbf{Undo} the step (and any home action).\\
+  \textbf{Lower the belief} in goals that agreed with the step.\\
+  \textbf{Try the second-best token} once, with one more ErrP check.\\
+  Add nothing to the habit history.};
+\node[side=saGreen, left=8mm of errp] (no) {\textbf{Keep} the step and raise the belief in goals that agree with it.\\
+  If a home action was completed, record it in the knowledge graph as a \textbf{confirmed habit}.};
+\draw[flow] (errp.east) -- node[lab, above] {yes} (yes.west |- errp.east);
+\draw[flow] (errp.west) -- node[lab, above] {no} (no.east |- errp.west);
+\node[dec=saGrey, below=22mm of errp] (done) {goal reached\\and kept?};
+\coordinate (merge) at ($(done.north)+(0,0.6)$);
+\draw[line width=1.1pt, draw=saGrey!85!black] (yes.south) |- (merge);
+\draw[line width=1.1pt, draw=saGrey!85!black] (no.south) |- (merge);
+\draw[flow] (merge) -- (done.north);
+\node[box=saGreen, below=7mm of done, text width=3.4cm] (succ) {\textbf{Goal achieved}};
+\draw[flow] (done.south) -- node[lab, right] {yes} (succ.north);
+\node[dec=saGrey, left=14mm of done] (lim) {30 trials\\used?};
+\draw[flow] (done.west) -- node[lab, above] {no} (lim.east);
+\node[box=saGrey, below=7mm of lim, text width=3.4cm] (fail) {\textbf{Goal failed}};
+\draw[flow] (lim.south) -- node[lab, right] {yes} (fail.north);
+\coordinate (lx) at ($(no.west)+(-0.55,0)$);
+\draw[flow] (lim.west) -- node[lab, above] {no} (lim.west -| lx) |- node[lab, pos=0.25, left, rotate=90, anchor=south] {next trial} (think.west);
+\foreach \a/\b in {start/think, think/dec, dec/infer, infer/apply, apply/errp} \draw[flow] (\a) -- (\b);
+\end{tikzpicture}
