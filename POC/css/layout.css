@@ -2,15 +2,8 @@
 #sa-app {
   display: grid; grid-template-rows: minmax(var(--topbar-h), auto) minmax(0, 1fr) auto;   /* RT1-07: bar may wrap to 2 rows */
   height: 100vh; min-height: 0; grid-template-columns: minmax(0, 1fr); width: 100%;
-  background:
-    radial-gradient(900px 520px at 18% -8%, var(--ambient-cool), transparent 70%),
-    radial-gradient(760px 480px at 82% 108%, rgba(255, 255, 255, .035), transparent 70%),
-    var(--bg-page);
-  transition: background-color 600ms var(--ease-spring);
+  background: var(--bg-page);
 }
-#sa-app[data-glow="warm"] { background:
-    radial-gradient(900px 520px at 18% -8%, var(--ambient-warm), transparent 70%),
-    radial-gradient(760px 480px at 82% 108%, rgba(255, 255, 255, .035), transparent 70%), var(--bg-page); }
 /* Top bar: floating glass capsule row */
 #sa-topbar {
   display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-3);
@@ -24,7 +17,7 @@
 #sa-title { font-size: 20px; font-weight: 700; letter-spacing: var(--track-title); margin-right: var(--sp-2); }
 #sa-title::before {
   content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 1px;
-  background: var(--focus-ring); box-shadow: 0 0 0 3px rgba(255, 201, 77, .22);
+  background: var(--focus-ring);
 }
 .sa-pill {
   display: inline-flex; align-items: center; padding: 2px var(--sp-3); border-radius: var(--r-pill);
@@ -64,26 +57,17 @@
   box-shadow: var(--rim-specular), var(--shadow-bento);
 }
 #sa-coglign { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: var(--sp-3); scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-#sa-graphs { display: flex; gap: var(--sp-3); flex: 0 0 auto; justify-content: space-between; }
-#sa-kg-view, #sa-brain-view, #sa-scope-view {
-  width: var(--graph-w); height: var(--graph-h); flex: 1 1 var(--graph-w); min-width: 0;
-  background: var(--bg-surface); border: 1px solid var(--rim-hairline); border-radius: var(--r-panel); position: relative;
-  box-shadow: var(--rim-specular); overflow: hidden;
-  transition: height 320ms var(--ease-spring), flex-basis 320ms var(--ease-spring), opacity 200ms ease;
+#sa-graphs { display: flex; flex: 0 0 auto; min-height: 0; }
+#sa-kg-view, #sa-brain-view {
+  width: 100%; height: clamp(220px, 36vh, 300px); flex: 1 1 100%; min-width: 0;
+  padding: 10px 12px; background: var(--bg-surface); border: 1px solid var(--rim-hairline); border-radius: var(--r-panel); position: relative; overflow: hidden;
 }
-#sa-kg-view > svg, #sa-brain-view > svg { width: 100%; height: 100%; display: block; }
-/* Segmented inspector: views stay mounted; inactive ones collapse to zero size */
+
+/* Segmented switch: the inactive view stays mounted (tests query it) but takes no space */
 #sa-rail-tabs { flex: 0 0 auto; }
-#sa-rail[data-graph-tab="split"] #sa-scope-view,
-#sa-rail[data-graph-tab="brain"] #sa-kg-view, #sa-rail[data-graph-tab="brain"] #sa-scope-view,
-#sa-rail[data-graph-tab="kg"] #sa-brain-view, #sa-rail[data-graph-tab="kg"] #sa-scope-view,
-#sa-rail[data-graph-tab="scope"] #sa-kg-view, #sa-rail[data-graph-tab="scope"] #sa-brain-view {
-  flex: 0 0 0; width: 0; min-width: 0; height: 0; border-width: 0; opacity: 0; pointer-events: none; margin: 0 calc(var(--sp-3) / -2);
+#sa-rail[data-graph-tab="kg"] #sa-brain-view, #sa-rail[data-graph-tab="brain"] #sa-kg-view {
+  flex: 0 0 0; width: 0; height: 0; border-width: 0; visibility: hidden; pointer-events: none;
 }
-#sa-rail:not([data-graph-tab="split"]) #sa-graphs { gap: 0; }
-#sa-rail[data-graph-tab="brain"] #sa-brain-view, #sa-rail[data-graph-tab="kg"] #sa-kg-view,
-#sa-rail[data-graph-tab="scope"] #sa-scope-view { flex: 1 1 100%; width: 100%; height: clamp(210px, 34vh, 320px); }
-#sa-rail[data-graph-tab="split"] #sa-kg-view, #sa-rail[data-graph-tab="split"] #sa-brain-view { height: clamp(190px, 28vh, 236px); }
 
 /* Caregiver overlay replaces stage + rail; dock stays */
 #sa-caregiver { grid-column: 1 / -1; min-height: 0; overflow-y: auto; }
@@ -100,8 +84,8 @@
     box-shadow: var(--rim-specular), var(--shadow-bento);
   }
   #sa-graphs { flex-direction: column; }
-  #sa-rail #sa-kg-view, #sa-rail #sa-brain-view, #sa-rail #sa-scope-view {
-    width: 100%; height: auto; flex: 1 1 33%; opacity: 1; border-width: 1px; margin: 0; pointer-events: auto;
+  #sa-rail #sa-kg-view, #sa-rail #sa-brain-view {
+    width: 100%; height: auto; flex: 1 1 50%; visibility: visible; border-width: 1px; pointer-events: auto;
   }
   #cl-sparql > summary { display: none; }
   #cl-sparql-text { max-height: 120px; }

@@ -160,7 +160,6 @@
   function init() {
     if (inited || !root.document) return;
     inited = true;
-    mount(root.document.getElementById('sa-scope-view'), 'auto');
     mount(root.document.getElementById('sa-errp-scope'), 'errp');
     SA.bus.on('eeg:decoded', function (p) {
       state.mi = { cls: p && p.cls, probs: p && p.probs, trialId: p && p.trial && p.trial.id, t0: now() + 1, at: now() };

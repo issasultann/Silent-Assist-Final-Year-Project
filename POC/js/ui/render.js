@@ -15,10 +15,12 @@
   function schedule() {
     if (scheduled || !doc) return;
     scheduled = true;
-    var w = root;
-    var run = function () { scheduled = false; try { renderNow(); } catch (e) { console.error('ui/render', e); } };
+    var w = root, done = false;
+    var run = function () { if (done) return; done = true; scheduled = false; try { renderNow(); } catch (e) { console.error('ui/render', e); } };
     if (typeof w.requestAnimationFrame === 'function') w.requestAnimationFrame(run);
     else run();
+    // Frames can be delayed (hidden tab, busy compositor): render within 50 ms real time regardless.
+    if (!done && SA.clock && typeof SA.clock.afterReal === 'function') SA.clock.afterReal(50, run);
   }
 
   function renderNow() {

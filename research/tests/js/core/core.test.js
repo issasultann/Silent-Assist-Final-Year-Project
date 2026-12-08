@@ -15,7 +15,7 @@ test('index.html script order matches the frozen contract head/tail', () => {
   assert.strictEqual(s[0], 'js/core/namespace.js');
   assert.strictEqual(s[1], 'js/config/initial-state.js');
   assert.strictEqual(s[s.length - 1], 'js/app.js');
-  assert.strictEqual(s.length, 89);   // 81 + SFE-GAT+ (2 eeg scripts, 2 data-optional data files) + 4 frontend views (icons, home-twin, rail-tabs, oscilloscope)
+  assert.strictEqual(s.length, 88);   // 81 + SFE-GAT+ (2 eeg scripts, 2 data-optional data files) + 3 frontend views (icons, rail-tabs, oscilloscope)
   assert.ok(s.indexOf('js/core/bus.js') < s.indexOf('js/input/tokenbus.js'));
   assert.ok(s.indexOf('js/selftest/selftest.js') < s.indexOf('js/selftest/cases/core.js'));
 });

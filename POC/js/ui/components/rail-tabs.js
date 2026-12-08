@@ -1,10 +1,10 @@
 /* SilentAssist - SA.ui.railTabs: iOS-style segmented control for the right-rail inspector. Owner: UI.
- * Sets data-graph-tab on #sa-rail ('split' | 'brain' | 'kg' | 'scope'); CSS sizes the views. All views stay mounted in the DOM. */
+ * Sets data-graph-tab on #sa-rail ('kg' | 'brain'); CSS sizes the views. All views stay mounted in the DOM. */
 (function (root) {
   'use strict';
   var SA = root.SA = root.SA || {};
   SA.ui = SA.ui || {};
-  var TABS = [['split', 'Split'], ['brain', 'Brain'], ['kg', 'CogLign KG'], ['scope', 'EEG Scope']];
+  var TABS = [['kg', 'Knowledge graph'], ['brain', 'Brain graph']];
   var inited = false, rail = null, btns = [];
 
   function select(id, focus) {
@@ -16,7 +16,6 @@
       b.classList.toggle('is-on', on);
       if (on && focus) b.focus();
     });
-    if (SA.brain && SA.brain.oscilloscope) SA.brain.oscilloscope.redraw();
   }
 
   function init() {
@@ -35,7 +34,7 @@
       bar.appendChild(b); btns.push(b);
     });
     rail.insertBefore(bar, graphs);
-    select('split', false);
+    select('kg', false);
   }
 
   SA.ui.railTabs = { init: init, select: select };
