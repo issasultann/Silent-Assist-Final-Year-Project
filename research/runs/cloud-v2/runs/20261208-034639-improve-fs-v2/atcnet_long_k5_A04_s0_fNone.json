@@ -1,0 +1,18 @@
+{
+  "variant": "atcnet_long_k5",
+  "kind": "fs",
+  "subject": 4,
+  "seed": 0,
+  "fold": null,
+  "params": 113220,
+  "seconds": 2.8,
+  "device": "cuda:1",
+  "accuracy": 0.3125,
+  "correct": 90,
+  "precision_macro": 0.44870444759846173,
+  "f1_macro": 0.29256725791582455,
+  "kappa": 0.08333333333333337,
+  "n": 288,
+  "train_acc_eval": 0.9,
+  "shots": 5
+}

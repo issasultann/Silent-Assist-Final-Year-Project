@@ -1,0 +1,19 @@
+{
+  "variant": "eegnet_long",
+  "kind": "loso",
+  "subject": 4,
+  "seed": 1,
+  "fold": null,
+  "params": 2164,
+  "seconds": 232.8,
+  "device": "cuda:0",
+  "accuracy": 0.4270833333333333,
+  "correct": 123,
+  "precision_macro": 0.48759920634920634,
+  "f1_macro": 0.4379419191919192,
+  "kappa": 0.23611111111111116,
+  "n": 288,
+  "train_acc_eval": 0.734375,
+  "accuracy_adabn": 0.4791666666666667,
+  "correct_adabn": 138
+}

@@ -1,0 +1,24 @@
+{
+  "variant": "plus_recon",
+  "kind": "loso",
+  "subject": 8,
+  "seed": 2,
+  "fold": null,
+  "params": 256780,
+  "seconds": 169.2,
+  "device": "cuda:1",
+  "accuracy": 0.5798611111111112,
+  "correct": 167,
+  "precision_macro": 0.6889391900010067,
+  "f1_macro": 0.578406121563122,
+  "kappa": 0.43981481481481477,
+  "n": 288,
+  "train_acc_eval": 0.9861111111111112,
+  "keep_fractions": [
+    0.9233987134456766,
+    0.874778010181933,
+    0.8311693436994356
+  ],
+  "accuracy_adabn": 0.6111111111111112,
+  "correct_adabn": 176
+}

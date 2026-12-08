@@ -1,0 +1,19 @@
+{
+  "variant": "atcnet_long",
+  "kind": "loso",
+  "subject": 5,
+  "seed": 1,
+  "fold": null,
+  "params": 113220,
+  "seconds": 2812.7,
+  "device": "cuda:0",
+  "accuracy": 0.3368055555555556,
+  "correct": 97,
+  "precision_macro": 0.3221951788264785,
+  "f1_macro": 0.28821733584986386,
+  "kappa": 0.1157407407407407,
+  "n": 288,
+  "train_acc_eval": 0.96875,
+  "accuracy_adabn": 0.4166666666666667,
+  "correct_adabn": 120
+}
