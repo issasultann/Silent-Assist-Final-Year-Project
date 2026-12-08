@@ -30,3 +30,36 @@ This is a proposal-stage, functional interactive prototype demonstrating how a p
 ## 3. Screen Walkthrough & Evaluation Script
 
 ### Screen 1 — Mode Selection
+- **Visual Navigation:** Large accessible cards, high-contrast active focus outlines, zero ocular strain.
+- **Audio-Assisted Navigation:** Spoken auditory announcements (Web Speech API) for focused devices and action verifications.
+- **Status Pills:** `EEG: Simulation Mode` • `Environment: Smart-Home Simulator`.
+
+### Screen 2 — Assistive Home Hub
+- 5 large selectable category cards:
+  1. **Lights** (1 Active of 3)
+  2. **Fans** (Ceiling Fan: OFF)
+  3. **Air Conditioner** (24°C • Cool Mode)
+  4. **TV & Media** (Smart TV: Standby)
+  5. **Presets** (4 Multi-Device Semantic Routines)
+
+### Screen 3 — Lights Fixtures
+- Fixtures:
+  1. **Bedroom Ceiling Light** (OFF)
+  2. **Bedside Lamp** (OFF)
+  3. **Living Room Light** (ON)
+
+### Screen 4 — Action Selection & Context Reasoning Panel
+- Actions: **Turn On**, **Turn Off**, **Adjust Brightness**, **Back**.
+- **CogLign Context-Resolution Panel:**
+  - *Decoded Intent:* `Turn On Light`
+  - *Spatial Context:* `Master Bedroom (Active User Room)`
+  - *Resolved Entity:* `:BedroomCeilingLight`
+  - *SPARQL Match:* Score 0.94
+  - *Confidence Telemetry:* Neural MI (92%), Semantic Context (89%), Risk Tier (Low: Autonomic).
+  - *Policy Decision:* **EXECUTE** (or **CONFIRM** if medium confidence, **REJECT** if low, **CAREGIVER APPROVAL** if high-risk).
+
+### Screen 5 — Action Result & Post-Action EEG Observation
+- Animated state transition: `Bedroom Ceiling Light: OFF ➔ ON`.
+- Enters `“Observing post-action EEG...”` with radar monitoring on electrodes `FCz` and `Cz`.
+- **Success Path:** Click `[No ErrP]` in the operator panel:
+  - Displays `No Error Detected • Action Confirmed`.
