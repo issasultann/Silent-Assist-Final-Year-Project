@@ -1,0 +1,76 @@
+% SilentAssist FYP-1 Final Report (FAST-NUCES FYP template, chapter-wise).
+% Build (from this folder):  pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Tables in tables/md_*.tex and tables/form*.tex are generated from the checked Markdown report by
+% research/scripts/report_tables_tex.py; the charts fig2-fig5 (*_print.pdf, drawn at this column width) by
+% research/scripts/make_report_figures.py --print; the diagrams in figures/tikz_*.tex are TikZ.
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[openany]{fast-nuces-bs}% openany: no blank pages before chapters, as in the mid report
+
+\usepackage{mathptmx}% Times Roman font
+\usepackage[scaled=0.92]{helvet}% sans-serif for diagrams
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.85,varqu]{zi4}% Inconsolata for code and file names (scalable Type 1)
+\graphicspath{{figures/}{../figures/}}
+\usepackage{sectsty}
+\usepackage{titlesec}
+\usepackage{booktabs, tabularx, xltabular, array, multirow, makecell}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+\captionsetup[table]{position=top}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage[shortlabels]{enumitem}
+\setlist{itemsep=2pt, topsep=4pt, parsep=1pt}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{fontawesome5}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{positioning, arrows.meta, fit, backgrounds, calc, shapes.geometric, shapes.misc, decorations.pathreplacing}
+
+% Colours used in diagrams and call-out boxes (light theme, readable in print)
+\definecolor{saBlue}{HTML}{1F5FAD}
+\definecolor{saOrange}{HTML}{C2571A}
+\definecolor{saGreen}{HTML}{147A5B}
+\definecolor{saGrey}{HTML}{555555}
+\definecolor{saPurple}{HTML}{6A3FA0}
+
+% Short call-out box used for "In short" summaries and honesty notes
+\newtcolorbox{keybox}[1][]{colback=saBlue!5, colframe=saBlue!70!black, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, fonttitle=\bfseries\sffamily, title=#1}
+\newtcolorbox{notebox}[1][]{colback=saOrange!6, colframe=saOrange!80!black, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, fonttitle=\bfseries\sffamily, title=#1}
+
+% Table helpers
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+
+% The class loads natbib with both "numbers" and "authoryear"; IEEEtran is numeric, so use numbered citations.
+\setcitestyle{numbers,square,sort&compress}
+
+% Page flow as in the FYP-1 mid report: the free space on a page stays at its bottom instead of being
+% spread between paragraphs when a table moves to the next page.
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+% A page holding only figures and tables starts them at its top instead of centring them.
+% Odd-page header: the section title, or the chapter title in a chapter without numbered sections
+% (the template's header would be empty there).
+\makeatletter
+\fancyhead[RO]{\footnotesize\protected@edef\sa@rmark{\rightmark}\ifx\sa@rmark\@empty\leftmark\else\rightmark\fi}
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% Let file paths in \texttt break after "/", "_", "-" and "." so that they never run into the margin.
+\ExplSyntaxOn
+\cs_new_eq:NN \__sa_tt_orig:n \texttt
+\tl_new:N \l__sa_tt_tl
+\cs_new_protected:Npn \__sa_tt:n #1
+  {
+    \tl_set:Nn \l__sa_tt_tl {#1}
+    \tl_replace_all:Nnn \l__sa_tt_tl { / } { / \allowbreak }
+    \tl_replace_all:Nnn \l__sa_tt_tl { \_ } { \_ \penalty 50 \scan_stop: }
+    \tl_replace_all:Nnn \l__sa_tt_tl { - } { - \penalty 50 \scan_stop: }
+    \tl_replace_all:Nnn \l__sa_tt_tl { . } { . \penalty 100 \scan_stop: }
