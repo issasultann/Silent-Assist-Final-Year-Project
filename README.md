@@ -63,3 +63,32 @@ This is a proposal-stage, functional interactive prototype demonstrating how a p
 - Enters `“Observing post-action EEG...”` with radar monitoring on electrodes `FCz` and `Cz`.
 - **Success Path:** Click `[No ErrP]` in the operator panel:
   - Displays `No Error Detected • Action Confirmed`.
+  - State remains `ON`.
+  - Adds verified event to Caregiver Audit Log.
+- **Correction Path (Rollback):** Click `[Simulate ErrP]` in the operator panel:
+  - Displays `Possible Error Detected • ErrP Deflection at FCz (-8.4 µV)`.
+  - Automatically restores previous state: `ON ➔ OFF`.
+  - Displays `Action Rolled Back`.
+  - Presents semantic disambiguation alternative: **Bedside Lamp** with `[Retry]` or `[Return to Home]` options!
+
+### Screen 6 — Semantic Presets
+- Pre-configured multi-device routines navigated with the standard 4 tokens:
+  - **Night Mode**
+  - **All Lights Off**
+  - **Cooling Mode**
+  - **Watch TV**
+
+### Caregiver Supervision Dashboard
+- Accessible via the top bar switch (`Caregiver Dashboard`) or `C` key.
+- Live-synchronized appliance shadow table.
+- Telemetry gauges (Neural confidence, semantic score, ErrP health).
+- **High-Risk Action Approval Queue:** Interactive example of Caregiver Authorization for thermal hazard with `[Approve]` and `[Reject]` controls.
+- Tamper-evident chronological audit log.
+
+---
+
+## 4. How to Run
+
+1. Open `POC/index.html` in Google Chrome, Microsoft Edge, or any modern web browser.
+2. No installation or Node.js server required (pure static web technologies).
+3. Use the keyboard shortcuts (`A`/`D` to navigate, `Space`/`Enter` to select, `Esc` to go back) to test the hands-free navigation experience.
